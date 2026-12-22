@@ -3,11 +3,13 @@
 from uuid import UUID, uuid4
 
 import jwt
+import pdfs
 import pytest
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
+from app import worker
 from app.config import settings
 from app.db import SessionLocal, set_tenant
 
@@ -23,12 +25,14 @@ def b(signup):
 
 
 @pytest.fixture
-def docs(client, a, b):
-    """One document per tenant. Returns their ids."""
-    return [
-        client.post("/documents", json={"title": f"Secret {i}"}, headers=who.headers).json()["id"]
+def docs(a, b, upload, run_worker):
+    """One processed document per tenant, with one chunk each. Returns their ids."""
+    ids = [
+        upload(who, pdfs.normal([f"Secret text {i}"]), title=f"Secret {i}")["id"]
         for i, who in enumerate((a, b))
     ]
+    run_worker()
+    return ids
 
 
 # --- Through the API ---
@@ -58,8 +62,10 @@ def test_admin_cannot_touch_another_tenants_users(client, a, b):
 
 
 def test_tenant_cannot_be_chosen_by_the_request(client, a, b, docs):
-    body = {"title": "Planted", "tenant_id": b.tenant_id}
-    assert client.post("/documents", json=body, headers=a.headers).status_code == 422
+    form = {"title": "Planted", "tenant_id": b.tenant_id}
+    files = {"file": ("a.pdf", pdfs.normal(), "application/pdf")}
+    planted = client.post("/documents", data=form, files=files, headers=a.headers)
+    assert planted.status_code == 422
     headers = {**a.headers, "X-Tenant-Id": b.tenant_id}
     listed = client.get(f"/documents?tenant_id={b.tenant_id}", headers=headers).json()
     assert [d["id"] for d in listed] == [docs[0]]
@@ -88,6 +94,39 @@ def test_unfiltered_select_returns_only_own_rows(as_a, a, docs):
     assert [str(i) for i in as_a.scalars(text("SELECT id FROM tenants"))] == [a.tenant_id]
 
 
+def test_worker_stores_each_tenants_chunks_under_that_tenant(a, b, docs):
+    for who, document_id, i in ((a, docs[0], 0), (b, docs[1], 1)):
+        with SessionLocal() as session:
+            set_tenant(session, UUID(who.tenant_id))
+            rows = session.execute(text("SELECT tenant_id, document_id, text FROM chunks")).all()
+        expected = (who.tenant_id, document_id, f"Secret text {i}")
+        assert [(str(t), str(d), body) for t, d, body in rows] == [expected]
+
+
+def test_worker_cannot_write_outside_the_tenant_it_claimed(a, b, docs):
+    with SessionLocal.begin() as session:
+        set_tenant(session, UUID(b.tenant_id))
+        session.execute(text("UPDATE documents SET status = 'processing'"))
+    # A mixed-up job, naming one tenant and the other's document, changes nothing.
+    with SessionLocal() as session, pytest.raises(worker.JobLost):
+        worker.save(session, worker.Job(UUID(docs[1]), UUID(a.tenant_id), 1), pages_done=9)
+    # The same job with the right tenant works, so the tenant is what stopped it.
+    with SessionLocal.begin() as session:
+        worker.save(session, worker.Job(UUID(docs[1]), UUID(b.tenant_id), 1), status="ready")
+
+
+def test_cannot_add_chunks_to_another_tenant_or_its_documents(as_a, a, b, docs):
+    insert = text("""
+        INSERT INTO chunks (id, tenant_id, document_id, position, page, text)
+        VALUES (gen_random_uuid(), :tenant, :document, 99, 1, 'planted')
+    """)
+    with pytest.raises(DBAPIError, match="row-level security"), as_a.begin_nested():
+        as_a.execute(insert, {"tenant": b.tenant_id, "document": docs[1]})
+    # Own tenant_id, so RLS allows it. The foreign key is what stops this one.
+    with pytest.raises(IntegrityError, match="foreign key"), as_a.begin_nested():
+        as_a.execute(insert, {"tenant": a.tenant_id, "document": docs[1]})
+
+
 def test_unfiltered_update_and_delete_only_reach_own_rows(as_a):
     assert as_a.execute(text("UPDATE documents SET title = 'x'")).rowcount == 1
     assert as_a.execute(text("DELETE FROM documents")).rowcount == 1
@@ -108,7 +147,7 @@ def test_document_cannot_reference_another_tenants_user(as_a, b):
 
 def test_no_tenant_set_means_no_rows(docs):
     with SessionLocal() as session:
-        for table in ("documents", "users", "tenants"):
+        for table in ("chunks", "documents", "users", "tenants"):
             assert session.scalar(text(f"SELECT count(*) FROM {table}")) == 0
 
 
@@ -152,5 +191,5 @@ def test_every_table_the_api_can_read_has_rls():
             WHERE relnamespace = 'public'::regnamespace AND relkind IN ('r', 'p')
               AND has_table_privilege(oid, 'SELECT')
         """)).all()
-    assert {name for name, _ in tables} >= {"tenants", "users", "documents"}
+    assert {name for name, _ in tables} >= {"tenants", "users", "documents", "chunks"}
     assert [name for name, protected in tables if not protected] == []

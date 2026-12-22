@@ -59,12 +59,12 @@ def test_temporary_password_must_be_changed_before_anything_else(client, signup)
     assert login(client, email, PASSWORD).status_code == 200
 
 
-def test_member_can_use_documents_but_not_delete_them_or_manage_users(client, signup, add_member):
+def test_member_can_use_documents_but_not_delete_them_or_manage_users(
+    client, signup, add_member, upload
+):
     admin = signup()
     member = add_member(admin)
-    created = client.post("/documents", json={"title": "Leave policy"}, headers=member.headers)
-    assert created.status_code == 201
-    url = f"/documents/{created.json()['id']}"
+    url = f"/documents/{upload(member, title='Leave policy')['id']}"
 
     renamed = client.patch(url, json={"title": "Leave policy 2"}, headers=member.headers)
     assert renamed.json()["title"] == "Leave policy 2"
@@ -79,10 +79,12 @@ def test_member_can_use_documents_but_not_delete_them_or_manage_users(client, si
     assert client.get(url, headers=admin.headers).status_code == 404
 
 
-def test_removed_user_is_locked_out_at_once_and_their_documents_stay(client, signup, add_member):
+def test_removed_user_is_locked_out_at_once_and_their_documents_stay(
+    client, signup, add_member, upload
+):
     admin = signup()
     member = add_member(admin)
-    doc = client.post("/documents", json={"title": "Kept"}, headers=member.headers).json()
+    doc = upload(member, title="Kept")
     assert client.delete(f"/users/{member.id}", headers=admin.headers).status_code == 204
     assert client.get("/documents", headers=member.headers).status_code == 401
     kept = client.get(f"/documents/{doc['id']}", headers=admin.headers).json()

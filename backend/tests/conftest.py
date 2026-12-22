@@ -1,10 +1,12 @@
 """Tests run on real Postgres (RLS cannot be mocked), in a separate docai_test database."""
 
 import os
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 from uuid import uuid4
 
+import pdfs
 import pytest
 from alembic import command
 from alembic.config import Config
@@ -23,6 +25,7 @@ os.environ["DATABASE_URL"] = (
 )
 os.environ["MIGRATION_DATABASE_URL"] = f"{OWNER}/{TEST_DB}"
 os.environ["JWT_SECRET"] = "test-secret-that-is-at-least-32-characters"
+os.environ["UPLOAD_DIR"] = tempfile.mkdtemp(prefix="docai-test-")
 
 PASSWORD = "correct-horse-battery"
 
@@ -89,6 +92,31 @@ def add_member(client):
         return member
 
     return make
+
+
+@pytest.fixture
+def upload(client):
+    """Upload a PDF as this account and return the new document."""
+
+    def make(who: Account, data: bytes | None = None, filename="file.pdf", **form) -> dict:
+        files = {"file": (filename, data or pdfs.normal(), "application/pdf")}
+        response = client.post("/documents", files=files, data=form, headers=who.headers)
+        assert response.status_code == 202, response.text
+        return response.json()
+
+    return make
+
+
+@pytest.fixture
+def run_worker(client):
+    """Process everything in the queue, using the same code as the worker container."""
+    from app.worker import run_once
+
+    def drain() -> None:
+        while run_once():
+            pass
+
+    return drain
 
 
 def account(client, email: str, token: str) -> Account:
