@@ -40,6 +40,7 @@ services:
       JWT_SECRET: ${JWT_SECRET:?copy .env.example to .env}
       RERANK: ${RERANK:-true}
       DAILY_MODEL_CALLS: ${DAILY_MODEL_CALLS:-500}
+      HOURLY_QUESTIONS: ${HOURLY_QUESTIONS:-30}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

@@ -29,6 +29,8 @@ class Settings(BaseSettings):
     llm: Literal["mock"] = "mock"
     # For the whole service, not per tenant. Each question makes up to two calls.
     daily_model_calls: int = 500
+    # For each user, counting both /ask and /search. Starts again on the hour.
+    hourly_questions: int = 30
 
 
 settings = Settings()

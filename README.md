@@ -103,6 +103,11 @@ adding one is a single SQL statement, so simultaneous requests cannot pass the l
 counted before the call, so failed calls count too. After that, `/ask` returns 429 until
 midnight UTC. All code gets its model from `get_model()`, which does the counting.
 
+**The hourly limit.** Each user can ask `HOURLY_QUESTIONS` (30 by default) an hour, counting
+`/ask` and `/search` together, so one person cannot use up the daily cap for everyone. The count
+is kept on the user's row, and checking and adding one is again a single statement. After that,
+they get 429 until the hour is over.
+
 **The low-score check** compares the best passage's reranker score with a minimum of -8. On the
 40 questions below plus 20 that the documents do not answer
 (`docker compose run --rm eval python -m eval.not_found`):
@@ -182,9 +187,9 @@ manual (Apache 2.0), which is in `demo/`.
   good a match is.
 - Search does not know about versions yet. Old and new circulars are searched alike, and some
   of the demo circulars are themselves marked "Withdrawn" by RBI.
-- Search is for English only, and searches and questions do not have
-  a per-user rate limit yet.
-
+- Search is for English only.
+- The hourly limit restarts on the hour, so someone can ask up to twice the limit in a short time
+  around it.
 - OCR reads English only.
 - A page with any text of its own is not OCRed, so a scan with a typed header or page number
   keeps only that typed text.
@@ -197,6 +202,6 @@ manual (Apache 2.0), which is in `demo/`.
 - No email is sent. An admin passes on temporary passwords, and there is no self-service
   reset: a sole admin who forgets their password is locked out.
 - Sign-up reveals whether an email is already registered.
-- No rate limit on login attempts yet.
+- No rate limit on login attempts or uploads yet.
 - Changing a password does not cancel tokens already issued. They last up to 60 minutes.
   Removing a user does take effect at once.

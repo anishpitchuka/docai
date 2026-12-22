@@ -30,6 +30,8 @@ class User(Base):
     role: Mapped[str]
     must_change_password: Mapped[bool] = mapped_column(default=False)
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    question_hour: Mapped[datetime | None]
+    questions_this_hour: Mapped[int] = mapped_column(default=0)
 
 
 class Document(Base):
