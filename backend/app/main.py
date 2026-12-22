@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
+from app.config import settings
 from app.ranking import embedder, reranker
 from app.routers import auth, documents, health, search, users
 
@@ -11,7 +12,8 @@ from app.routers import auth, documents, health, search, users
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     """Load the models before taking requests, so the first question is not a slow one."""
     embedder()
-    reranker()
+    if settings.rerank:
+        reranker()
     yield
 
 

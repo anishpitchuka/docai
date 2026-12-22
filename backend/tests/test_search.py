@@ -147,7 +147,19 @@ def test_word_search_adds_exact_matches_that_vectors_miss(a, monkeypatch):
     assert [r.page for r in vector_only] == [1]
     assert {r.page for r in search_as(a, question, rerank=False)} == {1, 2}
     # The reranker then puts the exact match first.
-    assert search_as(a, question)[0].page == 2
+    assert search_as(a, question, rerank=True)[0].page == 2
+
+
+@pytest.mark.parametrize("on", [False, True])
+def test_reranking_follows_the_setting(client, a, monkeypatch, on):
+    assert settings.rerank is False  # off unless someone turns it on
+    add_document(a, ["The canteen opens at noon."])
+    calls = []
+    monkeypatch.setattr(settings, "rerank", on)
+    monkeypatch.setattr("app.search.relevance", lambda _, texts: calls.append(1) or [0.0])
+    body = {"question": "When is lunch?"}
+    assert len(client.post("/search", json=body, headers=a.headers).json()) == 1
+    assert bool(calls) is on
 
 
 @pytest.mark.parametrize("question", ["the of and", "a & b | !c <-> 'd", "https://x.io/?a=1&b=2"])

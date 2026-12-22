@@ -63,9 +63,12 @@ def search(
     limit: int = 5,
     *,
     use_words: bool = True,
-    rerank: bool = True,
+    rerank: bool | None = None,
 ) -> list[Result]:
-    """Best results first. The two switches exist so the eval can compare the stages."""
+    """Best results first. Reranks if the setting says so. The two switches exist so the
+    eval can compare the stages."""
+    if rerank is None:
+        rerank = settings.rerank
     rows = session.execute(
         SEARCH,
         {
