@@ -5,7 +5,7 @@ from fastapi import FastAPI
 
 from app.config import settings
 from app.ranking import embedder, reranker
-from app.routers import auth, documents, health, search, users
+from app.routers import ask, auth, documents, health, search, users
 
 
 @asynccontextmanager
@@ -18,5 +18,5 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(title="DocAI", lifespan=lifespan)
-for module in (health, auth, users, documents, search):
+for module in (health, auth, users, documents, search, ask):
     app.include_router(module.router)

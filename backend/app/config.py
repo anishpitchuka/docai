@@ -1,4 +1,5 @@
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field
 from pydantic_settings import BaseSettings
@@ -20,6 +21,14 @@ class Settings(BaseSettings):
     # How many chunks each search puts forward, and how many of those the reranker reads.
     search_candidates: int = 30
     rerank_candidates: int = 20
+    # How many chunks the answer is written from.
+    answer_passages: int = 5
+    # If the best chunk's reranker score is below this, the answer is "not found". Set low, by
+    # eval.not_found: any higher and it starts to refuse questions the documents do answer.
+    min_relevance: float = -8.0
+    llm: Literal["mock"] = "mock"
+    # For the whole service, not per tenant. Each question makes up to two calls.
+    daily_model_calls: int = 500
 
 
 settings = Settings()

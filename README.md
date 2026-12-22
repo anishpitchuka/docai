@@ -3,8 +3,9 @@
 Document Q&A that knows when one document replaces another. See [PROJECT.md](PROJECT.md)
 for the spec.
 
-**Status:** steps 1 to 3 of 8 are done: login, tenant isolation, PDF upload, OCR, chunking
-and search. It finds passages but does not write answers yet, and there is no UI.
+**Status:** steps 1 to 4 of 8 are done: login, tenant isolation, PDF upload, OCR, chunking,
+search, and the answering flow with page citations. The language model is still a mock that
+copies the best-matching sentence, so answers are not yet written by AI. There is no UI.
 
 ## Run it
 
@@ -80,6 +81,42 @@ There is no vector or keyword index on purpose. Postgres uses the tenant index t
 tenant's chunks and compares them all, which is exact. An approximate vector index (HNSW)
 is worth adding when a single tenant has very many chunks.
 
+## How a question is answered
+
+`POST /ask` runs three steps, built as a LangGraph graph in `app/answering.py`:
+
+1. **Classify.** The model sorts the question into: current answer, as of a date, what changed,
+   or out of scope. Out of scope ("write me a poem") stops here.
+2. **Retrieve.** The search above finds the best 5 passages. If there are none, or the best one
+   scores very low, it stops here with "not found" and no second model call.
+3. **Generate.** The model returns each sentence of the answer with a passage number and an
+   exact quote from it, or nothing if the answer is not there.
+
+**The model does not get the last word.** Code checks that each quote really is in the passage
+it names. A sentence that fails is removed, and if none are left the answer is "not found".
+The document and page come from our database, never from the model, so it cannot invent a
+citation. This proves that the quote is real, not that the sentence describes it correctly.
+
+**The daily cap.** `DAILY_MODEL_CALLS` (500 by default) limits model calls across all tenants.
+The count is in Postgres, so it survives restarts and is shared by every process. Checking and
+adding one is a single SQL statement, so simultaneous requests cannot pass the limit. It is
+counted before the call, so failed calls count too. After that, `/ask` returns 429 until
+midnight UTC. All code gets its model from `get_model()`, which does the counting.
+
+**The low-score check** compares the best passage's reranker score with a minimum of -8. On the
+40 questions below plus 20 that the documents do not answer
+(`docker compose run --rm eval python -m eval.not_found`):
+
+| Questions | Stopped as "not found" |
+|---|---|
+| Answerable | 0 of 40 |
+| Unanswerable | 9 of 20 |
+
+The minimum was chosen on these same questions, so expect a little worse on new ones. It is
+low on purpose: the two groups overlap, and at -5 it wrongly stopped 7 answerable questions.
+It catches only clearly unrelated questions. The rest depend on the model saying that the
+answer is not there, which cannot be measured until a real model replaces the mock.
+
 ## Search results so far
 
 40 questions on the demo documents, each with one expected page: 15 original and 25 harder
@@ -136,9 +173,17 @@ manual (Apache 2.0), which is in `demo/`.
 - Missing spaces are only noticed in runs of 24 letters or more. Shorter ones are left as they
   are: on 2 of the manual's 125 pages, single joined words such as "Sessionmethod" remain.
 - Changing the chunk size or how text is read does not update documents already processed. Upload them again.
+- The mock model matches words, not meaning. It needs a sentence with at least two thirds of
+  the question's main words, so it often says "not found" when an answer is worded differently,
+  and can still quote a sentence that does not answer the question.
+- "As of" and "what changed" questions are recognised, but answered from all documents with a
+  warning, because versions come in step 5.
+- With `RERANK=false` the low-score check is off, since only the reranker's score shows how
+  good a match is.
 - Search does not know about versions yet. Old and new circulars are searched alike, and some
   of the demo circulars are themselves marked "Withdrawn" by RBI.
-- Search is for English only, and searches do not have a rate limit yet.
+- Search is for English only, and searches and questions do not have
+  a per-user rate limit yet.
 
 - OCR reads English only.
 - A page with any text of its own is not OCRed, so a scan with a typed header or page number

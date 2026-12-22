@@ -9,6 +9,8 @@ Email = Annotated[EmailStr, AfterValidator(str.lower)]
 Password = Annotated[str, Field(min_length=10, max_length=128)]
 Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 
+Question = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
+
 
 class Input(BaseModel):
     # Unknown fields, such as a tenant_id, are an error rather than silently ignored.
@@ -50,10 +52,12 @@ class UploadIn(Input):
 
 
 class SearchIn(Input):
-    question: Annotated[
-        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)
-    ]
+    question: Question
     limit: int = Field(default=5, ge=1, le=20)
+
+
+class AskIn(Input):
+    question: Question
 
 
 class TokenOut(Output):
@@ -93,3 +97,19 @@ class SearchResultOut(Output):
     page: int
     text: str
     score: float
+
+
+class CitationOut(Output):
+    number: int
+    document_id: UUID
+    title: str
+    page: int
+    quote: str
+
+
+class AnswerOut(Output):
+    status: Literal["answered", "not_found", "out_of_scope"]
+    intent: Literal["current", "as_of", "what_changed", "out_of_scope"]
+    answer: str
+    citations: list[CitationOut]
+    note: str | None

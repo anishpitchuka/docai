@@ -1,0 +1,22 @@
+[
+  {"tenant": "rbi", "question": "What is the current repo rate?"},
+  {"tenant": "rbi", "question": "What is the minimum credit score needed to get a credit card?"},
+  {"tenant": "rbi", "question": "How much of my savings is covered by deposit insurance if the bank fails?"},
+  {"tenant": "rbi", "question": "What is the maximum amount I can send in one UPI payment?"},
+  {"tenant": "rbi", "question": "How do I exchange a torn currency note?"},
+  {"tenant": "rbi", "question": "What documents do I need to open a savings account for a child?"},
+  {"tenant": "rbi", "question": "What share of a home's price can a bank lend me?"},
+  {"tenant": "rbi", "question": "How many days of maternity leave do bank employees get?"},
+  {"tenant": "rbi", "question": "Who won the football World Cup in 2022?"},
+  {"tenant": "rbi", "question": "How long should I boil an egg?"},
+  {"tenant": "requests", "question": "How do I open a WebSocket connection?"},
+  {"tenant": "requests", "question": "How do I pull all the links out of an HTML page?"},
+  {"tenant": "requests", "question": "How do I schedule a script to run every night?"},
+  {"tenant": "requests", "question": "How do I connect to a PostgreSQL database?"},
+  {"tenant": "requests", "question": "How do I fill in and submit a web form in a headless browser?"},
+  {"tenant": "requests", "question": "How do I build a REST API server with routes?"},
+  {"tenant": "requests", "question": "How do I send an email with an attachment?"},
+  {"tenant": "requests", "question": "What is the salary of a Requests maintainer?"},
+  {"tenant": "requests", "question": "What is the capital of Australia?"},
+  {"tenant": "requests", "question": "How do I train a neural network?"}
+]
