@@ -1,0 +1,35 @@
+# What the server changes. deploy/server-setup.sh writes COMPOSE_FILE into .env, so that a plain
+# "docker compose up -d" on the server reads both files.
+#
+# "unless-stopped" brings everything back by itself when the server is started again.
+
+services:
+  # Only the web container is reachable from outside. The database and the API have no port.
+  db:
+    ports: !reset []
+    restart: unless-stopped
+
+  api:
+    ports: !reset []
+    restart: unless-stopped
+    environment: &aws
+      S3_BUCKET: ${S3_BUCKET:?}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+
+  worker:
+    environment: *aws
+
+  web:
+    ports: !override
+      - "80:80"
+      - "443:443"
+    restart: unless-stopped
+    environment:
+      # A name here makes Caddy get a certificate, renew it, and send HTTP visitors to HTTPS.
+      SITE_ADDRESS: ${SITE_ADDRESS:?}
+    volumes:
+      # Keeps the certificate. Asking for a new one at every start would hit a limit.
+      - caddy:/data
+
+volumes:
+  caddy:

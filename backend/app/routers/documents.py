@@ -104,11 +104,12 @@ def get_page(document_id: UUID, number: int, user: CurrentUser, session: Session
     document = find_document(session, user, document_id)
     if not 1 <= number <= (document.page_count or 0):
         raise HTTPException(404, "This document has no such page")
-    path = storage.file_path(user.tenant_id, document.id)
+    tenant_id = user.tenant_id
     # Hands the database connection back while the page is drawn.
     session.commit()
     try:
-        image = draw_page(path, number)
+        with storage.local_copy(tenant_id, document_id) as path:
+            image = draw_page(path, number)
     except ExtractionError as error:
         raise HTTPException(422, str(error)) from None
     # no-store: the browser must not keep it after signing out.

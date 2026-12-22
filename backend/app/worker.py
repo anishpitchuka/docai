@@ -7,6 +7,7 @@ place in the queue are saved in the same transaction.
 import logging
 import time
 from dataclasses import dataclass
+from pathlib import Path
 from uuid import UUID
 
 from sqlalchemy import func, text, update
@@ -62,7 +63,25 @@ def save(session: Session, job: Job, **values) -> None:
 
 
 def process(job: Job) -> None:
-    path = storage.file_path(job.tenant_id, job.document_id)
+    with storage.local_copy(job.tenant_id, job.document_id) as path:
+        chunks = read(job, path)
+    for start in range(0, len(chunks), EMBED_BATCH):
+        batch = chunks[start : start + EMBED_BATCH]
+        for item, embedding in zip(batch, embed_chunks([c.text for c in batch]), strict=True):
+            item.embedding = embedding
+        # Keeps the heartbeat fresh while a long document is embedded.
+        with SessionLocal.begin() as session:
+            save(session, job)
+    # One transaction, so a document is never "ready" with only some of its chunks.
+    with SessionLocal.begin() as session:
+        save(session, job, status="ready", error=None)
+        session.add_all(chunks)
+        session.flush()
+        suggest_replacements(session, job.tenant_id, job.document_id)
+
+
+def read(job: Job, path: Path) -> list[Chunk]:
+    """The text of every page, in chunks, saving the progress as it goes."""
     reader = open_pdf(path)
     page_count = len(reader.pages)
     with SessionLocal.begin() as session:
@@ -90,19 +109,7 @@ def process(job: Job) -> None:
 
     if not chunks:
         raise ExtractionError("No text was found in this PDF")
-    for start in range(0, len(chunks), EMBED_BATCH):
-        batch = chunks[start : start + EMBED_BATCH]
-        for item, embedding in zip(batch, embed_chunks([c.text for c in batch]), strict=True):
-            item.embedding = embedding
-        # Keeps the heartbeat fresh while a long document is embedded.
-        with SessionLocal.begin() as session:
-            save(session, job)
-    # One transaction, so a document is never "ready" with only some of its chunks.
-    with SessionLocal.begin() as session:
-        save(session, job, status="ready", error=None)
-        session.add_all(chunks)
-        session.flush()
-        suggest_replacements(session, job.tenant_id, job.document_id)
+    return chunks
 
 
 def run_once() -> bool:

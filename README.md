@@ -34,6 +34,60 @@ docker compose run --rm --build test
 The tests run in a container because they use real Tesseract and poppler. They also use real
 Postgres, in a separate `docai_test` database that is recreated each run.
 
+GitHub Actions runs the same tests, and the frontend build, on every push. It has no access to AWS and
+does not deploy.
+
+## Deploy it on AWS
+
+One EC2 server runs everything with Docker Compose: Caddy, the API, the worker and Postgres, with the
+search models inside the API and the worker. Uploaded files go to a private S3 bucket and answers come
+from Amazon Nova on Bedrock.
+
+| us-east-1, in US dollars a month | Running all the time | Stopped |
+|---|---|---|
+| Server, m7i-flex.large (2 CPUs, 8 GB) | 69.90 | 0 |
+| Disk, 30 GB | 2.40 | 2.40 |
+| Fixed address | 3.65 | 3.65 |
+| S3, for 1 GB | 0.02 | 0.02 |
+| **Total, before Nova at about $0.002 a question** | **about 76** | **about 6** |
+
+About 20 hours of demos a month comes to about $8. Set up a budget alert before you start.
+
+**Create it.** You need the AWS CLI, signed in with `aws login`, and Bash (Git Bash on Windows). The
+server downloads the code from GitHub, so the repository must be public.
+
+1. Run `deploy/create.sh <domain> <repository address>`. It prints the server's ID and address.
+2. Point the domain at that address. A free name from duckdns.org works.
+3. Open a shell on the server with `aws ssm start-session --region us-east-1 --target <server ID>`, then
+   `sudo -i` and `cd /opt/docai`. This needs AWS's Session Manager plugin. Setup is over when
+   `/var/log/cloud-init-output.log` says "server-setup finished".
+4. Create an organisation while the site is still closed:
+   `docker compose exec api python -m app.new_organisation "Name" admin@example.com`
+5. Open the site: `docker compose up -d web`. Caddy gets the HTTPS certificate by itself.
+
+**Stop and start it.** The address, the data and the certificate stay, and the app starts by itself. The
+server also stops itself at 1:00 every night in India, in case it is forgotten.
+
+```
+aws ec2 stop-instances --region us-east-1 --instance-ids <server ID>
+aws ec2 start-instances --region us-east-1 --instance-ids <server ID>
+```
+
+**Delete it.** `deploy/delete.sh` lists what it found, asks you to type "delete", then removes the server
+with its disk, the address, the firewall, the bucket with every file, and the role. Then it lists
+anything left over. Remove the domain name yourself.
+
+**Choices.**
+- *No AWS keys anywhere.* The server has an IAM role, and AWS gives it temporary keys that change by
+  themselves. The role can call one model, use the uploads folder of one bucket, and be managed by
+  Session Manager.
+- *Only ports 80 and 443 are open.* There is no SSH. Session Manager works because the server calls AWS,
+  so nothing has to listen. Postgres and the API can only be reached from inside Docker.
+- *The bucket's file names are our own IDs*, starting with the tenant's. The browser never talks to S3: the
+  API checks the tenant first, then fetches the file.
+- *Secrets are generated on the server* and are never copied off it.
+- *One server* is cheap and easy to explain. The price is that the site is down while it is stopped.
+
 ## How tenants are kept apart
 
 1. **The API** takes the tenant from the signed login token, never from the request, and
@@ -407,7 +461,9 @@ for the free one. Every answer is in `backend/eval/results`.
 - One worker takes documents in order of upload, so a long scan delays everyone behind it.
 - Files are at most 50 MB and 1000 pages. The API checks the size after receiving the file,
   but Caddy, which every browser request goes through, already stops anything over 52 MB.
-- Files are stored in a Docker volume until the AWS step moves them to S3.
+- One server runs everything, so there is no spare if it fails, and the site is down while it is stopped.
+- The database is on the server's disk with no automatic backup.
+- The server's Ubuntu applies its own security updates, but new versions of the app are installed by hand.
 - One email belongs to one organisation.
 - No email is sent. An admin passes on temporary passwords, and there is no self-service
   reset: a sole admin who forgets their password is locked out.

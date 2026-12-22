@@ -1,5 +1,6 @@
 # Serves the built pages, and passes /api on to the API. Being one address, it needs no CORS.
-:80 {
+# SITE_ADDRESS is set only on the server. Without it this is plain HTTP on port 80.
+{$SITE_ADDRESS::80} {
 	encode
 
 	header {
@@ -7,6 +8,8 @@
 		Content-Security-Policy "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'"
 		X-Content-Type-Options nosniff
 		Referrer-Policy no-referrer
+		# Browsers obey this only over HTTPS: never use plain HTTP here again, for a year.
+		Strict-Transport-Security max-age=31536000
 	}
 
 	handle_path /api/* {

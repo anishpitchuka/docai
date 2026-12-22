@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     # Off unless switched on, so that forgetting the setting is the safe mistake.
     allow_signup: bool = False
     upload_dir: Path
+    # Empty keeps uploads in upload_dir, on this machine's own disk.
+    s3_bucket: str = ""
     model_dir: Path = Path("/models")
     max_upload_mb: int = 50
     max_pages: int = 1000
