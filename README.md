@@ -46,7 +46,8 @@ separate worker container then does the slow part. Poll `GET /documents/{id}` to
 1. **Text.** Each page's own text is read with pypdf. Only a page with none is drawn as an
    image and read by Tesseract.
 2. **Chunks.** Each page is split at paragraphs, then lines, sentences and words, into chunks
-   of up to 2000 characters that overlap by up to 400. A chunk never crosses a page, so a
+   of up to 500 tokens that overlap by up to 100. Tokens are counted by the embedding
+   model itself, which ignores anything past 512, so no chunk is cut off. A chunk never crosses a page, so a
    citation can point at exactly one page.
 3. **Save.** All chunks and the `ready` status are saved in one transaction.
 
@@ -66,8 +67,9 @@ its document is picked up again after 5 minutes, up to 3 attempts.
    and the top 30 are kept. This catches exact names and codes that step 1 can miss.
 3. **Combine.** The two scores are on different scales, so only positions count: a chunk earns
    1 / (60 + position) from each list (reciprocal rank fusion).
-4. **Rerank.** A second local model (`ms-marco-MiniLM-L6-v2`) reads the question together with
-   each of the top 20 chunks and puts them in their final order.
+4. **Rerank (optional, off by default).** A second local model (`ms-marco-MiniLM-L6-v2`) reads
+   the question together with each of the top 20 chunks and puts them in their final order.
+   Set `RERANK=true` in `.env` to turn it on.
 
 Steps 1 to 3 are one SQL query. Each search filters by tenant before it picks its top 30, so
 another tenant's chunks cannot even take up places. Row-level security is still underneath.
@@ -78,21 +80,44 @@ is worth adding when a single tenant has very many chunks.
 
 ## Search results so far
 
-15 questions on the demo documents, each with one expected page. The questions were written
-from the documents before any search was run. A hit means a chunk from that page is in the
-top 5.
+40 questions on the demo documents, each with one expected page: 15 original and 25 harder
+ones that avoid the documents' wording. All were written from the source pages before any
+search was run on them, and none has been changed since.
 
-| Search | In top 5 | In first place | Time per question |
-|---|---|---|---|
-| Vector only | 14 of 15 | 9 of 15 | about 0.04 s |
-| Hybrid | 15 of 15 | 13 of 15 | about 0.04 s |
-| Hybrid + reranking | 15 of 15 | 12 of 15 | about 2.3 s |
+"Top 5" and "first" count questions where a chunk from the expected page is in the top 5, or
+is the first result. "Answer" is stricter: the chunk must contain the answer's own words. It
+was recorded for the 25 harder questions only.
 
-Times are from a 12-thread laptop with no GPU. With 15 questions, one question is 7 points, so
-the differences are too small to prove much. So far reranking has not earned its 2 seconds. The
-100-question eval in step 7 will decide whether it stays.
+| Run | Search | Top 5 (of 40) | First (of 40) | Answer (of 25) | Time |
+|---|---|---|---|---|---|
+| 1. Baseline, 2000-character chunks | Vector | 33 | 16 | 19 | 0.07 s |
+| | Hybrid | 35 | 26 | 18 | 0.07 s |
+| | Hybrid + reranking | 35 | 20 | 20 | 2.3 s |
+| **2. 500-token chunks (current)** | Vector | 34 | 20 | 19 | 0.05 s |
+| | **Hybrid (default)** | **32** | **26** | **18** | **0.04 s** |
+| | Hybrid + reranking | 36 | 23 | 21 | 2.6 s |
+| 3. Run 2 + pdfplumber on every page | Vector | 35 | 20 | 19 | 0.04 s |
+| | Hybrid | 35 | 25 | 19 | 0.04 s |
+| | Hybrid + reranking | 36 | 20 | 20 | 2.4 s |
+| 4. Run 2 + pdfplumber on damaged pages only | Vector | 36 | 20 | 21 | 0.06 s |
+| | Hybrid | 33 | 25 | 18 | 0.05 s |
+| | Hybrid + reranking | 36 | 22 | 21 | 2.9 s |
 
-To repeat it (about 2 minutes, mostly spent embedding the documents):
+One question is 2.5 points, so differences of one to three questions may be chance. Times are
+the median of 10 questions on a 12-thread laptop with no GPU.
+
+- **Token-sized chunks** stopped 56 of 306 chunks being cut off, but did not clearly improve
+  search. Hybrid found three fewer pages in the top 5, with the same number in first place.
+- **Reranking** finds more in the top 5 but puts fewer right answers first, and takes about 60
+  times as long. That is not a clear win, so it is off.
+- **pdfplumber** was tried because pypdf loses spaces in the Requests manual, and not adopted.
+  It repaired all 195 damaged runs of words, but search did not clearly improve. On every page
+  it also reads straight across table columns, which mixes the old and new wording in RBI's
+  amendment circular.
+
+The 100-question eval in step 7 will revisit all three.
+
+To repeat the current run (about 4 minutes, mostly embedding and reranking):
 
 ```
 python demo/fetch.py
@@ -105,11 +130,9 @@ manual (Apache 2.0), which is in `demo/`.
 
 ## Known limitations
 
-- The embedding model reads only the first 512 tokens of a chunk. In the demo data that cuts
-  the end off 5 of 144 RBI chunks and 51 of 162 Requests chunks. Word search still covers the
-  rest. Chunk size will be tuned with the full eval.
 - pypdf loses the spaces in some lines of the Requests manual ("Ifyouneedthat"), and word
-  search cannot match those lines.
+  search cannot match those lines. This affects 69 of its 125 pages, and none of the RBI ones.
+- Changing the chunk size does not update documents already processed. Upload them again.
 - Search does not know about versions yet. Old and new circulars are searched alike, and some
   of the demo circulars are themselves marked "Withdrawn" by RBI.
 - Search is for English only, and searches do not have a rate limit yet.
