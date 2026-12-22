@@ -3,6 +3,9 @@
 Document Q&A that knows when one document replaces another. See [PROJECT.md](PROJECT.md)
 for the spec.
 
+**[Watch the 2-minute demo](docs/demo.mp4)**, recorded on the live site. It has captions and no sound, and the waits
+for answers are cut.
+
 **Live site:** https://docai-anish.duckdns.org. It is switched on only for demos, to save money, and
 sign-up is closed.
 
