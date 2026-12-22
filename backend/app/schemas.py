@@ -49,6 +49,13 @@ class UploadIn(Input):
     title: Name | None = None
 
 
+class SearchIn(Input):
+    question: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)
+    ]
+    limit: int = Field(default=5, ge=1, le=20)
+
+
 class TokenOut(Output):
     access_token: str
     token_type: str = "bearer"
@@ -77,3 +84,12 @@ class DocumentOut(Output):
     page_count: int | None
     pages_done: int
     ocr_pages: int
+
+
+class SearchResultOut(Output):
+    chunk_id: UUID
+    document_id: UUID
+    title: str
+    page: int
+    text: str
+    score: float

@@ -14,6 +14,9 @@ dependencies = [
     "uvicorn>=0.32",
     "pypdf[crypto]>=5.1",
     "python-multipart>=0.0.20",
+    "pgvector>=0.4",
+    "sentence-transformers>=5.1",
+    "torch>=2.6",
 ]
 
 [dependency-groups]
@@ -26,3 +29,12 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+# The server has no GPU. The default Linux build of torch adds several GB of CUDA files.
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true

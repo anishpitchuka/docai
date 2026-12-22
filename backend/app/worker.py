@@ -19,8 +19,11 @@ from app.config import settings
 from app.db import SessionLocal, set_tenant
 from app.extraction import ExtractionError, open_pdf, read_page
 from app.models import Chunk, Document
+from app.ranking import embed_chunks
 
 log = logging.getLogger("worker")
+
+EMBED_BATCH = 32
 
 
 @dataclass(frozen=True)
@@ -85,6 +88,13 @@ def process(job: Job) -> None:
 
     if not chunks:
         raise ExtractionError("No text was found in this PDF")
+    for start in range(0, len(chunks), EMBED_BATCH):
+        batch = chunks[start : start + EMBED_BATCH]
+        for item, embedding in zip(batch, embed_chunks([c.text for c in batch]), strict=True):
+            item.embedding = embedding
+        # Keeps the heartbeat fresh while a long document is embedded.
+        with SessionLocal.begin() as session:
+            save(session, job)
     # One transaction, so a document is never "ready" with only some of its chunks.
     with SessionLocal.begin() as session:
         save(session, job, status="ready", error=None)

@@ -1,6 +1,7 @@
 from datetime import datetime
 from uuid import UUID, uuid4
 
+from pgvector.sqlalchemy import VECTOR
 from sqlalchemy import DateTime, ForeignKey, Text, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
@@ -57,3 +58,4 @@ class Chunk(Base):
     position: Mapped[int]
     page: Mapped[int]
     text: Mapped[str]
+    embedding: Mapped[list[float]] = mapped_column(VECTOR(384))

@@ -1,7 +1,20 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 
-from app.routers import auth, documents, health, users
+from app.ranking import embedder, reranker
+from app.routers import auth, documents, health, search, users
 
-app = FastAPI(title="DocAI")
-for module in (health, auth, users, documents):
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    """Load the models before taking requests, so the first question is not a slow one."""
+    embedder()
+    reranker()
+    yield
+
+
+app = FastAPI(title="DocAI", lifespan=lifespan)
+for module in (health, auth, users, documents, search):
     app.include_router(module.router)
