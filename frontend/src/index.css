@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  /* Removes every colour, radius and shadow Tailwind ships with. Only what is below exists. */
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-paper: #f5f6f2;
+  --color-sheet: #fdfdfb;
+  --color-ink: #161a17;
+  --color-muted: #565e58;
+  --color-line: #d2d7ce;
+  --color-past: #a9b3aa;
+  --color-green: #1d4d35;
+  --color-green-wash: #dfeae1;
+  --color-amber: #744700;
+  --color-amber-wash: #f7ecd2;
+  --color-red: #8c2a1c;
+  --color-red-wash: #f5e2dd;
+
+  --font-sans: "Public Sans Variable", system-ui, sans-serif;
+  /* Only for words copied from a document, so a quote never looks like the app talking. */
+  --font-source: "Source Serif 4 Variable", Georgia, serif;
+}
+
+@layer base {
+  html {
+    accent-color: var(--color-green);
+    color-scheme: light;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-variant-numeric: tabular-nums;
+  }
+  ::selection {
+    background: var(--color-green);
+    color: var(--color-sheet);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  dialog::backdrop {
+    background: rgb(22 26 23 / 0.45);
+  }
+}
+
+@utility gap-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--color-amber) 0 2px,
+    var(--color-amber-wash) 2px 6px
+  );
+}

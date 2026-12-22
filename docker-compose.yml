@@ -49,6 +49,14 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  # The web interface, and the only address a browser needs.
+  web:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:3000:80"
+    depends_on:
+      - api
+
   # Reads uploaded PDFs. A separate process, so slow OCR never slows the API down.
   worker:
     image: docai-api

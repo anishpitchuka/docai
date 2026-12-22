@@ -1,0 +1,26 @@
+# Serves the built pages, and passes /api on to the API. Being one address, it needs no CORS.
+:80 {
+	encode
+
+	header {
+		# Only our own files may run or load. blob: is for the page pictures.
+		Content-Security-Policy "default-src 'self'; img-src 'self' blob:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+
+	handle_path /api/* {
+		# Stops an oversized upload early. The API checks its own 50 MB limit after this.
+		request_body {
+			max_size 52MB
+		}
+		reverse_proxy api:8000
+	}
+
+	handle {
+		root * /srv
+		# /ask and the like are screens inside index.html, not files.
+		try_files {path} /index.html
+		file_server
+	}
+}
