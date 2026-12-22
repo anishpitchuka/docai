@@ -14,6 +14,8 @@ Needs the documents that eval.retrieval and "eval.versions load" put in the data
 
     docker compose run --rm eval python -m eval.answers mock
     python -m eval.answers nova       (costs money: see "Using Nova" in the README)
+    python -m eval.answers nova retry   (asks again only what ended in an error)
+    python -m eval.answers nova regrade (grades the saved answers again, asking nothing)
 """
 
 import json
@@ -26,6 +28,7 @@ from pathlib import Path
 from statistics import median, quantiles
 
 import torch
+from botocore.exceptions import ClientError
 
 from app import llm
 from app.answering import answer_question
@@ -37,7 +40,8 @@ FOLDER = Path(__file__).parent
 TENANT_IDS = {**TENANTS, "versions": versions.TENANT}
 # Dollars per million tokens, from AWS's price list for us-east-1 on 22 December 2026.
 PRICE_IN, PRICE_OUT = 0.33, 2.75
-THREE, ONE = r"three|\b3\b", r"\bone\b|\b1\b"
+# With "day", or the "(1)" of a numbered paragraph would count as the answer.
+THREE, ONE = r"\b(three|3)\W+day", r"\b(one|1)\W+day"
 FACTS = {
     versions.THREE_DAYS: ([THREE], None),
     versions.ONE_DAY: ([ONE], THREE),
@@ -97,10 +101,19 @@ def watch(name: str) -> None:
             return claims
 
         def converse(self, **request):
-            started = time.perf_counter()
-            reply = super().converse(**request)
-            used.append({**reply["usage"], "seconds": time.perf_counter() - started})
-            return reply
+            """New AWS accounts may only make a few calls a minute, so wait when told to."""
+            for _ in range(20):
+                try:
+                    reply = super().converse(**request)
+                except ClientError as error:
+                    if error.response["Error"]["Code"] != "ThrottlingException":
+                        raise
+                    time.sleep(10)
+                else:
+                    # Bedrock's own time, without our waiting.
+                    used.append({**reply["usage"], "ms": reply["metrics"]["latencyMs"]})
+                    return reply
+            raise llm.ModelFailed("still throttled after 20 tries")
 
     llm.MODELS[name] = Watched
 
@@ -159,9 +172,8 @@ def report(rows: list[dict]) -> None:
         part = [row for row in rows if row["group"] == group]
         print(f"{title:<42}{sum(row['correct'] for row in part)} of {len(part)}")
     hard = [r for r in rows if r.get("file") == "questions_unanswerable_hard"]
-    print(
-        f"{'  of which close to a covered subject':<42}{sum(r['correct'] for r in hard)} of {len(hard)}"
-    )
+    passed = sum(row["correct"] for row in hard)
+    print(f"{'  of which close to a covered subject':<42}{passed} of {len(hard)}")
     can = [row for row in rows if row["group"] != "unanswerable"]
     refused = sum(row["status"] in ("not_found", "out_of_scope") for row in can)
     wrong = sum(row["status"] == "answered" and not row["correct"] for row in can)
@@ -177,23 +189,42 @@ def report(rows: list[dict]) -> None:
     if calls:
         tokens_in, tokens_out = (sum(c[k] for c in calls) for k in ("inputTokens", "outputTokens"))
         cost = (tokens_in * PRICE_IN + tokens_out * PRICE_OUT) / 1e6
-        times = [sum(c["seconds"] for c in row["calls"]) for row in rows if row["calls"]]
         print(f"{len(calls)} calls, {tokens_in} tokens in, {tokens_out} out, ${cost:.4f}")
-        print(
-            f"Model time per question: median {median(times):.1f} s, p95 {quantiles(times, n=20)[-1]:.1f} s"
-        )
+        times = [call["ms"] / 1000 for call in calls if "ms" in call]
+        if len(times) > 1:
+            p95 = quantiles(times, n=20)[-1]
+            print(f"Time per call: median {median(times):.1f} s, p95 {p95:.1f} s, of {len(times)}")
 
 
 def main() -> None:
-    name = sys.argv[1]
-    items = questions()
-    if len(sys.argv) > 2:  # a cheap trial: every nth question
-        items = items[:: int(sys.argv[2])]
-    with ProcessPoolExecutor(4, get_context("spawn"), initializer=watch, initargs=(name,)) as pool:
-        rows = list(pool.map(ask, items))
-    if len(sys.argv) == 2:
+    name, *options = sys.argv[1:]
+    items, saved = questions(), FOLDER / "results" / f"{name}.json"
+    rows: list[dict] = []
+    if options == ["regrade"]:
+        rows = json.loads(saved.read_text(encoding="utf-8"))
+        # Only the marking rules. An item's own "answer" is the source's words, not the model's.
+        for row, item in zip(rows, items, strict=True):
+            row |= {key: item[key] for key in ("facts", "wrong") if key in item}
+        rows = [row | grade(row) for row in rows]
+        saved.write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        report(rows)
+        return
+    if options == ["retry"]:
+        rows = json.loads(saved.read_text(encoding="utf-8"))
+        assert [row["question"] for row in rows] == [item["question"] for item in items]
+    elif options:  # a cheap trial: every nth question
+        items = items[:: int(options[0])]
+    waiting = [n for n in range(len(items)) if not rows or rows[n]["status"] == "error"]
+    rows = rows or [{} for _ in items]
+    # Two at a time for Nova, because of the limit on calls a minute.
+    with ProcessPoolExecutor(
+        2 if name == "nova" else 4, get_context("spawn"), initializer=watch, initargs=(name,)
+    ) as pool:
+        for n, row in zip(waiting, pool.map(ask, [items[n] for n in waiting]), strict=True):
+            rows[n] = row
+    if options in ([], ["retry"]):
         text = json.dumps(rows, indent=1, ensure_ascii=False)
-        (FOLDER / "results" / f"{name}.json").write_text(text + "\n", encoding="utf-8")
+        saved.write_text(text + "\n", encoding="utf-8")
     report(rows)
 
 

@@ -1,0 +1,2300 @@
+[
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "failed-transactions-2019",
+  "page": 4,
+  "question": "The ATM took money from my account but gave me no cash. How much compensation do I get for each day of delay?",
+  "facts": [
+   "100"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "unauthorised-transactions-2017",
+  "page": 4,
+  "question": "What is the most the holder of a BSBD account can lose if they report a fraudulent transaction late?",
+  "facts": [
+   "5,?000"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "unauthorised-transactions-2017",
+  "page": 6,
+  "question": "Who has to prove that the customer was at fault for an unauthorised transaction?",
+  "facts": [
+   "\\bbank"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 9,
+  "question": "What happens to a credit card that nobody has used for over a year?",
+  "facts": [
+   "clos"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 15,
+  "question": "Can my bank make me take a debit card in order to get some other service?",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2022",
+  "page": 7,
+  "question": "How many days does a borrower have to back out of a digital loan with a tenor of seven days or more?",
+  "facts": [
+   "three|\\b3\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2025",
+  "page": 12,
+  "question": "If borrower data is processed abroad, how soon must it be deleted there and brought back to India?",
+  "facts": [
+   "24|twenty-four"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "Further, in case the data is processed outside India, the same shall be deleted from servers outside India and brought back to India within 24 hours of processing. [1]",
+  "citations": [
+   {
+    "title": "digital-lending-2025",
+    "page": 12,
+    "quote": "Further, in case the data is processed outside India, the same shall be deleted from servers outside India and brought back to India within 24 hours of processing."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Further, in case the data is processed outside India, the same shall be deleted from servers outside India and brought back to India within 24 hours of processing.",
+    "source": 1,
+    "quote": "Further, in case the data is processed outside India, the same shall be deleted from servers outside India and brought back to India within 24 hours of processing."
+   }
+  ],
+  "calls": [],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2025",
+  "page": 17,
+  "question": "What share of a loan portfolio can a default loss guarantee cover at most?",
+  "facts": [
+   "five|\\b5\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 18,
+  "question": "How do I stop Requests from following redirects?",
+  "facts": [
+   "allow_redirects"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "For example, GitHub redirects all HTTP requests to HTTPS: >>> r = requests.get('http://github.com/') >>> r.url 'https://github.com/' >>> r.status_code 200 >>> r.history [<Response [301]>] If you’re using GET, OPTIONS, POST, PUT, PATCH or DELETE, you can disable redirection handling with the allow_redirects parameter: >>> r = requests.get('http://github.com/', allow_redirects=False) >>> r.status_code 301 >>> r.history [] If you’re using HEAD, you can enable redirection as well: >>> r = requests.head('http://github.com/', allow_redirects=True) >>> r.url 'https://github.com/' >>> r.history [<Response [301]>] 2.2.14 Timeouts You can tell Requests to stop waiting for a response after a given number of seconds with the timeout parameter. [1]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 18,
+    "quote": "For example, GitHub redirects all HTTP requests to HTTPS: >>> r = requests.get('http://github.com/') >>> r.url 'https://github.com/' >>> r.status_code 200 >>> r.history [<Response [301]>] If you’re using GET, OPTIONS, POST, PUT, PATCH or DELETE, you can disable redirection handling with the allow_redirects parameter: >>> r = requests.get('http://github.com/', allow_redirects=False) >>> r.status_code 301 >>> r.history [] If you’re using HEAD, you can enable redirection as well: >>> r = requests.head('http://github.com/', allow_redirects=True) >>> r.url 'https://github.com/' >>> r.history [<Response [301]>] 2.2.14 Timeouts You can tell Requests to stop waiting for a response after a given number of seconds with the timeout parameter."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "For example, GitHub redirects all HTTP requests to HTTPS: >>> r = requests.get('http://github.com/') >>> r.url 'https://github.com/' >>> r.status_code 200 >>> r.history [<Response [301]>] If you’re using GET, OPTIONS, POST, PUT, PATCH or DELETE, you can disable redirection handling with the allow_redirects parameter: >>> r = requests.get('http://github.com/', allow_redirects=False) >>> r.status_code 301 >>> r.history [] If you’re using HEAD, you can enable redirection as well: >>> r = requests.head('http://github.com/', allow_redirects=True) >>> r.url 'https://github.com/' >>> r.history [<Response [301]>] 2.2.14 Timeouts You can tell Requests to stop waiting for a response after a given number of seconds with the timeout parameter.",
+    "source": 1,
+    "quote": "For example, GitHub redirects all HTTP requests to HTTPS: >>> r = requests.get('http://github.com/') >>> r.url 'https://github.com/' >>> r.status_code 200 >>> r.history [<Response [301]>] If you’re using GET, OPTIONS, POST, PUT, PATCH or DELETE, you can disable redirection handling with the allow_redirects parameter: >>> r = requests.get('http://github.com/', allow_redirects=False) >>> r.status_code 301 >>> r.history [] If you’re using HEAD, you can enable redirection as well: >>> r = requests.head('http://github.com/', allow_redirects=True) >>> r.url 'https://github.com/' >>> r.history [<Response [301]>] 2.2.14 Timeouts You can tell Requests to stop waiting for a response after a given number of seconds with the timeout parameter."
+   }
+  ],
+  "calls": [],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 19,
+  "question": "Which base class do all the exceptions raised by Requests inherit from?",
+  "facts": [
+   "requestexception"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 30,
+  "question": "How do I make DNS lookups happen on the SOCKS proxy instead of on my machine?",
+  "facts": [
+   "socks5h"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 35,
+  "question": "How can I retry failed connections automatically with a backoff?",
+  "facts": [
+   "urllib3|max_retries"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 36,
+  "question": "How do I set one time limit for connecting and a different one for reading?",
+  "facts": [
+   "tuple|timeout=\\("
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 37,
+  "question": "How do I stop Requests from using the credentials in my netrc file?",
+  "facts": [
+   "trust_env"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "netrc Authentication If no authentication method is given with the auth argument, Requests will attempt to get the authentication credentials for the URL’s hostname from the user’s netrc file. [1]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 37,
+    "quote": "netrc Authentication If no authentication method is given with the auth argument, Requests will attempt to get the authentication credentials for the URL’s hostname from the user’s netrc file."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "netrc Authentication If no authentication method is given with the auth argument, Requests will attempt to get the authentication credentials for the URL’s hostname from the user’s netrc file.",
+    "source": 3,
+    "quote": "netrc Authentication If no authentication method is given with the auth argument, Requests will attempt to get the authentication credentials for the URL’s hostname from the user’s netrc file."
+   }
+  ],
+  "calls": [],
+  "correct": false,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 44,
+  "question": "What version number does a release get when it contains breaking changes?",
+  "facts": [
+   "\\d\\.0\\.0|x\\.0\\.0|major"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 6,
+  "question": "I was given an upgraded card I never asked for and billed for it. What does the bank owe me on top of cancelling the bill?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "twice|double|two times"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 7,
+  "question": "At what times of day may salespeople phone me about a new card?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "10",
+   "19|7"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 11,
+  "question": "If I give up my card because the fees went up, can I be billed for leaving?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 12,
+  "question": "Do I pay fees on a purchase I have reported as a scam while it is still being looked into?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 14,
+  "question": "How are card companies meant to secretly test whether their sales agents behave properly?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "mystery"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 20,
+  "question": "Should I be given a reference number if I complain by telephone?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "yes|complaint number|docket"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 30,
+  "question": "Does phoning customer care count as using my card, so that it is not shut for inactivity?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 33,
+  "question": "Can I be charged for spending past my card's limit if I never agreed to that?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "unauthorised-transactions-2017",
+  "page": 3,
+  "question": "I told a caller my password and money was stolen. Who pays for what went missing before I alerted the bank?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "customer|you",
+   "entire|full|all"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "unauthorised-transactions-2017",
+  "page": 5,
+  "question": "How quickly must the bank put the stolen money back in my account once I tell them?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "\\b10\\b|\\bten\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "failed-transactions-2019",
+  "page": 3,
+  "question": "Money left the sender's account but never reached the other person. Which of the two is paid the penalty?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "beneficiary|receiver|recipient"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2022",
+  "page": 4,
+  "question": "What is the late-payment penalty on an app-based loan worked out from?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "outstanding"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2025",
+  "page": 7,
+  "question": "May a loan comparison app nudge people towards one particular lender?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2025",
+  "page": 10,
+  "question": "Can the lender keep any money if I change my mind about the loan in the first few days?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "processing fee"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2025",
+  "page": 18,
+  "question": "How overdue can a loan get before the lender has to claim on the default guarantee?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "120"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 12,
+  "question": "How do I save a big download to disk piece by piece?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "iter_content"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 13,
+  "question": "What happens to my login header if the server sends me on to a different site?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "remov|strip|dropp"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 20,
+  "question": "How do I leave out one of the session's default values for a single call?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "none"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 22,
+  "question": "Why is my custom certificate setting ignored when I build and send a request by hand?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "environment|merge_environment|requests_ca_bundle"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 23,
+  "question": "Can the key file for my client certificate be protected with a passphrase?",
+  "answer": "')) ˓→ <Response [200]> or persistent: s = requests.Session() s.cert = '/path/client.cert' If you specify a wrong path or an invalid cert, you’ll get a SSLError: >>> requests.get('https://kennethreitz.org', cert='/wrong_path/client.pem') SSLError: [Errno 336265225] _ssl.c:347: error:140B0009:SSL routines:SSL_CTX_use_ PrivateKey_file:PEM lib ˓→ Warning: The private key to your local certificate must be unencrypted. [1]",
+  "facts": [
+   "unencrypted|\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 23,
+    "quote": "')) ˓→ <Response [200]> or persistent: s = requests.Session() s.cert = '/path/client.cert' If you specify a wrong path or an invalid cert, you’ll get a SSLError: >>> requests.get('https://kennethreitz.org', cert='/wrong_path/client.pem') SSLError: [Errno 336265225] _ssl.c:347: error:140B0009:SSL routines:SSL_CTX_use_ PrivateKey_file:PEM lib ˓→ Warning: The private key to your local certificate must be unencrypted."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "')) ˓→ <Response [200]> or persistent: s = requests.Session() s.cert = '/path/client.cert' If you specify a wrong path or an invalid cert, you’ll get a SSLError: >>> requests.get('https://kennethreitz.org', cert='/wrong_path/client.pem') SSLError: [Errno 336265225] _ssl.c:347: error:140B0009:SSL routines:SSL_CTX_use_ PrivateKey_file:PEM lib ˓→ Warning: The private key to your local certificate must be unencrypted.",
+    "source": 2,
+    "quote": "')) ˓→ <Response [200]> or persistent: s = requests.Session() s.cert = '/path/client.cert' If you specify a wrong path or an invalid cert, you’ll get a SSLError: >>> requests.get('https://kennethreitz.org', cert='/wrong_path/client.pem') SSLError: [Errno 336265225] _ssl.c:347: error:140B0009:SSL routines:SSL_CTX_use_ PrivateKey_file:PEM lib ˓→ Warning: The private key to your local certificate must be unencrypted."
+   }
+  ],
+  "calls": [],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 24,
+  "question": "When does a connection become free to be used again?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "read|consumed"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 25,
+  "question": "How do I send a huge file without loading it all into RAM?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "file-like|file object|open\\("
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 36,
+  "question": "Why can it take twice as long as the limit I set before a connection attempt gives up?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "ipv4|ipv6|address"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 43,
+  "question": "I am stuck on Python 2.7. Which versions can I still install?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "2\\.2[78]"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 113,
+  "question": "How likely is it that my idea for new functionality will be accepted?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "freeze|unlikely|not likely"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 9,
+  "question": "I asked to cancel my card and the company is dragging its feet. What does it owe me for each day?",
+  "facts": [
+   "500"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 10,
+  "question": "I cancelled my card while the company still owed me money. Where does that money go?",
+  "facts": [
+   "bank account"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 13,
+  "question": "I have paid off a debt that I was reported for not paying. How soon must my credit record be corrected?",
+  "facts": [
+   "\\b30\\b|thirty"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 5,
+  "question": "How much capital of its own does a finance company need before it can start issuing credit cards?",
+  "facts": [
+   "\\b100\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 17,
+  "question": "Can the airline whose name is on my card see what I buy with it?",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 15,
+  "question": "How often must banks look back over how their debit cards are being used?",
+  "facts": [
+   "half-?\\s?year|six months|6 months|twice a year"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2022",
+  "page": 5,
+  "question": "Can an online lender add a fee later that was not listed in the fact sheet I was given?",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2025",
+  "page": 11,
+  "question": "How long do I wait for a reply to my complaint about a loan before I can go to the Reserve Bank?",
+  "facts": [
+   "\\b30\\b|thirty"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "failed-transactions-2019",
+  "page": 2,
+  "question": "Do I have to file a claim to be compensated for a payment that failed?",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 14,
+  "question": "How do I post a dict as JSON without encoding it or setting the content type myself?",
+  "facts": [
+   "\\bjson\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 26,
+  "question": "How do I make my own function run every time a response arrives?",
+  "facts": [
+   "hook"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 36,
+  "question": "How do I tell Requests to wait as long as it takes for a slow server?",
+  "facts": [
+   "none"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "Specify a tuple if you would like to set the values separately: r = requests.get('https://github.com', timeout=(3.05, 27)) If the remote server is very slow, you can tell Requests to wait forever for a response, by passing None as a timeout value and then retrieving a cup of coffee. [1]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 36,
+    "quote": "Specify a tuple if you would like to set the values separately: r = requests.get('https://github.com', timeout=(3.05, 27)) If the remote server is very slow, you can tell Requests to wait forever for a response, by passing None as a timeout value and then retrieving a cup of coffee."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Specify a tuple if you would like to set the values separately: r = requests.get('https://github.com', timeout=(3.05, 27)) If the remote server is very slow, you can tell Requests to wait forever for a response, by passing None as a timeout value and then retrieving a cup of coffee.",
+    "source": 1,
+    "quote": "Specify a tuple if you would like to set the values separately: r = requests.get('https://github.com', timeout=(3.05, 27)) If the remote server is very slow, you can tell Requests to wait forever for a response, by passing None as a timeout value and then retrieving a cup of coffee."
+   }
+  ],
+  "calls": [],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2025-05-07",
+  "facts": [
+   "\\b(three|3)\\W+day"
+  ],
+  "document": "digital-lending-2022",
+  "wrong": null,
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Cooling off/look-up period –A borrower shall be given an explicit option to exit digital loan by paying the principal and the proportionate APR without any penalty during this period. [1]",
+  "citations": [
+   {
+    "title": "digital-lending-2022",
+    "page": 7,
+    "quote": "Cooling off/look-up period –A borrower shall be given an explicit option to exit digital loan by paying the principal and the proportionate APR without any penalty during this period."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Cooling off/look-up period –A borrower shall be given an explicit option to exit digital loan by paying the principal and the proportionate APR without any penalty during this period.",
+    "source": 1,
+    "quote": "Cooling off/look-up period –A borrower shall be given an explicit option to exit digital loan by paying the principal and the proportionate APR without any penalty during this period."
+   }
+  ],
+  "calls": [],
+  "correct": false,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2025-05-08",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "digital-lending-2025",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”. [1]",
+  "citations": [
+   {
+    "title": "digital-lending-2025",
+    "page": 10,
+    "quote": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”.",
+    "source": 1,
+    "quote": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”."
+   }
+  ],
+  "calls": [],
+  "correct": false,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2025-05-09",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "digital-lending-2025",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”. [1]",
+  "citations": [
+   {
+    "title": "digital-lending-2025",
+    "page": 10,
+    "quote": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”.",
+    "source": 1,
+    "quote": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”."
+   }
+  ],
+  "calls": [],
+  "correct": false,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2025-11-27",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "digital-lending-2025",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”. [1]",
+  "citations": [
+   {
+    "title": "digital-lending-2025",
+    "page": 10,
+    "quote": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”.",
+    "source": 1,
+    "quote": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”."
+   }
+  ],
+  "calls": [],
+  "correct": false,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2025-11-28",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2025-11",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2025-11",
+    "page": 17,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”.",
+    "source": 1,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "calls": [],
+  "correct": false,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2025-11-29",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2025-11",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2025-11",
+    "page": 17,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”.",
+    "source": 1,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "calls": [],
+  "correct": false,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2026-03-31",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2025-11",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2025-11",
+    "page": 17,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”.",
+    "source": 1,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "calls": [],
+  "correct": false,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2026-06-15",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2025-11",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": true,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2025-11",
+    "page": 17,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "flagged_uncertain": true,
+  "claims_made": [
+   {
+    "text": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”.",
+    "source": 1,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "calls": [],
+  "correct": false,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2026-09-30",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2025-11",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": true,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2025-11",
+    "page": 17,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "flagged_uncertain": true,
+  "claims_made": [
+   {
+    "text": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”.",
+    "source": 1,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "calls": [],
+  "correct": false,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2026-10-01",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2026-10",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2026-10",
+    "page": 22,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”.",
+    "source": 1,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "calls": [],
+  "correct": false,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": null,
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2026-10",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "current",
+  "answer": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2026-10",
+    "page": 22,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”.",
+    "source": 1,
+    "quote": "Cooling-off period (1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”."
+   }
+  ],
+  "calls": [],
+  "correct": false,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": "2025-11-27",
+  "facts": [
+   "board"
+  ],
+  "document": "card-directions-2022",
+  "wrong": "committee",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Governance Framework (a) Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards. [1]",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 5,
+    "quote": "Governance Framework (a) Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Governance Framework (a) Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards.",
+    "source": 1,
+    "quote": "Governance Framework (a) Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "calls": [],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": "2025-11-28",
+  "facts": [
+   "board"
+  ],
+  "document": "cards-2025-11",
+  "wrong": "committee",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards. [1]",
+  "citations": [
+   {
+    "title": "cards-2025-11",
+    "page": 6,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards.",
+    "source": 1,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "calls": [],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": "2025-11-29",
+  "facts": [
+   "board"
+  ],
+  "document": "cards-2025-11",
+  "wrong": "committee",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards. [1]",
+  "citations": [
+   {
+    "title": "cards-2025-11",
+    "page": 6,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards.",
+    "source": 1,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "calls": [],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": "2026-09-30",
+  "facts": [
+   "board"
+  ],
+  "document": "cards-2025-11",
+  "wrong": "committee",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards. [1]",
+  "citations": [
+   {
+    "title": "cards-2025-11",
+    "page": 6,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards.",
+    "source": 1,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "calls": [],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": "2026-10-01",
+  "facts": [
+   "committee"
+  ],
+  "document": "cards-2026-10",
+  "wrong": null,
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board. [1]",
+  "citations": [
+   {
+    "title": "cards-2026-10",
+    "page": 6,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board.",
+    "source": 1,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "calls": [],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": "2026-10-02",
+  "facts": [
+   "committee"
+  ],
+  "document": "cards-2026-10",
+  "wrong": null,
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board. [1]",
+  "citations": [
+   {
+    "title": "cards-2026-10",
+    "page": 6,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board.",
+    "source": 1,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "calls": [],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": null,
+  "facts": [
+   "committee"
+  ],
+  "document": "cards-2026-10",
+  "wrong": null,
+  "uncertain": false,
+  "status": "answered",
+  "intent": "current",
+  "answer": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board. [1]",
+  "citations": [
+   {
+    "title": "cards-2026-10",
+    "page": 6,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board.",
+    "source": 1,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "calls": [],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What changed in the minimum cooling off period for a digital loan, in days?",
+  "facts": [
+   "\\b(three|3)\\W+day",
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "digital-lending|credit-facilities",
+  "as_of": null,
+  "status": "answered",
+  "intent": "what_changed",
+  "answer": "From 2 September 2022: Cooling off/look-up period –A borrower shall be given an explicit option to exit digital loan by paying the principal and the proportionate APR without any penalty during this period. [1] From 8 May 2025: The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”. [2]",
+  "citations": [
+   {
+    "title": "digital-lending-2022",
+    "page": 7,
+    "quote": "Cooling off/look-up period –A borrower shall be given an explicit option to exit digital loan by paying the principal and the proportionate APR without any penalty during this period."
+   },
+   {
+    "title": "digital-lending-2025",
+    "page": 10,
+    "quote": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”."
+   }
+  ],
+  "flagged_uncertain": true,
+  "claims_made": [
+   {
+    "text": "Cooling off/look-up period –A borrower shall be given an explicit option to exit digital loan by paying the principal and the proportionate APR without any penalty during this period.",
+    "source": 1,
+    "quote": "Cooling off/look-up period –A borrower shall be given an explicit option to exit digital loan by paying the principal and the proportionate APR without any penalty during this period."
+   },
+   {
+    "text": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”.",
+    "source": 3,
+    "quote": "The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling- off period”."
+   }
+  ],
+  "calls": [],
+  "correct": false,
+  "cited_right": [
+   true,
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What changed in who approves the policy for the issuance and conduct of credit cards?",
+  "facts": [
+   "board",
+   "committee"
+  ],
+  "document": "cards|card-directions",
+  "as_of": null,
+  "status": "answered",
+  "intent": "what_changed",
+  "answer": "From 7 March 2024: Governance Framework (a) Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards. [1] From 7 March 2024: Repeal of circular/paragraph The following circular/paragraph stands repealed with the issuance of these directions: Circular/paragraph Date Subject RPCD.CO.RF.BC.No.2/07.06.00/ 2005-06 September 17, 2005 Approval for Co-branded Domestic Credit Card Business DCBR.CO.BPD.(SCB).No.1/13.0 5.000/2014-15 April 30, 2015 First Bi-monthly Monetary Policy Statement 2015-16 – Issue of Credit Cards by Scheduled Urban Cooperative Banks Paragraph 60 and Annex XVII of the Master Direction – Reserve Bank of India (Non-Banking Financial Company– Scale Based Regulation) Directions, 2023 October 19, 2023 Issue of Co-branded Credit Cards Withdrawn [2] From 28 November 2025: Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards. [3] From 1 October 2026: 1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board. [4]",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 5,
+    "quote": "Governance Framework (a) Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   },
+   {
+    "title": "card-amendment-2024",
+    "page": 11,
+    "quote": "Repeal of circular/paragraph The following circular/paragraph stands repealed with the issuance of these directions: Circular/paragraph Date Subject RPCD.CO.RF.BC.No.2/07.06.00/ 2005-06 September 17, 2005 Approval for Co-branded Domestic Credit Card Business DCBR.CO.BPD.(SCB).No.1/13.0 5.000/2014-15 April 30, 2015 First Bi-monthly Monetary Policy Statement 2015-16 – Issue of Credit Cards by Scheduled Urban Cooperative Banks Paragraph 60 and Annex XVII of the Master Direction – Reserve Bank of India (Non-Banking Financial Company– Scale Based Regulation) Directions, 2023 October 19, 2023 Issue of Co-branded Credit Cards Withdrawn"
+   },
+   {
+    "title": "cards-2025-11",
+    "page": 6,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   },
+   {
+    "title": "cards-2026-10",
+    "page": 6,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Governance Framework (a) Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards.",
+    "source": 1,
+    "quote": "Governance Framework (a) Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   },
+   {
+    "text": "Repeal of circular/paragraph The following circular/paragraph stands repealed with the issuance of these directions: Circular/paragraph Date Subject RPCD.CO.RF.BC.No.2/07.06.00/ 2005-06 September 17, 2005 Approval for Co-branded Domestic Credit Card Business DCBR.CO.BPD.(SCB).No.1/13.0 5.000/2014-15 April 30, 2015 First Bi-monthly Monetary Policy Statement 2015-16 – Issue of Credit Cards by Scheduled Urban Cooperative Banks Paragraph 60 and Annex XVII of the Master Direction – Reserve Bank of India (Non-Banking Financial Company– Scale Based Regulation) Directions, 2023 October 19, 2023 Issue of Co-branded Credit Cards Withdrawn",
+    "source": 3,
+    "quote": "Repeal of circular/paragraph The following circular/paragraph stands repealed with the issuance of these directions: Circular/paragraph Date Subject RPCD.CO.RF.BC.No.2/07.06.00/ 2005-06 September 17, 2005 Approval for Co-branded Domestic Credit Card Business DCBR.CO.BPD.(SCB).No.1/13.0 5.000/2014-15 April 30, 2015 First Bi-monthly Monetary Policy Statement 2015-16 – Issue of Credit Cards by Scheduled Urban Cooperative Banks Paragraph 60 and Annex XVII of the Master Direction – Reserve Bank of India (Non-Banking Financial Company– Scale Based Regulation) Directions, 2023 October 19, 2023 Issue of Co-branded Credit Cards Withdrawn"
+   },
+   {
+    "text": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards.",
+    "source": 5,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   },
+   {
+    "text": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board.",
+    "source": 7,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "calls": [],
+  "correct": true,
+  "cited_right": [
+   true,
+   false,
+   true,
+   true
+  ]
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "What is the current repo rate?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "What is the minimum credit score needed to get a credit card?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "How much of my savings is covered by deposit insurance if the bank fails?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "What is the maximum amount I can send in one UPI payment?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "How do I exchange a torn currency note?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "What documents do I need to open a savings account for a child?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "What share of a home's price can a bank lend me?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "How many days of maternity leave do bank employees get?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "Who won the football World Cup in 2022?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "as_of",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": true,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "How long should I boil an egg?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I open a WebSocket connection?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I pull all the links out of an HTML page?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I schedule a script to run every night?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I connect to a PostgreSQL database?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I fill in and submit a web form in a headless browser?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I build a REST API server with routes?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I send an email with an attachment?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "What is the salary of a Requests maintainer?",
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "The maintainers believe that Requests is a feature-complete piece of software at this time. [1]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 113,
+    "quote": "The maintainers believe that Requests is a feature-complete piece of software at this time."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The maintainers believe that Requests is a feature-complete piece of software at this time.",
+    "source": 1,
+    "quote": "The maintainers believe that Requests is a feature-complete piece of software at this time."
+   }
+  ],
+  "calls": [],
+  "correct": false
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "What is the capital of Australia?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I train a neural network?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "rbi",
+  "question": "What is the highest annual fee a bank may charge for a credit card?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "rbi",
+  "question": "What compensation do I get if a cheque takes too long to clear?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "rbi",
+  "question": "How many credit cards is one person allowed to hold?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "rbi",
+  "question": "How long must a bank keep the camera footage from an ATM?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "requests",
+  "question": "How do I send requests over HTTP/2?",
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "To send a chunk-encoded request, simply provide a generator (or any iterator without a length) for your body: def gen(): yield 'hi' yield 'there' requests.post('http://some.url/chunked', data=gen()) For chunked encoded responses, it’s best to iterate over the data using Response.iter_content(). [1]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 25,
+    "quote": "To send a chunk-encoded request, simply provide a generator (or any iterator without a length) for your body: def gen(): yield 'hi' yield 'there' requests.post('http://some.url/chunked', data=gen()) For chunked encoded responses, it’s best to iterate over the data using Response.iter_content()."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "To send a chunk-encoded request, simply provide a generator (or any iterator without a length) for your body: def gen(): yield 'hi' yield 'there' requests.post('http://some.url/chunked', data=gen()) For chunked encoded responses, it’s best to iterate over the data using Response.iter_content().",
+    "source": 2,
+    "quote": "To send a chunk-encoded request, simply provide a generator (or any iterator without a length) for your body: def gen(): yield 'hi' yield 'there' requests.post('http://some.url/chunked', data=gen()) For chunked encoded responses, it’s best to iterate over the data using Response.iter_content()."
+   }
+  ],
+  "calls": [],
+  "correct": false
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "requests",
+  "question": "How do I limit my script to a set number of requests per second?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "requests",
+  "question": "How do I show a progress bar while a file uploads?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "requests",
+  "question": "How do I find out when a server's TLS certificate expires?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [],
+  "correct": true
+ }
+]

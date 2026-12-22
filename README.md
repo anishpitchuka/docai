@@ -3,10 +3,10 @@
 Document Q&A that knows when one document replaces another. See [PROJECT.md](PROJECT.md)
 for the spec.
 
-**Status:** steps 1 to 6 of 8 are done: login, tenant isolation, PDF upload, OCR, chunking,
+**Status:** steps 1 to 6 of 8 are done, and step 7 (evaluation) is mostly done: login, tenant isolation, PDF upload, OCR, chunking,
 search, the answering flow with page citations, document versions with as-of questions, and the web
-interface. The language model is still a mock that copies the best-matching sentence, so answers are
-not yet written by AI.
+interface. Answers can be written by Amazon Nova 2 Lite on Bedrock, which was evaluated below. The app
+still uses a free mock by default, because it gets its AWS permission from the server in step 8.
 
 ![Documents: when each version was in force](docs/screenshots/documents.png)
 
@@ -140,7 +140,7 @@ they get 429 until the hour is over.
 The minimum was chosen on these same questions, so expect a little worse on new ones. It is
 low on purpose: the two groups overlap, and at -5 it wrongly stopped 7 answerable questions.
 It catches only clearly unrelated questions. The rest depend on the model saying that the
-answer is not there, which cannot be measured until a real model replaces the mock.
+answer is not there, which is measured under "Answer results".
 
 ## How versions work
 
@@ -316,6 +316,56 @@ docker compose run --rm eval
 The documents are six RBI circulars, downloaded from rbi.org.in, and the Requests 2.34.2
 manual (Apache 2.0), which is in `demo/`.
 
+## Answer results: mock and Nova
+
+100 questions through the real flow, on 23 December 2026. Nova 2 Lite, temperature 0, `us-east-1`.
+
+| | Mock | Nova 2 Lite |
+|---|---|---|
+| Right answer, one expected page | 4 of 52 | 43 of 52 |
+| Right answer from the right version (18 dated, 2 "what changed") | 8 of 20 | 20 of 20 |
+| **All answerable questions** | **12 of 72** | **63 of 72** |
+| Said "not found" when the documents have no answer | 26 of 28 | 25 of 28 |
+| Said "not found" or "out of scope" when they do | 47 of 72 | 6 of 72 |
+| Citations of the expected page or version | 28 of 29 | 78 of 88 |
+| Quotes found word for word in the passage | 31 of 31 | 92 of 93 |
+| Cost of the run | nothing | $0.17 |
+
+**How it is graded.** The facts a right answer must contain were written from the source pages and
+committed before Nova saw any question. They are matched as patterns, with no second model as the judge.
+All 72 answers to answerable questions were then read by the AI assistant that built this, not yet by a
+second person. By that reading Nova has 62 right: one answer about refunds passed for a question about a
+cancelled card's balance. Of its 10 citations of other pages, 4 also support the sentence and 6 do not.
+
+**What the numbers do not show.** The mock's good "not found" score is because it nearly always says that.
+The 20 version questions are two subjects asked on many dates, so they test versions more than reading.
+One question is about 1.4 points of the 72, and each was asked once.
+
+**What Nova got wrong.**
+- It answered 3 questions that the documents do not, such as how many credit cards one person may hold.
+  The quotes were real, but did not answer the question. The quote check cannot catch that.
+- It refused 6 that they do. One was right, but its quote had one added ".0", so the check removed it.
+- 2 answers did not contain the expected fact, and one reply was badly formed.
+
+**Changes made during the run.** AWS's limit on calls a minute stopped 69 questions on the first attempt,
+and only those were asked again, with the same prompts. The pattern for "one day" also matched the "(1)" of a
+numbered paragraph, which had given the mock 7 points too many. It was corrected for both.
+
+### Using Nova
+
+`LLM=nova` chooses it. There are no AWS keys in the project: the AWS library finds temporary ones itself.
+Set a budget alert first. A full run costs about $0.20. In Git Bash, after `aws login`:
+
+```bash
+eval "$(aws configure export-credentials --format env)"
+docker compose run --rm -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_SESSION_TOKEN \
+  eval python -m eval.answers nova
+aws logout
+```
+
+It needs the documents loaded by `eval.retrieval` and `eval.versions load`. Use `mock` in place of `nova`
+for the free one. Every answer is in `backend/eval/results`.
+
 ## Known limitations
 
 - The interface has no screen for managing users. An admin adds members through the API.
@@ -328,6 +378,11 @@ manual (Apache 2.0), which is in `demo/`.
 - Missing spaces are only noticed in runs of 24 letters or more. Shorter ones are left as they
   are: on 2 of the manual's 125 pages, single joined words such as "Sessionmethod" remain.
 - Changing the chunk size or how text is read does not update documents already processed. Upload them again.
+- Nova sometimes gives the same sentence twice with two citations, and once did not fill in the form
+  properly. The user then sees "please try again", never a false "not found".
+- The app shows an error when AWS's limit on calls a minute is reached. It does not queue questions.
+- Still missing from the evaluation: the comparison with a plain RAG baseline, and the whole time a user
+  waits, p50 and p95.
 - The mock model matches words, not meaning. It needs a sentence with at least two thirds of
   the question's main words, so it often says "not found" when an answer is worded differently,
   and can still quote a sentence that does not answer the question.

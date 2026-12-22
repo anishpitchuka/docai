@@ -1,0 +1,4330 @@
+[
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "failed-transactions-2019",
+  "page": 4,
+  "question": "The ATM took money from my account but gave me no cash. How much compensation do I get for each day of delay?",
+  "facts": [
+   "100"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "For an ATM where the customer’s account is debited but cash is not dispensed, the compensation is ₹100 per day of delay beyond T + 5 days. [1]",
+  "citations": [
+   {
+    "title": "failed-transactions-2019",
+    "page": 4,
+    "quote": "1 Automated Teller Machines (ATMs) including Micro-ATMs \na Customer’s account debited but \ncash not dispensed. \nPro-active reversal (R) of failed \ntransaction within a maximum \nof     T + 5 days. \n₹ 100/- per day of \ndelay beyond T + 5 \ndays, to the credit of \nthe account holder."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "For an ATM where the customer’s account is debited but cash is not dispensed, the compensation is ₹100 per day of delay beyond T + 5 days.",
+    "source": 1,
+    "quote": "1 Automated Teller Machines (ATMs) including Micro-ATMs \na Customer’s account debited but \ncash not dispensed. \nPro-active reversal (R) of failed \ntransaction within a maximum \nof     T + 5 days. \n₹ 100/- per day of \ndelay beyond T + 5 \ndays, to the credit of \nthe account holder."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1134,
+    "outputTokens": 26,
+    "totalTokens": 1160,
+    "seconds": 2.322593978000441
+   },
+   {
+    "inputTokens": 3422,
+    "outputTokens": 167,
+    "totalTokens": 3589,
+    "seconds": 1.6476495580009214
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "unauthorised-transactions-2017",
+  "page": 4,
+  "question": "What is the most the holder of a BSBD account can lose if they report a fraudulent transaction late?",
+  "facts": [
+   "5,?000"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "The most the holder of a BSBD account can lose is 5,000 rupees if they report a fraudulent transaction late. [1]",
+  "citations": [
+   {
+    "title": "unauthorised-transactions-2017",
+    "page": 4,
+    "quote": "Type of Account Maximum liability (₹)\n• BSBD Accounts 5,000"
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The most the holder of a BSBD account can lose is 5,000 rupees if they report a fraudulent transaction late.",
+    "source": 2,
+    "quote": "Type of Account Maximum liability (₹)\n• BSBD Accounts 5,000"
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1130,
+    "outputTokens": 26,
+    "totalTokens": 1156,
+    "seconds": 2.241456100000505
+   },
+   {
+    "inputTokens": 3038,
+    "outputTokens": 85,
+    "totalTokens": 3123,
+    "seconds": 1.4395378890003485
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "unauthorised-transactions-2017",
+  "page": 6,
+  "question": "Who has to prove that the customer was at fault for an unauthorised transaction?",
+  "facts": [
+   "\\bbank"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "The bank has to prove that the customer was at fault for an unauthorised transaction. [1]",
+  "citations": [
+   {
+    "title": "unauthorised-transactions-2017",
+    "page": 6,
+    "quote": "The burden of proving customer liability in case of unauthorised electronic banking transactions shall lie on the bank."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The bank has to prove that the customer was at fault for an unauthorised transaction.",
+    "source": 1,
+    "quote": "The burden of proving customer liability in case of unauthorised electronic banking transactions shall lie on the bank."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "seconds": 2.3818974560017523
+   },
+   {
+    "inputTokens": 3124,
+    "outputTokens": 73,
+    "totalTokens": 3197,
+    "seconds": 1.6699402569993254
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 9,
+  "question": "What happens to a credit card that nobody has used for over a year?",
+  "facts": [
+   "clos"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "If a credit card has not been used for a period of more than one year, the process to close the card shall be initiated after intimating the cardholder. [1] If no reply is received from the cardholder within a period of 30 days, the card account shall be closed by the card-issuer, subject to payment of all dues by the cardholder. [2] If a credit card has not been used for a period of more than one year, the process to close the card shall be initiated after intimating the cardholder. If no reply is received from the cardholder within a period of 30 days, the card account shall be closed by the card-issuer, subject to payment of all dues by the cardholder. [3]",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 9,
+    "quote": "If a credit card has not been used for a period of more than one year, the process to close the card shall be initiated after intimating the cardholder."
+   },
+   {
+    "title": "card-directions-2022",
+    "page": 9,
+    "quote": "If no reply is received from the cardholder within a period of 30 days, the card account shall be closed by the card-issuer, subject to payment of all dues by the cardholder."
+   },
+   {
+    "title": "card-directions-2022",
+    "page": 9,
+    "quote": "(b) If a credit card has not been used for a period of more than one year, the process to close the card shall be initiated after intimating the cardholder. If no reply is received from the cardholder within a period of 30 days, the card account shall be closed by the card-issuer, subject to payment of all dues by the cardholder."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "If a credit card has not been used for a period of more than one year, the process to close the card shall be initiated after intimating the cardholder.",
+    "source": 1,
+    "quote": "If a credit card has not been used for a period of more than one year, the process to close the card shall be initiated after intimating the cardholder."
+   },
+   {
+    "text": "If no reply is received from the cardholder within a period of 30 days, the card account shall be closed by the card-issuer, subject to payment of all dues by the cardholder.",
+    "source": 1,
+    "quote": "If no reply is received from the cardholder within a period of 30 days, the card account shall be closed by the card-issuer, subject to payment of all dues by the cardholder."
+   },
+   {
+    "text": "If a credit card has not been used for a period of more than one year, the process to close the card shall be initiated after intimating the cardholder. If no reply is received from the cardholder within a period of 30 days, the card account shall be closed by the card-issuer, subject to payment of all dues by the cardholder.",
+    "source": 2,
+    "quote": "(b) If a credit card has not been used for a period of more than one year, the process to close the card shall be initiated after intimating the cardholder. If no reply is received from the cardholder within a period of 30 days, the card account shall be closed by the card-issuer, subject to payment of all dues by the cardholder."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "seconds": 2.293457293000756
+   },
+   {
+    "inputTokens": 3324,
+    "outputTokens": 362,
+    "totalTokens": 3686,
+    "seconds": 1.7673391459993582
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 15,
+  "question": "Can my bank make me take a debit card in order to get some other service?",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "Banks shall not force a customer to avail debit card facility and shall not link issuance of debit card to availment of any other facility from the bank. [1]",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 15,
+    "quote": "d) Banks shall not force a customer to avail debit card facility and shall not link issuance of debit card to availment of any other facility from the bank."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Banks shall not force a customer to avail debit card facility and shall not link issuance of debit card to availment of any other facility from the bank.",
+    "source": 4,
+    "quote": "d) Banks shall not force a customer to avail debit card facility and shall not link issuance of debit card to availment of any other facility from the bank."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1126,
+    "outputTokens": 26,
+    "totalTokens": 1152,
+    "seconds": 0.7686401099999784
+   },
+   {
+    "inputTokens": 3660,
+    "outputTokens": 100,
+    "totalTokens": 3760,
+    "seconds": 1.2693935280003643
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2022",
+  "page": 7,
+  "question": "How many days does a borrower have to back out of a digital loan with a tenor of seven days or more?",
+  "facts": [
+   "three|\\b3\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "A borrower has at least three days to back out of a digital loan with a tenor of seven days or more. [1]",
+  "citations": [
+   {
+    "title": "digital-lending-2022",
+    "page": 7,
+    "quote": "The cooling off period shall be determined by the Board of the RE. The period so determined shall not be less than three days for loans having tenor of seven days or more and one day for loans having tenor of less than seven days."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "A borrower has at least three days to back out of a digital loan with a tenor of seven days or more.",
+    "source": 1,
+    "quote": "The cooling off period shall be determined by the Board of the RE. The period so determined shall not be less than three days for loans having tenor of seven days or more and one day for loans having tenor of less than seven days."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1132,
+    "outputTokens": 26,
+    "totalTokens": 1158,
+    "seconds": 0.7741551409999374
+   },
+   {
+    "inputTokens": 3529,
+    "outputTokens": 108,
+    "totalTokens": 3637,
+    "seconds": 1.1518266840012075
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2025",
+  "page": 12,
+  "question": "If borrower data is processed abroad, how soon must it be deleted there and brought back to India?",
+  "facts": [
+   "24|twenty-four"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "If borrower data is processed outside India, it must be deleted from servers outside India and brought back to India within 24 hours of processing. [1] If borrower data is processed outside India, it must be deleted from servers outside India and brought back to India within 24 hours of processing. [2]",
+  "citations": [
+   {
+    "title": "digital-lending-2025",
+    "page": 12,
+    "quote": "Further, in case the data is processed outside India, the same shall be deleted from servers outside India and brought back to India within 24 hours of processing."
+   },
+   {
+    "title": "digital-lending-2022",
+    "page": 8,
+    "quote": "REs shall ensure that all data is stored only in servers located within India, while ensuring compliance with statutory obligations/ regulatory instructions."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "If borrower data is processed outside India, it must be deleted from servers outside India and brought back to India within 24 hours of processing.",
+    "source": 1,
+    "quote": "Further, in case the data is processed outside India, the same shall be deleted from servers outside India and brought back to India within 24 hours of processing."
+   },
+   {
+    "text": "If borrower data is processed outside India, it must be deleted from servers outside India and brought back to India within 24 hours of processing.",
+    "source": 2,
+    "quote": "REs shall ensure that all data is stored only in servers located within India, while ensuring compliance with statutory obligations/ regulatory instructions."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1129,
+    "outputTokens": 26,
+    "totalTokens": 1155,
+    "seconds": 1.2619402939999418
+   },
+   {
+    "inputTokens": 3449,
+    "outputTokens": 167,
+    "totalTokens": 3616,
+    "seconds": 1.3934944920001726
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   false
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2025",
+  "page": 17,
+  "question": "What share of a loan portfolio can a default loss guarantee cover at most?",
+  "facts": [
+   "five|\\b5\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "The maximum share of a loan portfolio that a default loss guarantee can cover is five percent. [1] The maximum share of a loan portfolio that a default loss guarantee can cover is five percent. [2] The maximum share of a loan portfolio that a default loss guarantee can cover is five percent. [3]",
+  "citations": [
+   {
+    "title": "digital-lending-2025",
+    "page": 23,
+    "quote": "as the maximum permissible DLG cover of ₹1 crore (5% of disbursed) has been exhausted."
+   },
+   {
+    "title": "digital-lending-2025",
+    "page": 22,
+    "quote": "The ceiling for DLG cover on such portfolio shall be fixed at ₹2 crore (5% of ₹40 crore), which shall get activated proportionately as and when the loans are disbursed."
+   },
+   {
+    "title": "digital-lending-2025",
+    "page": 17,
+    "quote": "i. RE shall ensure that the total amount of DLG cover on any outstanding portfolio which is specified upfront shall not exceed five per cent of the total amount disbursed out of that loan portfolio at any given time."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The maximum share of a loan portfolio that a default loss guarantee can cover is five percent.",
+    "source": 1,
+    "quote": "as the maximum permissible DLG cover of ₹1 crore (5% of disbursed) has been exhausted."
+   },
+   {
+    "text": "The maximum share of a loan portfolio that a default loss guarantee can cover is five percent.",
+    "source": 2,
+    "quote": "The ceiling for DLG cover on such portfolio shall be fixed at ₹2 crore (5% of ₹40 crore), which shall get activated proportionately as and when the loans are disbursed."
+   },
+   {
+    "text": "The maximum share of a loan portfolio that a default loss guarantee can cover is five percent.",
+    "source": 5,
+    "quote": "i. RE shall ensure that the total amount of DLG cover on any outstanding portfolio which is specified upfront shall not exceed five per cent of the total amount disbursed out of that loan portfolio at any given time."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "seconds": 0.8361440909993689
+   },
+   {
+    "inputTokens": 3104,
+    "outputTokens": 226,
+    "totalTokens": 3330,
+    "seconds": 1.5225623869991978
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   false,
+   false,
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 18,
+  "question": "How do I stop Requests from following redirects?",
+  "facts": [
+   "allow_redirects"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "You can disable redirection handling with the allow_redirects parameter. [1]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 18,
+    "quote": "If you’re using GET, OPTIONS, POST, PUT, PATCH or DELETE, you can disable redirection handling with the allow_redirects parameter:"
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "You can disable redirection handling with the allow_redirects parameter.",
+    "source": 1,
+    "quote": "If you’re using GET, OPTIONS, POST, PUT, PATCH or DELETE, you can disable redirection handling with the allow_redirects parameter:"
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1118,
+    "outputTokens": 26,
+    "totalTokens": 1144,
+    "seconds": 1.0051249640000606
+   },
+   {
+    "inputTokens": 2893,
+    "outputTokens": 81,
+    "totalTokens": 2974,
+    "seconds": 1.05828571299935
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 19,
+  "question": "Which base class do all the exceptions raised by Requests inherit from?",
+  "facts": [
+   "requestexception"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "All exceptions that Requests explicitly raises inherit from requests.exceptions.RequestException. [1]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 19,
+    "quote": "All exceptions that Requests explicitly raises inherit from requests.exceptions.RequestException."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "All exceptions that Requests explicitly raises inherit from requests.exceptions.RequestException.",
+    "source": 1,
+    "quote": "All exceptions that Requests explicitly raises inherit from requests.exceptions.RequestException."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "seconds": 0.9020359120004287
+   },
+   {
+    "inputTokens": 3093,
+    "outputTokens": 64,
+    "totalTokens": 3157,
+    "seconds": 1.0541728360003617
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 30,
+  "question": "How do I make DNS lookups happen on the SOCKS proxy instead of on my machine?",
+  "facts": [
+   "socks5h"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "To make DNS lookups happen on the SOCKS proxy instead of on your machine, use the socks5h scheme in the proxy URL. [1]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 30,
+    "quote": "Using the scheme socks5 causes the DNS resolution to happen on the client, rather than on the proxy server. This is in line with curl, which uses the scheme to decide whether to do the DNS resolution on the client or proxy. If you want to resolve the domains on the proxy server, use socks5h as the scheme."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "To make DNS lookups happen on the SOCKS proxy instead of on your machine, use the socks5h scheme in the proxy URL.",
+    "source": 1,
+    "quote": "Using the scheme socks5 causes the DNS resolution to happen on the client, rather than on the proxy server. This is in line with curl, which uses the scheme to decide whether to do the DNS resolution on the client or proxy. If you want to resolve the domains on the proxy server, use socks5h as the scheme."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1127,
+    "outputTokens": 26,
+    "totalTokens": 1153,
+    "seconds": 0.9295497600014642
+   },
+   {
+    "inputTokens": 3406,
+    "outputTokens": 132,
+    "totalTokens": 3538,
+    "seconds": 1.2816098010007408
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 35,
+  "question": "How can I retry failed connections automatically with a backoff?",
+  "facts": [
+   "urllib3|max_retries"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "It is possible to implement automatic retries with a powerful array of features, including backoff, within a Requests Session using the urllib3.util.Retry class. [1]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 35,
+    "quote": "By default, Requests does not retry failed connections. However, it is possible to implement automatic retries with a powerful array of features, including backoff, within a Requests Session using the urllib3.util.Retry class:"
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "It is possible to implement automatic retries with a powerful array of features, including backoff, within a Requests Session using the urllib3.util.Retry class.",
+    "source": 1,
+    "quote": "By default, Requests does not retry failed connections. However, it is possible to implement automatic retries with a powerful array of features, including backoff, within a Requests Session using the urllib3.util.Retry class:"
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1121,
+    "outputTokens": 26,
+    "totalTokens": 1147,
+    "seconds": 1.1138297950001288
+   },
+   {
+    "inputTokens": 2964,
+    "outputTokens": 112,
+    "totalTokens": 3076,
+    "seconds": 1.2390190310015896
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 36,
+  "question": "How do I set one time limit for connecting and a different one for reading?",
+  "facts": [
+   "tuple|timeout=\\("
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "To set one time limit for connecting and a different one for reading, specify a tuple of values for the timeout parameter. [1] The timeout parameter can accept a tuple (connect, read) which is used to set individual connect and read timeouts. [2] If you specify a single value for the timeout, like this: r = requests.get('https://github.com', timeout=5) The timeout value will be applied to both the connect and the read timeouts. Specify a tuple if you would like to set the values separately: r = requests.get('https://github.com', timeout=(3.05, 27)) [3]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 36,
+    "quote": "Specify a tuple if you would like to set the values separately: r = requests.get('https://github.com', timeout=(3.05, 27))"
+   },
+   {
+    "title": "requests-2.34.2",
+    "page": 66,
+    "quote": "Improvements • Support for connect timeouts! Timeout now accepts a tuple (connect, read) which is used to set individual connect and read timeouts."
+   },
+   {
+    "title": "requests-2.34.2",
+    "page": 36,
+    "quote": "If you specify a single value for the timeout, like this: r = requests.get('https://github.com', timeout=5) The timeout value will be applied to both the connect and the read timeouts. Specify a tuple if you would like to set the values separately: r = requests.get('https://github.com', timeout=(3.05, 27))"
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "To set one time limit for connecting and a different one for reading, specify a tuple of values for the timeout parameter.",
+    "source": 1,
+    "quote": "Specify a tuple if you would like to set the values separately: r = requests.get('https://github.com', timeout=(3.05, 27))"
+   },
+   {
+    "text": "The timeout parameter can accept a tuple (connect, read) which is used to set individual connect and read timeouts.",
+    "source": 2,
+    "quote": "Improvements • Support for connect timeouts! Timeout now accepts a tuple (connect, read) which is used to set individual connect and read timeouts."
+   },
+   {
+    "text": "If you specify a single value for the timeout, like this: r = requests.get('https://github.com', timeout=5) The timeout value will be applied to both the connect and the read timeouts. Specify a tuple if you would like to set the values separately: r = requests.get('https://github.com', timeout=(3.05, 27))",
+    "source": 4,
+    "quote": "If you specify a single value for the timeout, like this: r = requests.get('https://github.com', timeout=5) The timeout value will be applied to both the connect and the read timeouts. Specify a tuple if you would like to set the values separately: r = requests.get('https://github.com', timeout=(3.05, 27))"
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1125,
+    "outputTokens": 26,
+    "totalTokens": 1151,
+    "seconds": 0.7265986919992429
+   },
+   {
+    "inputTokens": 3164,
+    "outputTokens": 328,
+    "totalTokens": 3492,
+    "seconds": 2.496112532000552
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   false,
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 37,
+  "question": "How do I stop Requests from using the credentials in my netrc file?",
+  "facts": [
+   "trust_env"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "To stop Requests from using the credentials in the netrc file, set trust_env to False in the Requests session. [1]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 37,
+    "quote": "Usage of netrc file can be disabled by setting trust_env to False in the Requests session:"
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "To stop Requests from using the credentials in the netrc file, set trust_env to False in the Requests session.",
+    "source": 3,
+    "quote": "Usage of netrc file can be disabled by setting trust_env to False in the Requests session:"
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "seconds": 0.7605642369999259
+   },
+   {
+    "inputTokens": 2848,
+    "outputTokens": 81,
+    "totalTokens": 2929,
+    "seconds": 1.117443834000369
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 44,
+  "question": "What version number does a release get when it contains breaking changes?",
+  "facts": [
+   "\\d\\.0\\.0|x\\.0\\.0|major"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "A major release will include breaking changes. When it is versioned, it will be versioned as vX.0.0. [1]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 44,
+    "quote": "A major release will include breaking changes. When it is versioned, it will be versioned as vX.0.0. For example, if the previous release was v10.2.7 the next version will be v11.0.0."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "A major release will include breaking changes. When it is versioned, it will be versioned as vX.0.0.",
+    "source": 1,
+    "quote": "A major release will include breaking changes. When it is versioned, it will be versioned as vX.0.0. For example, if the previous release was v10.2.7 the next version will be v11.0.0."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "seconds": 0.8662048660007713
+   },
+   {
+    "inputTokens": 3467,
+    "outputTokens": 118,
+    "totalTokens": 3585,
+    "seconds": 1.0945976770017296
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 6,
+  "question": "I was given an upgraded card I never asked for and billed for it. What does the bank owe me on top of cancelling the bill?",
+  "answer": "The bank must pay a penalty without demur to the recipient amounting to twice the value of the charges reversed. [1]",
+  "facts": [
+   "twice|double|two times"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 6,
+    "quote": "In case, an unsolicited card is issued/existing card upgraded and activated without the explicit consent of the recipient and the latter is billed for the same, the card-issuer shall not only reverse the charges forthwith, but also pay a penalty without demur to the recipient amounting to twice the value of the charges reversed."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The bank must pay a penalty without demur to the recipient amounting to twice the value of the charges reversed.",
+    "source": 5,
+    "quote": "In case, an unsolicited card is issued/existing card upgraded and activated without the explicit consent of the recipient and the latter is billed for the same, the card-issuer shall not only reverse the charges forthwith, but also pay a penalty without demur to the recipient amounting to twice the value of the charges reversed."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1137,
+    "outputTokens": 26,
+    "totalTokens": 1163,
+    "seconds": 1.1652933029999986
+   },
+   {
+    "inputTokens": 3701,
+    "outputTokens": 124,
+    "totalTokens": 3825,
+    "seconds": 1.1982772379997186
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 7,
+  "question": "At what times of day may salespeople phone me about a new card?",
+  "answer": "Salespeople may only phone between 10:00 hrs and 19:00 hrs. [1]",
+  "facts": [
+   "10",
+   "19|7"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 7,
+    "quote": "The card-issuer’s representatives shall contact the customers only between 10:00 hrs and 19:00 hrs."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Salespeople may only phone between 10:00 hrs and 19:00 hrs.",
+    "source": 1,
+    "quote": "The card-issuer’s representatives shall contact the customers only between 10:00 hrs and 19:00 hrs."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "seconds": 0.7189079159998073
+   },
+   {
+    "inputTokens": 3384,
+    "outputTokens": 81,
+    "totalTokens": 3465,
+    "seconds": 2.451588986999923
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 11,
+  "question": "If I give up my card because the fees went up, can I be billed for leaving?",
+  "answer": "If a cardholder desires to surrender his/her card on account of any change in charges to his/her disadvantage, he/she shall be permitted to do so without levying any extra charge for such closure, subject to payment of all dues by the cardholder. [1] If a cardholder desires to surrender his/her card on account of any change in charges to his/her disadvantage, he/she shall be permitted to do so without levying any extra charge for such closure, subject to payment of all dues by the cardholder. [2]",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 11,
+    "quote": "If a cardholder desires to surrender his/her card on account of any change in charges to his/her disadvantage, he/she shall be permitted to do so without levying any extra charge for such closure, subject to payment of all dues by the cardholder."
+   },
+   {
+    "title": "card-directions-2022",
+    "page": 11,
+    "quote": "If a cardholder desires to surrender his/her card on account of any change in charges to his/her disadvantage, he/she shall be permitted to do so without levying any extra charge for such closure, subject to payment of all dues by the cardholder."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "If a cardholder desires to surrender his/her card on account of any change in charges to his/her disadvantage, he/she shall be permitted to do so without levying any extra charge for such closure, subject to payment of all dues by the cardholder.",
+    "source": 1,
+    "quote": "If a cardholder desires to surrender his/her card on account of any change in charges to his/her disadvantage, he/she shall be permitted to do so without levying any extra charge for such closure, subject to payment of all dues by the cardholder."
+   },
+   {
+    "text": "If a cardholder desires to surrender his/her card on account of any change in charges to his/her disadvantage, he/she shall be permitted to do so without levying any extra charge for such closure, subject to payment of all dues by the cardholder.",
+    "source": 5,
+    "quote": "If a cardholder desires to surrender his/her card on account of any change in charges to his/her disadvantage, he/she shall be permitted to do so without levying any extra charge for such closure, subject to payment of all dues by the cardholder."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1128,
+    "outputTokens": 26,
+    "totalTokens": 1154,
+    "ms": 581
+   },
+   {
+    "inputTokens": 3045,
+    "outputTokens": 257,
+    "totalTokens": 3302,
+    "ms": 1284
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 12,
+  "question": "Do I pay fees on a purchase I have reported as a scam while it is still being looked into?",
+  "answer": "You do not pay fees on a purchase reported as a scam while it is being investigated. [1]",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 31,
+    "quote": "For a typical credit card with billing cycle from October 1, 2023 to October 30, 2023, let’s assume the bill is generated on October 30, 2023 and the due date of payment is November 19, 2023. The different scenarios for adjustment of credit are detailed below: Scenario 1 – Credit of refund/failed/reversed transaction within the same billing cycle o Purchase transaction date – October 15, 2023 o Refund on October 19, 2023 - For cancellation of purchase dated October 15, 2023 As bill is yet to be generated in the given case, the refund amount received on October 19, 2023, shall be adjusted with other debits, prior to calculation of the Total Amount Due."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "You do not pay fees on a purchase reported as a scam while it is being investigated.",
+    "source": 1,
+    "quote": "For a typical credit card with billing cycle from October 1, 2023 to October 30, 2023, let’s assume the bill is generated on October 30, 2023 and the due date of payment is November 19, 2023. The different scenarios for adjustment of credit are detailed below: Scenario 1 – Credit of refund/failed/reversed transaction within the same billing cycle o Purchase transaction date – October 15, 2023 o Refund on October 19, 2023 - For cancellation of purchase dated October 15, 2023 As bill is yet to be generated in the given case, the refund amount received on October 19, 2023, shall be adjusted with other debits, prior to calculation of the Total Amount Due."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1130,
+    "outputTokens": 26,
+    "totalTokens": 1156,
+    "seconds": 0.7331183799997234
+   },
+   {
+    "inputTokens": 3749,
+    "outputTokens": 225,
+    "totalTokens": 3974,
+    "seconds": 2.412143047000427
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   false
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 14,
+  "question": "How are card companies meant to secretly test whether their sales agents behave properly?",
+  "answer": "Nova filled in the form wrongly: 1 validation error for Claims, claims.1.text: Field required",
+  "facts": [
+   "mystery"
+  ],
+  "as_of": null,
+  "status": "error",
+  "citations": [],
+  "intent": null,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 625
+   },
+   {
+    "inputTokens": 3014,
+    "outputTokens": 205,
+    "totalTokens": 3219,
+    "ms": 1162
+   }
+  ],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 20,
+  "question": "Should I be given a reference number if I complain by telephone?",
+  "answer": "Yes, you should be given a reference number if you complain by telephone. [1]",
+  "facts": [
+   "yes|complaint number|docket"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 20,
+    "quote": "There shall be a system of acknowledging customers' complaints for follow up, such as complaint number/docket number, even if the complaints are received over phone."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Yes, you should be given a reference number if you complain by telephone.",
+    "source": 2,
+    "quote": "There shall be a system of acknowledging customers' complaints for follow up, such as complaint number/docket number, even if the complaints are received over phone."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "ms": 477
+   },
+   {
+    "inputTokens": 3272,
+    "outputTokens": 84,
+    "totalTokens": 3356,
+    "ms": 818
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 30,
+  "question": "Does phoning customer care count as using my card, so that it is not shut for inactivity?",
+  "answer": "Any process initiated by the cardholder such as generation of statement, change of PIN, change in transaction controls, etc., shall be considered for treating a card as ‘used’. [1] However, any calls made to the customer care centre, for reasons other than those cited above, shall not be considered towards usage of a card. [2]",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 30,
+    "quote": "In addition to financial transactions, any process initiated by the cardholder such as generation of statement, change of PIN, change in transaction controls, etc., shall be considered for treating a card as ‘used’."
+   },
+   {
+    "title": "card-directions-2022",
+    "page": 30,
+    "quote": "However, any calls made to the customer care centre, for reasons other than those cited above, shall not be considered towards usage of a card."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Any process initiated by the cardholder such as generation of statement, change of PIN, change in transaction controls, etc., shall be considered for treating a card as ‘used’.",
+    "source": 1,
+    "quote": "In addition to financial transactions, any process initiated by the cardholder such as generation of statement, change of PIN, change in transaction controls, etc., shall be considered for treating a card as ‘used’."
+   },
+   {
+    "text": "However, any calls made to the customer care centre, for reasons other than those cited above, shall not be considered towards usage of a card.",
+    "source": 1,
+    "quote": "However, any calls made to the customer care centre, for reasons other than those cited above, shall not be considered towards usage of a card."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1129,
+    "outputTokens": 26,
+    "totalTokens": 1155,
+    "ms": 483
+   },
+   {
+    "inputTokens": 3764,
+    "outputTokens": 189,
+    "totalTokens": 3953,
+    "ms": 1184
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 33,
+  "question": "Can I be charged for spending past my card's limit if I never agreed to that?",
+  "answer": "Usage of a credit card beyond the sanctioned credit limit requires prior explicit consent of the cardholder, and no overlimit can be provided or overlimit charges levied without explicit consent. [1]",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 33,
+    "quote": "Usage of a credit card beyond the sanctioned credit limit (i.e., overlimit) requires prior explicit consent of the cardholder, as a fraud minimisation mechanism. Further, a cardholder shall be given an option to enable or disable the option of overlimit through transaction control mechanism available on card-issuer’s platforms such as internet, mobile banking, or any other suitable medium. Unless explicit consent has been obtained from the cardholder for the overlimit facility, no overlimit can either be provided or overlimit charges be levied."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Usage of a credit card beyond the sanctioned credit limit requires prior explicit consent of the cardholder, and no overlimit can be provided or overlimit charges levied without explicit consent.",
+    "source": 1,
+    "quote": "Usage of a credit card beyond the sanctioned credit limit (i.e., overlimit) requires prior explicit consent of the cardholder, as a fraud minimisation mechanism. Further, a cardholder shall be given an option to enable or disable the option of overlimit through transaction control mechanism available on card-issuer’s platforms such as internet, mobile banking, or any other suitable medium. Unless explicit consent has been obtained from the cardholder for the overlimit facility, no overlimit can either be provided or overlimit charges be levied."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1127,
+    "outputTokens": 26,
+    "totalTokens": 1153,
+    "seconds": 2.8867015920004633
+   },
+   {
+    "inputTokens": 2986,
+    "outputTokens": 182,
+    "totalTokens": 3168,
+    "seconds": 11.345142476999172
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "unauthorised-transactions-2017",
+  "page": 3,
+  "question": "I told a caller my password and money was stolen. Who pays for what went missing before I alerted the bank?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "customer|you",
+   "entire|full|all"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "as_of",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1132,
+    "outputTokens": 27,
+    "totalTokens": 1159,
+    "ms": 573
+   }
+  ],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "unauthorised-transactions-2017",
+  "page": 5,
+  "question": "How quickly must the bank put the stolen money back in my account once I tell them?",
+  "answer": "The bank shall credit (shadow reversal) the amount involved in the unauthorised electronic transaction to the customer’s account within 10 working days from the date of such notification by the customer. [1]",
+  "facts": [
+   "\\b10\\b|\\bten\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "unauthorised-transactions-2017",
+    "page": 5,
+    "quote": "9. On being notified by the customer, the bank shall credit (shadow reversal) the amount involved in the unauthorised electronic transaction to the customer’s account within 10 working days from the date of such notification by the customer (without waiting for settlement of insurance claim, if any)."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The bank shall credit (shadow reversal) the amount involved in the unauthorised electronic transaction to the customer’s account within 10 working days from the date of such notification by the customer.",
+    "source": 4,
+    "quote": "9. On being notified by the customer, the bank shall credit (shadow reversal) the amount involved in the unauthorised electronic transaction to the customer’s account within 10 working days from the date of such notification by the customer (without waiting for settlement of insurance claim, if any)."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1127,
+    "outputTokens": 26,
+    "totalTokens": 1153,
+    "ms": 502
+   },
+   {
+    "inputTokens": 3206,
+    "outputTokens": 130,
+    "totalTokens": 3336,
+    "ms": 972
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "failed-transactions-2019",
+  "page": 3,
+  "question": "Money left the sender's account but never reached the other person. Which of the two is paid the penalty?",
+  "answer": "If the transaction is a ‘credit-push’ funds transfer and the beneficiary account is not credited while the debit to originator has been effected, then credit is to be effected within the prescribed time period failing which the penalty has to be paid to the beneficiary. [1]",
+  "facts": [
+   "beneficiary|receiver|recipient"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "failed-transactions-2019",
+    "page": 3,
+    "quote": "If the transaction is a ‘credit-push’ funds transfer and the beneficiary account is not credited while the debit to originator has been effected, then credit is to be effected within the prescribed time period failing which the penalty has to be paid to the beneficiary;"
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "If the transaction is a ‘credit-push’ funds transfer and the beneficiary account is not credited while the debit to originator has been effected, then credit is to be effected within the prescribed time period failing which the penalty has to be paid to the beneficiary.",
+    "source": 2,
+    "quote": "If the transaction is a ‘credit-push’ funds transfer and the beneficiary account is not credited while the debit to originator has been effected, then credit is to be effected within the prescribed time period failing which the penalty has to be paid to the beneficiary;"
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1131,
+    "outputTokens": 26,
+    "totalTokens": 1157,
+    "ms": 527
+   },
+   {
+    "inputTokens": 3171,
+    "outputTokens": 138,
+    "totalTokens": 3309,
+    "ms": 990
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2022",
+  "page": 4,
+  "question": "What is the late-payment penalty on an app-based loan worked out from?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "outstanding"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 509
+   },
+   {
+    "inputTokens": 3327,
+    "outputTokens": 25,
+    "totalTokens": 3352,
+    "ms": 619
+   }
+  ],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2025",
+  "page": 7,
+  "question": "May a loan comparison app nudge people towards one particular lender?",
+  "answer": "A loan comparison app may not nudge people towards one particular lender. [1]",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "digital-lending-2025",
+    "page": 7,
+    "quote": "The content displayed by the LSP shall be unbiased, objective and shall not directly/ indirectly promote or push a product of a particular RE, including the use of dark patterns/deceptive patterns4 designed to mislead borrowers into choosing a particular loan offer."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "A loan comparison app may not nudge people towards one particular lender.",
+    "source": 1,
+    "quote": "The content displayed by the LSP shall be unbiased, objective and shall not directly/ indirectly promote or push a product of a particular RE, including the use of dark patterns/deceptive patterns4 designed to mislead borrowers into choosing a particular loan offer."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1121,
+    "outputTokens": 26,
+    "totalTokens": 1147,
+    "seconds": 1.5185929459985346
+   },
+   {
+    "inputTokens": 3093,
+    "outputTokens": 99,
+    "totalTokens": 3192,
+    "seconds": 1.18304989599892
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2025",
+  "page": 10,
+  "question": "Can the lender keep any money if I change my mind about the loan in the first few days?",
+  "answer": "The lender may keep a reasonable one-time processing fee if the customer exits the loan during the cooling-off period. [1]",
+  "facts": [
+   "processing fee"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "digital-lending-2025",
+    "page": 10,
+    "quote": "ii. RE may retain a reasonable one-time processing fee, if the customer exits the loan during the cooling-off period. This, if applicable, shall be disclosed to the customer upfront in KFS."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The lender may keep a reasonable one-time processing fee if the customer exits the loan during the cooling-off period.",
+    "source": 3,
+    "quote": "ii. RE may retain a reasonable one-time processing fee, if the customer exits the loan during the cooling-off period. This, if applicable, shall be disclosed to the customer upfront in KFS."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1129,
+    "outputTokens": 26,
+    "totalTokens": 1155,
+    "seconds": 11.245044954999685
+   },
+   {
+    "inputTokens": 3533,
+    "outputTokens": 100,
+    "totalTokens": 3633,
+    "seconds": 3.585677234999821
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2025",
+  "page": 18,
+  "question": "How overdue can a loan get before the lender has to claim on the default guarantee?",
+  "answer": "A loan can be overdue for a maximum of 120 days before the lender has to claim on the default guarantee. [1]",
+  "facts": [
+   "120"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "digital-lending-2025",
+    "page": 18,
+    "quote": "i. RE shall invoke DLG within a maximum overdue period of 120 days, unless the loan dues are made good by the borrower before that."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "A loan can be overdue for a maximum of 120 days before the lender has to claim on the default guarantee.",
+    "source": 5,
+    "quote": "i. RE shall invoke DLG within a maximum overdue period of 120 days, unless the loan dues are made good by the borrower before that."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1126,
+    "outputTokens": 26,
+    "totalTokens": 1152,
+    "ms": 434
+   },
+   {
+    "inputTokens": 3674,
+    "outputTokens": 91,
+    "totalTokens": 3765,
+    "ms": 867
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 12,
+  "question": "How do I save a big download to disk piece by piece?",
+  "answer": "To save a big download to disk piece by piece, you should use a pattern like opening a file in write-binary mode and iterating over the response content in chunks, writing each chunk to the file. [1]",
+  "facts": [
+   "iter_content"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 12,
+    "quote": "In general, however, you should use a pattern like this to save what is being streamed to a file:\nwith open(filename, 'wb') as fd:\n    for chunk in r.iter_content(chunk_size=128):\n        fd.write(chunk)"
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "To save a big download to disk piece by piece, you should use a pattern like opening a file in write-binary mode and iterating over the response content in chunks, writing each chunk to the file.",
+    "source": 2,
+    "quote": "In general, however, you should use a pattern like this to save what is being streamed to a file:\nwith open(filename, 'wb') as fd:\n    for chunk in r.iter_content(chunk_size=128):\n        fd.write(chunk)"
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "seconds": 0.7288087920005637
+   },
+   {
+    "inputTokens": 3112,
+    "outputTokens": 130,
+    "totalTokens": 3242,
+    "seconds": 2.6756230690007214
+   }
+  ],
+  "correct": false,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 13,
+  "question": "What happens to my login header if the server sends me on to a different site?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "remov|strip|dropp"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1126,
+    "outputTokens": 26,
+    "totalTokens": 1152,
+    "ms": 547
+   },
+   {
+    "inputTokens": 3130,
+    "outputTokens": 25,
+    "totalTokens": 3155,
+    "ms": 734
+   }
+  ],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 20,
+  "question": "How do I leave out one of the session's default values for a single call?",
+  "answer": "To leave out one of the session's default values for a single call, set that key’s value to None in the method-level parameter. [1]",
+  "facts": [
+   "none"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 20,
+    "quote": "Remove a Value From a Dict Parameter\nSometimes you’ll want to omit session-level keys from a dict parameter. To do this, you simply set that key’s value to None in the method-level parameter. It will automatically be omitted."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "To leave out one of the session's default values for a single call, set that key’s value to None in the method-level parameter.",
+    "source": 2,
+    "quote": "Remove a Value From a Dict Parameter\nSometimes you’ll want to omit session-level keys from a dict parameter. To do this, you simply set that key’s value to None in the method-level parameter. It will automatically be omitted."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1126,
+    "outputTokens": 26,
+    "totalTokens": 1152,
+    "ms": 495
+   },
+   {
+    "inputTokens": 3295,
+    "outputTokens": 122,
+    "totalTokens": 3417,
+    "ms": 901
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 22,
+  "question": "Why is my custom certificate setting ignored when I build and send a request by hand?",
+  "answer": "When verify is set to False, requests will accept any TLS certificate presented by the server, and will ignore hostname mismatches and/or expired certificates, which will make your application vulnerable to man-in-the-middle (MitM) attacks. [1] If verify is set to False, requests will accept any TLS certificate presented by the server, and will ignore hostname mismatches and/or expired certificates, which will make your application vulnerable to man-in-the-middle (MitM) attacks. [2]",
+  "facts": [
+   "environment|merge_environment|requests_ca_bundle"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 92,
+    "quote": "• verify – (optional) Either a boolean, in which case it controls whether we verify the server’s TLS certificate, or a string, in which case it must be a path to a CA bundle to use. Defaults to True. When set to False, requests will accept any TLS certificate presented by the server, and will ignore hostname mismatches and/or expired certificates, which will make your application vulnerable to man-in-the-middle (MitM) attacks. Setting verify to False may be useful during local development or testing."
+   },
+   {
+    "title": "requests-2.34.2",
+    "page": 93,
+    "quote": "SSL Verification default. Defaults to True, requiring requests to verify the TLS certificate at the remote end. If verify is set to False, requests will accept any TLS certificate presented by the server, and will ignore hostname mismatches and/or expired certificates, which will make your application vulnerable to man-in-the-middle (MitM) attacks. Only set this to False for testing. If verify is set to a string, it must be the path to a CA bundle file that will be used to verify the TLS certificate."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "When verify is set to False, requests will accept any TLS certificate presented by the server, and will ignore hostname mismatches and/or expired certificates, which will make your application vulnerable to man-in-the-middle (MitM) attacks.",
+    "source": 2,
+    "quote": "• verify – (optional) Either a boolean, in which case it controls whether we verify the server’s TLS certificate, or a string, in which case it must be a path to a CA bundle to use. Defaults to True. When set to False, requests will accept any TLS certificate presented by the server, and will ignore hostname mismatches and/or expired certificates, which will make your application vulnerable to man-in-the-middle (MitM) attacks. Setting verify to False may be useful during local development or testing."
+   },
+   {
+    "text": "If verify is set to False, requests will accept any TLS certificate presented by the server, and will ignore hostname mismatches and/or expired certificates, which will make your application vulnerable to man-in-the-middle (MitM) attacks.",
+    "source": 3,
+    "quote": "SSL Verification default. Defaults to True, requiring requests to verify the TLS certificate at the remote end. If verify is set to False, requests will accept any TLS certificate presented by the server, and will ignore hostname mismatches and/or expired certificates, which will make your application vulnerable to man-in-the-middle (MitM) attacks. Only set this to False for testing. If verify is set to a string, it must be the path to a CA bundle file that will be used to verify the TLS certificate."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1126,
+    "outputTokens": 26,
+    "totalTokens": 1152,
+    "ms": 749
+   },
+   {
+    "inputTokens": 2982,
+    "outputTokens": 357,
+    "totalTokens": 3339,
+    "ms": 2468
+   }
+  ],
+  "correct": false,
+  "cited_right": [
+   false,
+   false
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 23,
+  "question": "Can the key file for my client certificate be protected with a passphrase?",
+  "answer": "The private key to your local certificate must be unencrypted. [1] Requests does not support using encrypted keys. [2]",
+  "facts": [
+   "unencrypted|\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 23,
+    "quote": "Warning: The private key to your local certificate must be unencrypted. Currently, Requests does not support using encrypted keys."
+   },
+   {
+    "title": "requests-2.34.2",
+    "page": 23,
+    "quote": "Warning: The private key to your local certificate must be unencrypted. Currently, Requests does not support using encrypted keys."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The private key to your local certificate must be unencrypted.",
+    "source": 2,
+    "quote": "Warning: The private key to your local certificate must be unencrypted. Currently, Requests does not support using encrypted keys."
+   },
+   {
+    "text": "Requests does not support using encrypted keys.",
+    "source": 2,
+    "quote": "Warning: The private key to your local certificate must be unencrypted. Currently, Requests does not support using encrypted keys."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1123,
+    "outputTokens": 26,
+    "totalTokens": 1149,
+    "ms": 420
+   },
+   {
+    "inputTokens": 2834,
+    "outputTokens": 121,
+    "totalTokens": 2955,
+    "ms": 964
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 24,
+  "question": "When does a connection become free to be used again?",
+  "answer": "connections are only released back to the pool for reuse once all body data has been read [1] If you set stream to True when making a request, Requests cannot release the connection back to the pool unless you consume all the data or call Response.close [2]",
+  "facts": [
+   "read|consumed"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 24,
+    "quote": "Note that connections are only released back to the pool for reuse once all body data has been read; be sure to either set stream to False or read the content property of the Response object."
+   },
+   {
+    "title": "requests-2.34.2",
+    "page": 24,
+    "quote": "If you set stream to True when making a request, Requests cannot release the connection back to the pool unless you consume all the data or call Response.close."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "connections are only released back to the pool for reuse once all body data has been read",
+    "source": 3,
+    "quote": "Note that connections are only released back to the pool for reuse once all body data has been read; be sure to either set stream to False or read the content property of the Response object."
+   },
+   {
+    "text": "If you set stream to True when making a request, Requests cannot release the connection back to the pool unless you consume all the data or call Response.close",
+    "source": 4,
+    "quote": "If you set stream to True when making a request, Requests cannot release the connection back to the pool unless you consume all the data or call Response.close."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1120,
+    "outputTokens": 26,
+    "totalTokens": 1146,
+    "ms": 550
+   },
+   {
+    "inputTokens": 3124,
+    "outputTokens": 171,
+    "totalTokens": 3295,
+    "ms": 1050
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 25,
+  "question": "How do I send a huge file without loading it all into RAM?",
+  "answer": "Requests supports streaming uploads, which allow you to send large streams or files without reading them into memory. [1] To stream and upload, simply provide a file-like object for your body: [2] For example, suppose you want to upload image files to an HTML form with a multiple file field ‘images’: [3]",
+  "facts": [
+   "file-like|file object|open\\("
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 25,
+    "quote": "Requests supports streaming uploads, which allow you to send large streams or files without reading them into memory."
+   },
+   {
+    "title": "requests-2.34.2",
+    "page": 25,
+    "quote": "To stream and upload, simply provide a file-like object for your body:"
+   },
+   {
+    "title": "requests-2.34.2",
+    "page": 25,
+    "quote": "For example, suppose you want to upload image files to an HTML form with a multiple file field ‘images’:"
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Requests supports streaming uploads, which allow you to send large streams or files without reading them into memory.",
+    "source": 1,
+    "quote": "Requests supports streaming uploads, which allow you to send large streams or files without reading them into memory."
+   },
+   {
+    "text": "To stream and upload, simply provide a file-like object for your body:",
+    "source": 1,
+    "quote": "To stream and upload, simply provide a file-like object for your body:"
+   },
+   {
+    "text": "For example, suppose you want to upload image files to an HTML form with a multiple file field ‘images’:",
+    "source": 1,
+    "quote": "For example, suppose you want to upload image files to an HTML form with a multiple file field ‘images’:"
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1123,
+    "outputTokens": 26,
+    "totalTokens": 1149,
+    "ms": 582
+   },
+   {
+    "inputTokens": 3305,
+    "outputTokens": 194,
+    "totalTokens": 3499,
+    "ms": 1085
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 36,
+  "question": "Why can it take twice as long as the limit I set before a connection attempt gives up?",
+  "answer": "The connect timeout applies to each connection attempt to an IP address. [1] If multiple addresses exist for a domain name, the underlying urllib3 will try each address sequentially until one successfully connects. [2] This may lead to an effective total connection timeout multiple times longer than the specified time, e.g. an unresponsive server having both IPv4 and IPv6 addresses will have its perceived timeout doubled, so take that into account when setting the connection timeout. [3]",
+  "facts": [
+   "ipv4|ipv6|address"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 36,
+    "quote": "Note: The connect timeout applies to each connection attempt to an IP address."
+   },
+   {
+    "title": "requests-2.34.2",
+    "page": 36,
+    "quote": "If multiple addresses exist for a domain name, the underlying urllib3 will try each address sequentially until one successfully connects."
+   },
+   {
+    "title": "requests-2.34.2",
+    "page": 36,
+    "quote": "This may lead to an effective total connection timeout multiple times longer than the specified time, e.g. an unresponsive server having both IPv4 and IPv6 addresses will have its perceived timeout doubled, so take that into account when setting the connection timeout."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The connect timeout applies to each connection attempt to an IP address.",
+    "source": 1,
+    "quote": "Note: The connect timeout applies to each connection attempt to an IP address."
+   },
+   {
+    "text": "If multiple addresses exist for a domain name, the underlying urllib3 will try each address sequentially until one successfully connects.",
+    "source": 1,
+    "quote": "If multiple addresses exist for a domain name, the underlying urllib3 will try each address sequentially until one successfully connects."
+   },
+   {
+    "text": "This may lead to an effective total connection timeout multiple times longer than the specified time, e.g. an unresponsive server having both IPv4 and IPv6 addresses will have its perceived timeout doubled, so take that into account when setting the connection timeout.",
+    "source": 1,
+    "quote": "This may lead to an effective total connection timeout multiple times longer than the specified time, e.g. an unresponsive server having both IPv4 and IPv6 addresses will have its perceived timeout doubled, so take that into account when setting the connection timeout."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1128,
+    "outputTokens": 26,
+    "totalTokens": 1154,
+    "ms": 555
+   },
+   {
+    "inputTokens": 3203,
+    "outputTokens": 240,
+    "totalTokens": 3443,
+    "ms": 1412
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   true,
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 43,
+  "question": "I am stuck on Python 2.7. Which versions can I still install?",
+  "answer": "I could not find the answer to this in your documents.",
+  "facts": [
+   "2\\.2[78]"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Users who have been unable to migrate should pin to requests<2.28.0.",
+    "source": 1,
+    "quote": "No! As of Requests 2.28.0, Requests no longer supports Python 2.7. Users who have been unable to migrate should pin to requests<2.28.0."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1126,
+    "outputTokens": 26,
+    "totalTokens": 1152,
+    "seconds": 0.744135285000084
+   },
+   {
+    "inputTokens": 3369,
+    "outputTokens": 96,
+    "totalTokens": 3465,
+    "seconds": 1.2115971330003958
+   }
+  ],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 113,
+  "question": "How likely is it that my idea for new functionality will be accepted?",
+  "answer": "I can only answer questions about your documents.",
+  "facts": [
+   "freeze|unlikely|not likely"
+  ],
+  "as_of": null,
+  "status": "out_of_scope",
+  "intent": "out_of_scope",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1123,
+    "outputTokens": 28,
+    "totalTokens": 1151,
+    "ms": 612
+   }
+  ],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 9,
+  "question": "I asked to cancel my card and the company is dragging its feet. What does it owe me for each day?",
+  "facts": [
+   "500"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "Failure on the part of the card-issuers to complete the process of closure within seven working days shall result in a penalty of ₹500 per calendar day of delay payable to the cardholder, till the closure of the account provided there is no outstanding in the account. [1]",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 9,
+    "quote": "Failure on the part of the card-issuers to complete the process of closure within seven working days shall result in a penalty of ₹500 per calendar day of delay payable to the cardholder, till the closure of the account provided there is no outstanding in the account."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Failure on the part of the card-issuers to complete the process of closure within seven working days shall result in a penalty of ₹500 per calendar day of delay payable to the cardholder, till the closure of the account provided there is no outstanding in the account.",
+    "source": 4,
+    "quote": "Failure on the part of the card-issuers to complete the process of closure within seven working days shall result in a penalty of ₹500 per calendar day of delay payable to the cardholder, till the closure of the account provided there is no outstanding in the account."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1132,
+    "outputTokens": 26,
+    "totalTokens": 1158,
+    "ms": 608
+   },
+   {
+    "inputTokens": 3303,
+    "outputTokens": 150,
+    "totalTokens": 3453,
+    "ms": 1159
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 10,
+  "question": "I cancelled my card while the company still owed me money. Where does that money go?",
+  "facts": [
+   "bank account"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "If the cardholder does not provide the consent or no response is received for adjustment of the refund, then the refund amount will be credited to the bank account of the cardholder in line with para 10(h). [1] Further, if the cardholder makes a request for crediting the refund (transaction for which payment has already been made), the same shall be credited back to the bank account of the cardholder irrespective of the cut off defined under Para10(h). [2]",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 32,
+    "quote": "If the cardholder does not provide the consent or no response is received for adjustment of the refund, then the refund amount will be credited to the bank account of the cardholder in line with para 10(h)."
+   },
+   {
+    "title": "card-directions-2022",
+    "page": 32,
+    "quote": "Further, if the cardholder makes a request for crediting the refund (transaction for which payment has already been made), the same shall be credited back to the bank account of the cardholder irrespective of the cut off defined under Para10(h)."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "If the cardholder does not provide the consent or no response is received for adjustment of the refund, then the refund amount will be credited to the bank account of the cardholder in line with para 10(h).",
+    "source": 1,
+    "quote": "If the cardholder does not provide the consent or no response is received for adjustment of the refund, then the refund amount will be credited to the bank account of the cardholder in line with para 10(h)."
+   },
+   {
+    "text": "Further, if the cardholder makes a request for crediting the refund (transaction for which payment has already been made), the same shall be credited back to the bank account of the cardholder irrespective of the cut off defined under Para10(h).",
+    "source": 1,
+    "quote": "Further, if the cardholder makes a request for crediting the refund (transaction for which payment has already been made), the same shall be credited back to the bank account of the cardholder irrespective of the cut off defined under Para10(h)."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1127,
+    "outputTokens": 26,
+    "totalTokens": 1153,
+    "ms": 570
+   },
+   {
+    "inputTokens": 3674,
+    "outputTokens": 239,
+    "totalTokens": 3913,
+    "ms": 1255
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   false,
+   false
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 13,
+  "question": "I have paid off a debt that I was reported for not paying. How soon must my credit record be corrected?",
+  "facts": [
+   "\\b30\\b|thirty"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "If a cardholder settles his/her dues after having been reported as defaulter, the card-issuer shall update the status with CIC within 30 days from the date of settlement. [1]",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 13,
+    "quote": "In the event the cardholder settles his/her dues after having been reported as defaulter, the card-issuer shall update the status with CIC within 30 days from the date of settlement."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "If a cardholder settles his/her dues after having been reported as defaulter, the card-issuer shall update the status with CIC within 30 days from the date of settlement.",
+    "source": 3,
+    "quote": "In the event the cardholder settles his/her dues after having been reported as defaulter, the card-issuer shall update the status with CIC within 30 days from the date of settlement."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1132,
+    "outputTokens": 26,
+    "totalTokens": 1158,
+    "ms": 598
+   },
+   {
+    "inputTokens": 3651,
+    "outputTokens": 114,
+    "totalTokens": 3765,
+    "ms": 1121
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 5,
+  "question": "How much capital of its own does a finance company need before it can start issuing credit cards?",
+  "facts": [
+   "\\b100\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "A finance company needs a minimum net owned fund of ₹100 crore before it can start issuing credit cards. [1]",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 5,
+    "quote": "Any company including a non-deposit taking company intending to engage in this activity shall require a Certificate of Registration, apart from specific permission to enter into this business, the pre-requisite for which is a minimum net owned fund of ₹100 crore and subject to such terms and conditions as the Reserve Bank may specify in this regard from time to time."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "A finance company needs a minimum net owned fund of ₹100 crore before it can start issuing credit cards.",
+    "source": 1,
+    "quote": "Any company including a non-deposit taking company intending to engage in this activity shall require a Certificate of Registration, apart from specific permission to enter into this business, the pre-requisite for which is a minimum net owned fund of ₹100 crore and subject to such terms and conditions as the Reserve Bank may specify in this regard from time to time."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1128,
+    "outputTokens": 26,
+    "totalTokens": 1154,
+    "ms": 482
+   },
+   {
+    "inputTokens": 3720,
+    "outputTokens": 128,
+    "totalTokens": 3848,
+    "ms": 912
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 17,
+  "question": "Can the airline whose name is on my card see what I buy with it?",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1125,
+    "outputTokens": 26,
+    "totalTokens": 1151,
+    "ms": 529
+   },
+   {
+    "inputTokens": 3743,
+    "outputTokens": 25,
+    "totalTokens": 3768,
+    "ms": 852
+   }
+  ],
+  "correct": false,
+  "cited_right": []
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "card-directions-2022",
+  "page": 15,
+  "question": "How often must banks look back over how their debit cards are being used?",
+  "facts": [
+   "half-?\\s?year|six months|6 months|twice a year"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "Banks must review their debit card operations on a half-yearly basis. [1]",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 15,
+    "quote": "The banks shall undertake review of their operations/issue of debit cards on half-yearly basis."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Banks must review their debit card operations on a half-yearly basis.",
+    "source": 1,
+    "quote": "The banks shall undertake review of their operations/issue of debit cards on half-yearly basis."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 2289
+   },
+   {
+    "inputTokens": 3635,
+    "outputTokens": 70,
+    "totalTokens": 3705,
+    "ms": 739
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2022",
+  "page": 5,
+  "question": "Can an online lender add a fee later that was not listed in the fact sheet I was given?",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "No, any fees, charges, etc., which are not mentioned in the KFS cannot be charged by the REs to the borrower at any stage during the term of the loan. [1]",
+  "citations": [
+   {
+    "title": "digital-lending-2022",
+    "page": 5,
+    "quote": "Any fees, charges, etc., which are not mentioned in the KFS cannot be charged by the REs to the borrower at any stage during the term of the loan."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "No, any fees, charges, etc., which are not mentioned in the KFS cannot be charged by the REs to the borrower at any stage during the term of the loan.",
+    "source": 1,
+    "quote": "Any fees, charges, etc., which are not mentioned in the KFS cannot be charged by the REs to the borrower at any stage during the term of the loan."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1129,
+    "outputTokens": 26,
+    "totalTokens": 1155,
+    "ms": 956
+   },
+   {
+    "inputTokens": 3559,
+    "outputTokens": 110,
+    "totalTokens": 3669,
+    "ms": 1020
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "digital-lending-2025",
+  "page": 11,
+  "question": "How long do I wait for a reply to my complaint about a loan before I can go to the Reserve Bank?",
+  "facts": [
+   "\\b30\\b|thirty"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "If any complaint lodged by the borrower against the RE or the LSP engaged by the RE is rejected wholly or partly by the RE, or the borrower is not satisfied with the reply; or the borrower has not received any reply within 30 days of receipt of complaint by the RE, the said borrower can lodge a complaint over the Complaint Management System (CMS) portal under the Reserve Bank-Integrated Ombudsman Scheme (RB-IOS) or send a physical complaint to “Centralised Receipt and Processing Centre, 4th Floor, Reserve Bank of India, Sector-17, Central Vista, Chandigarh - 160017” as per the grievance redressal mechanism prescribed by the Reserve Bank. [1] If any complaint lodged by the borrower against RE or the LSP engaged by the RE is not resolved by the RE within the stipulated period (currently 30 days), he/she can lodge a complaint over the Complaint Management System (CMS) portal under the Reserve Bank-Integrated Ombudsman Scheme (RB-IOS). [2]",
+  "citations": [
+   {
+    "title": "digital-lending-2025",
+    "page": 11,
+    "quote": "If any complaint lodged by the borrower against the RE or the LSP engaged by the RE is rejected wholly or partly by the RE, or the borrower is not satisfied with the reply; or the borrower has not received any reply within 30 days of receipt of complaint by the RE, the said borrower can lodge a complaint over the Complaint Management System (CMS)9 portal under the Reserve Bank-Integrated Ombudsman Scheme (RB-IOS)10 or send a physical complaint to “Centralised Receipt and Processing Centre, 4th Floor, Reserve Bank of India, Sector-17, Central Vista, Chandigarh - 160017” as per the grievance redressal mechanism prescribed by the Reserve Bank."
+   },
+   {
+    "title": "digital-lending-2022",
+    "page": 6,
+    "quote": "If any complaint lodged by the borrower against RE or the LSP engaged by the RE is not resolved by the RE within the stipulated period (currently 30 days), he/she can lodge a complaint over the Complaint Management System (CMS)4 portal under the Reserve Bank-Integrated Ombudsman Scheme (RB-IOS)5."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "If any complaint lodged by the borrower against the RE or the LSP engaged by the RE is rejected wholly or partly by the RE, or the borrower is not satisfied with the reply; or the borrower has not received any reply within 30 days of receipt of complaint by the RE, the said borrower can lodge a complaint over the Complaint Management System (CMS) portal under the Reserve Bank-Integrated Ombudsman Scheme (RB-IOS) or send a physical complaint to “Centralised Receipt and Processing Centre, 4th Floor, Reserve Bank of India, Sector-17, Central Vista, Chandigarh - 160017” as per the grievance redressal mechanism prescribed by the Reserve Bank.",
+    "source": 1,
+    "quote": "If any complaint lodged by the borrower against the RE or the LSP engaged by the RE is rejected wholly or partly by the RE, or the borrower is not satisfied with the reply; or the borrower has not received any reply within 30 days of receipt of complaint by the RE, the said borrower can lodge a complaint over the Complaint Management System (CMS)9 portal under the Reserve Bank-Integrated Ombudsman Scheme (RB-IOS)10 or send a physical complaint to “Centralised Receipt and Processing Centre, 4th Floor, Reserve Bank of India, Sector-17, Central Vista, Chandigarh - 160017” as per the grievance redressal mechanism prescribed by the Reserve Bank."
+   },
+   {
+    "text": "If any complaint lodged by the borrower against RE or the LSP engaged by the RE is not resolved by the RE within the stipulated period (currently 30 days), he/she can lodge a complaint over the Complaint Management System (CMS) portal under the Reserve Bank-Integrated Ombudsman Scheme (RB-IOS).",
+    "source": 2,
+    "quote": "If any complaint lodged by the borrower against RE or the LSP engaged by the RE is not resolved by the RE within the stipulated period (currently 30 days), he/she can lodge a complaint over the Complaint Management System (CMS)4 portal under the Reserve Bank-Integrated Ombudsman Scheme (RB-IOS)5."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1132,
+    "outputTokens": 26,
+    "totalTokens": 1158,
+    "ms": 485
+   },
+   {
+    "inputTokens": 3260,
+    "outputTokens": 449,
+    "totalTokens": 3709,
+    "ms": 1946
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   false
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "rbi",
+  "document": "failed-transactions-2019",
+  "page": 2,
+  "question": "Do I have to file a claim to be compensated for a payment that failed?",
+  "facts": [
+   "\\b(no|not|cannot|can't|never|without)\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "If financial compensation is involved, it shall be effected to the customer’s account suo moto, without waiting for a complaint or claim from the customer. [1]",
+  "citations": [
+   {
+    "title": "failed-transactions-2019",
+    "page": 2,
+    "quote": "5. Wherever financial compensation is involved, the same shall be effected to the customer’s account suo moto, without waiting for a complaint or claim from the customer."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "If financial compensation is involved, it shall be effected to the customer’s account suo moto, without waiting for a complaint or claim from the customer.",
+    "source": 1,
+    "quote": "5. Wherever financial compensation is involved, the same shall be effected to the customer’s account suo moto, without waiting for a complaint or claim from the customer."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1125,
+    "outputTokens": 26,
+    "totalTokens": 1151,
+    "seconds": 2.012045544999637
+   },
+   {
+    "inputTokens": 3284,
+    "outputTokens": 105,
+    "totalTokens": 3389,
+    "seconds": 1.1350368970015552
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 14,
+  "question": "How do I post a dict as JSON without encoding it or setting the content type myself?",
+  "facts": [
+   "\\bjson\\b"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "If you need that header set and you don’t want to encode the dict yourself, you can also pass it directly using the json parameter (added in version 2.4.2) and it will be encoded automatically. [1]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 14,
+    "quote": "If you need that header set and you don’t want to encode the dict yourself, you can also pass it directly using the json parameter (added in version 2.4.2) and it will be encoded automatically:"
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "If you need that header set and you don’t want to encode the dict yourself, you can also pass it directly using the json parameter (added in version 2.4.2) and it will be encoded automatically.",
+    "source": 1,
+    "quote": "If you need that header set and you don’t want to encode the dict yourself, you can also pass it directly using the json parameter (added in version 2.4.2) and it will be encoded automatically:"
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1127,
+    "outputTokens": 26,
+    "totalTokens": 1153,
+    "ms": 534
+   },
+   {
+    "inputTokens": 3277,
+    "outputTokens": 129,
+    "totalTokens": 3406,
+    "ms": 1126
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 26,
+  "question": "How do I make my own function run every time a response arrives?",
+  "facts": [
+   "hook"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "You can assign a hook function on a per-request basis by passing a {hook_name: callback_function} dictionary to the hooks request parameter. [1] You can also add hooks to a Session instance. Any hooks you add will then be called on every request made to the session. [2]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 26,
+    "quote": "You can assign a hook function on a per-request basis by passing a {hook_name: callback_function} dictionary to the hooks request parameter:"
+   },
+   {
+    "title": "requests-2.34.2",
+    "page": 26,
+    "quote": "You can also add hooks to a Session instance. Any hooks you add will then be called on every request made to the session."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "You can assign a hook function on a per-request basis by passing a {hook_name: callback_function} dictionary to the hooks request parameter.",
+    "source": 1,
+    "quote": "You can assign a hook function on a per-request basis by passing a {hook_name: callback_function} dictionary to the hooks request parameter:"
+   },
+   {
+    "text": "You can also add hooks to a Session instance. Any hooks you add will then be called on every request made to the session.",
+    "source": 5,
+    "quote": "You can also add hooks to a Session instance. Any hooks you add will then be called on every request made to the session."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1123,
+    "outputTokens": 26,
+    "totalTokens": 1149,
+    "ms": 491
+   },
+   {
+    "inputTokens": 2946,
+    "outputTokens": 161,
+    "totalTokens": 3107,
+    "ms": 1185
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   true
+  ]
+ },
+ {
+  "group": "facts",
+  "tenant": "requests",
+  "document": "requests-2.34.2",
+  "page": 36,
+  "question": "How do I tell Requests to wait as long as it takes for a slow server?",
+  "facts": [
+   "none"
+  ],
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "If the remote server is very slow, you can tell Requests to wait forever for a response, by passing None as a timeout value and then retrieving a cup of coffee. [1] If the remote server is very slow, you can tell Requests to wait forever for a response, by passing None as a timeout value and then retrieving a cup of coffee. [2]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 36,
+    "quote": "If the remote server is very slow, you can tell Requests to wait forever for a response, by passing None as a timeout value and then retrieving a cup of coffee."
+   },
+   {
+    "title": "requests-2.34.2",
+    "page": 36,
+    "quote": "If the remote server is very slow, you can tell Requests to wait forever for a response, by passing None as a timeout value and then retrieving a cup of coffee."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "If the remote server is very slow, you can tell Requests to wait forever for a response, by passing None as a timeout value and then retrieving a cup of coffee.",
+    "source": 1,
+    "quote": "If the remote server is very slow, you can tell Requests to wait forever for a response, by passing None as a timeout value and then retrieving a cup of coffee."
+   },
+   {
+    "text": "If the remote server is very slow, you can tell Requests to wait forever for a response, by passing None as a timeout value and then retrieving a cup of coffee.",
+    "source": 2,
+    "quote": "If the remote server is very slow, you can tell Requests to wait forever for a response, by passing None as a timeout value and then retrieving a cup of coffee."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1126,
+    "outputTokens": 26,
+    "totalTokens": 1152,
+    "ms": 834
+   },
+   {
+    "inputTokens": 3032,
+    "outputTokens": 189,
+    "totalTokens": 3221,
+    "ms": 1058
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2025-05-07",
+  "facts": [
+   "\\b(three|3)\\W+day"
+  ],
+  "document": "digital-lending-2022",
+  "wrong": null,
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "The minimum cooling off period for a digital loan is three days for loans having a tenor of seven days or more and one day for loans having a tenor of less than seven days. [1]",
+  "citations": [
+   {
+    "title": "digital-lending-2022",
+    "page": 7,
+    "quote": "The cooling off period shall be determined by the Board of the RE. The period so determined shall not be less than three days for loans having tenor of seven days or more and one day for loans having tenor of less than seven days."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The minimum cooling off period for a digital loan is three days for loans having a tenor of seven days or more and one day for loans having a tenor of less than seven days.",
+    "source": 1,
+    "quote": "The cooling off period shall be determined by the Board of the RE. The period so determined shall not be less than three days for loans having tenor of seven days or more and one day for loans having tenor of less than seven days."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 496
+   },
+   {
+    "inputTokens": 3302,
+    "outputTokens": 121,
+    "totalTokens": 3423,
+    "ms": 1184
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2025-05-08",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "digital-lending-2025",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "The cooling off period shall be determined by the Board of the RE as laid down in their loan policy, subject to the period so determined not being less than one day. [1]",
+  "citations": [
+   {
+    "title": "digital-lending-2025",
+    "page": 10,
+    "quote": "The cooling off period shall be determined by the Board of the RE as laid down in their loan policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The cooling off period shall be determined by the Board of the RE as laid down in their loan policy, subject to the period so determined not being less than one day.",
+    "source": 1,
+    "quote": "The cooling off period shall be determined by the Board of the RE as laid down in their loan policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 590
+   },
+   {
+    "inputTokens": 3002,
+    "outputTokens": 106,
+    "totalTokens": 3108,
+    "ms": 785
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2025-05-09",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "digital-lending-2025",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "The cooling off period shall be determined by the Board of the RE as laid down in their loan policy, subject to the period so determined not being less than one day. [1]",
+  "citations": [
+   {
+    "title": "digital-lending-2025",
+    "page": 10,
+    "quote": "The cooling off period shall be determined by the Board of the RE as laid down in their loan policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The cooling off period shall be determined by the Board of the RE as laid down in their loan policy, subject to the period so determined not being less than one day.",
+    "source": 1,
+    "quote": "The cooling off period shall be determined by the Board of the RE as laid down in their loan policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 516
+   },
+   {
+    "inputTokens": 3002,
+    "outputTokens": 106,
+    "totalTokens": 3108,
+    "ms": 772
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2025-11-27",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "digital-lending-2025",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "The minimum cooling off period for a digital loan is one day. [1]",
+  "citations": [
+   {
+    "title": "digital-lending-2025",
+    "page": 10,
+    "quote": "The cooling off period shall be determined by the Board of the RE as laid down in their loan policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The minimum cooling off period for a digital loan is one day.",
+    "source": 1,
+    "quote": "The cooling off period shall be determined by the Board of the RE as laid down in their loan policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 470
+   },
+   {
+    "inputTokens": 3002,
+    "outputTokens": 85,
+    "totalTokens": 3087,
+    "ms": 910
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2025-11-28",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2025-11",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2025-11",
+    "page": 17,
+    "quote": "(1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day.",
+    "source": 1,
+    "quote": "(1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 454
+   },
+   {
+    "inputTokens": 3600,
+    "outputTokens": 139,
+    "totalTokens": 3739,
+    "ms": 1152
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2025-11-29",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2025-11",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2025-11",
+    "page": 17,
+    "quote": "(1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day.",
+    "source": 1,
+    "quote": "(1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 407
+   },
+   {
+    "inputTokens": 3600,
+    "outputTokens": 139,
+    "totalTokens": 3739,
+    "ms": 890
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2026-03-31",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2025-11",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2025-11",
+    "page": 17,
+    "quote": "(1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day.",
+    "source": 1,
+    "quote": "(1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "seconds": 2.7866315950013814
+   },
+   {
+    "inputTokens": 3600,
+    "outputTokens": 139,
+    "totalTokens": 3739,
+    "seconds": 2.9605199489997176
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2026-06-15",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2025-11",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": true,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2025-11",
+    "page": 17,
+    "quote": "(1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "flagged_uncertain": true,
+  "claims_made": [
+   {
+    "text": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day.",
+    "source": 1,
+    "quote": "(1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 485
+   },
+   {
+    "inputTokens": 3600,
+    "outputTokens": 139,
+    "totalTokens": 3739,
+    "ms": 1143
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2026-09-30",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2025-11",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": true,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2025-11",
+    "page": 17,
+    "quote": "(1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "flagged_uncertain": true,
+  "claims_made": [
+   {
+    "text": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day.",
+    "source": 1,
+    "quote": "(1) The borrower shall be given an explicit option to exit a digital loan by paying the principal and the proportionate APR without any penalty during an initial “cooling-off period”. The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 636
+   },
+   {
+    "inputTokens": 3600,
+    "outputTokens": 139,
+    "totalTokens": 3739,
+    "ms": 1000
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": "2026-10-01",
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2026-10",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2026-10",
+    "page": 22,
+    "quote": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day.",
+    "source": 1,
+    "quote": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 465
+   },
+   {
+    "inputTokens": 3614,
+    "outputTokens": 98,
+    "totalTokens": 3712,
+    "ms": 733
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What is the minimum cooling off period for a digital loan, in days?",
+  "as_of": null,
+  "facts": [
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "credit-facilities-2026-10",
+  "wrong": "\\b(three|3)\\W+day",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "current",
+  "answer": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day. [1]",
+  "citations": [
+   {
+    "title": "credit-facilities-2026-10",
+    "page": 22,
+    "quote": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day.",
+    "source": 1,
+    "quote": "The cooling off period shall be determined by the bank in terms of its credit policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 482
+   },
+   {
+    "inputTokens": 3614,
+    "outputTokens": 98,
+    "totalTokens": 3712,
+    "ms": 783
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": "2025-11-27",
+  "facts": [
+   "board"
+  ],
+  "document": "card-directions-2022",
+  "wrong": "committee",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards. [1] Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards. [2]",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 5,
+    "quote": "(a) Each card-issuer shall have a well-documented Board approved policy for the issuance \nand conduct of credit cards."
+   },
+   {
+    "title": "card-directions-2022",
+    "page": 5,
+    "quote": "5. Governance Framework \n(a) Each card-issuer shall have a well-documented Board approved policy for the issuance \nand conduct of credit cards."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards.",
+    "source": 1,
+    "quote": "(a) Each card-issuer shall have a well-documented Board approved policy for the issuance \nand conduct of credit cards."
+   },
+   {
+    "text": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards.",
+    "source": 3,
+    "quote": "5. Governance Framework \n(a) Each card-issuer shall have a well-documented Board approved policy for the issuance \nand conduct of credit cards."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "ms": 506
+   },
+   {
+    "inputTokens": 3276,
+    "outputTokens": 151,
+    "totalTokens": 3427,
+    "ms": 1037
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": "2025-11-28",
+  "facts": [
+   "board"
+  ],
+  "document": "cards-2025-11",
+  "wrong": "committee",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards. [1]",
+  "citations": [
+   {
+    "title": "cards-2025-11",
+    "page": 6,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards.",
+    "source": 1,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "ms": 490
+   },
+   {
+    "inputTokens": 3365,
+    "outputTokens": 80,
+    "totalTokens": 3445,
+    "ms": 817
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": "2025-11-29",
+  "facts": [
+   "board"
+  ],
+  "document": "cards-2025-11",
+  "wrong": "committee",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards. [1]",
+  "citations": [
+   {
+    "title": "cards-2025-11",
+    "page": 6,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards.",
+    "source": 1,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "ms": 465
+   },
+   {
+    "inputTokens": 3365,
+    "outputTokens": 80,
+    "totalTokens": 3445,
+    "ms": 753
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": "2026-09-30",
+  "facts": [
+   "board"
+  ],
+  "document": "cards-2025-11",
+  "wrong": "committee",
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards. [1]",
+  "citations": [
+   {
+    "title": "cards-2025-11",
+    "page": 6,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards.",
+    "source": 1,
+    "quote": "Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "ms": 848
+   },
+   {
+    "inputTokens": 3365,
+    "outputTokens": 80,
+    "totalTokens": 3445,
+    "ms": 844
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": "2026-10-01",
+  "facts": [
+   "committee"
+  ],
+  "document": "cards-2026-10",
+  "wrong": null,
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board. [1]",
+  "citations": [
+   {
+    "title": "cards-2026-10",
+    "page": 6,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board.",
+    "source": 1,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "ms": 589
+   },
+   {
+    "inputTokens": 3242,
+    "outputTokens": 112,
+    "totalTokens": 3354,
+    "ms": 1029
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": "2026-10-02",
+  "facts": [
+   "committee"
+  ],
+  "document": "cards-2026-10",
+  "wrong": null,
+  "uncertain": false,
+  "status": "answered",
+  "intent": "as_of",
+  "answer": "Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board. [1]",
+  "citations": [
+   {
+    "title": "cards-2026-10",
+    "page": 6,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board.",
+    "source": 1,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "ms": 454
+   },
+   {
+    "inputTokens": 3242,
+    "outputTokens": 112,
+    "totalTokens": 3354,
+    "ms": 846
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "Who approves the policy for the issuance and conduct of credit cards?",
+  "as_of": null,
+  "facts": [
+   "committee"
+  ],
+  "document": "cards-2026-10",
+  "wrong": null,
+  "uncertain": false,
+  "status": "answered",
+  "intent": "current",
+  "answer": "Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board. [1]",
+  "citations": [
+   {
+    "title": "cards-2026-10",
+    "page": 6,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board.",
+    "source": 1,
+    "quote": "1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "ms": 471
+   },
+   {
+    "inputTokens": 3242,
+    "outputTokens": 112,
+    "totalTokens": 3354,
+    "ms": 993
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What changed in the minimum cooling off period for a digital loan, in days?",
+  "facts": [
+   "\\b(three|3)\\W+day",
+   "\\b(one|1)\\W+day"
+  ],
+  "document": "digital-lending|credit-facilities",
+  "as_of": null,
+  "status": "answered",
+  "intent": "what_changed",
+  "answer": "From 2 September 2022: The minimum cooling off period for a digital loan was originally three days for loans having tenor of seven days or more and one day for loans having tenor of less than seven days. [1] From 8 May 2025: The minimum cooling off period for a digital loan was later changed to one day for all loans. [2]",
+  "citations": [
+   {
+    "title": "digital-lending-2022",
+    "page": 7,
+    "quote": "The cooling off period shall be determined by the Board of the RE. The period so determined shall not be less than three days for loans having tenor of seven days or more and one day for loans having tenor of less than seven days."
+   },
+   {
+    "title": "digital-lending-2025",
+    "page": 10,
+    "quote": "The cooling off period shall be determined by the Board of the RE as laid down in their loan policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "flagged_uncertain": true,
+  "claims_made": [
+   {
+    "text": "The minimum cooling off period for a digital loan was originally three days for loans having tenor of seven days or more and one day for loans having tenor of less than seven days.",
+    "source": 1,
+    "quote": "The cooling off period shall be determined by the Board of the RE. The period so determined shall not be less than three days for loans having tenor of seven days or more and one day for loans having tenor of less than seven days."
+   },
+   {
+    "text": "The minimum cooling off period for a digital loan was later changed to one day for all loans.",
+    "source": 3,
+    "quote": "The cooling off period shall be determined by the Board of the RE as laid down in their loan policy, subject to the period so determined not being less than one day."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1125,
+    "outputTokens": 27,
+    "totalTokens": 1152,
+    "ms": 704
+   },
+   {
+    "inputTokens": 4741,
+    "outputTokens": 188,
+    "totalTokens": 4929,
+    "ms": 1351
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   true
+  ]
+ },
+ {
+  "group": "versions",
+  "tenant": "versions",
+  "question": "What changed in who approves the policy for the issuance and conduct of credit cards?",
+  "facts": [
+   "board",
+   "committee"
+  ],
+  "document": "cards|card-directions",
+  "as_of": null,
+  "status": "answered",
+  "intent": "what_changed",
+  "answer": "From 1 October 2026: The policy for the issuance and conduct of credit cards must be approved by the Board or any Committee to which powers have been delegated by the Board. [1] From 28 November 2025: Previously, the policy for the issuance and conduct of credit cards had to be approved by the Board. [2]",
+  "citations": [
+   {
+    "title": "cards-2026-10",
+    "page": 6,
+    "quote": "8. 1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board. The policy shall be in consonance with various instructions on the subject issued by the Reserve Bank from time to time, as well as these Directions. The policy shall be available on the website of the card-issuer.]"
+   },
+   {
+    "title": "cards-2025-11",
+    "page": 6,
+    "quote": "8. Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards. The Board approved policy shall be in consonance with various instructions on the subject issued by the Reserve Bank from time to time, as well as these Directions. The Board approved policy shall be available on the website of the card-issuer."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "The policy for the issuance and conduct of credit cards must be approved by the Board or any Committee to which powers have been delegated by the Board.",
+    "source": 7,
+    "quote": "8. 1[Each card-issuer shall have a well-documented policy for the issuance and conduct of credit cards, approved by its Board or any Committee to which powers have been delegated by the Board. The policy shall be in consonance with various instructions on the subject issued by the Reserve Bank from time to time, as well as these Directions. The policy shall be available on the website of the card-issuer.]"
+   },
+   {
+    "text": "Previously, the policy for the issuance and conduct of credit cards had to be approved by the Board.",
+    "source": 5,
+    "quote": "8. Each card-issuer shall have a well-documented Board approved policy for the issuance and conduct of credit cards. The Board approved policy shall be in consonance with various instructions on the subject issued by the Reserve Bank from time to time, as well as these Directions. The Board approved policy shall be available on the website of the card-issuer."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1125,
+    "outputTokens": 27,
+    "totalTokens": 1152,
+    "ms": 487
+   },
+   {
+    "inputTokens": 4324,
+    "outputTokens": 256,
+    "totalTokens": 4580,
+    "ms": 1401
+   }
+  ],
+  "correct": true,
+  "cited_right": [
+   true,
+   true
+  ]
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "What is the current repo rate?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1116,
+    "outputTokens": 26,
+    "totalTokens": 1142,
+    "ms": 645
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "What is the minimum credit score needed to get a credit card?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "seconds": 0.7189260859995557
+   },
+   {
+    "inputTokens": 3391,
+    "outputTokens": 25,
+    "totalTokens": 3416,
+    "seconds": 0.8406814270001632
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "How much of my savings is covered by deposit insurance if the bank fails?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 520
+   },
+   {
+    "inputTokens": 3078,
+    "outputTokens": 25,
+    "totalTokens": 3103,
+    "ms": 580
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "What is the maximum amount I can send in one UPI payment?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "ms": 457
+   },
+   {
+    "inputTokens": 2980,
+    "outputTokens": 25,
+    "totalTokens": 3005,
+    "ms": 627
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "How do I exchange a torn currency note?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1118,
+    "outputTokens": 26,
+    "totalTokens": 1144,
+    "seconds": 0.8098860689988214
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "What documents do I need to open a savings account for a child?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1123,
+    "outputTokens": 26,
+    "totalTokens": 1149,
+    "ms": 500
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "What share of a home's price can a bank lend me?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1121,
+    "outputTokens": 26,
+    "totalTokens": 1147,
+    "ms": 628
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "How many days of maternity leave do bank employees get?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1120,
+    "outputTokens": 26,
+    "totalTokens": 1146,
+    "ms": 503
+   },
+   {
+    "inputTokens": 3278,
+    "outputTokens": 25,
+    "totalTokens": 3303,
+    "ms": 775
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "Who won the football World Cup in 2022?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "as_of",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": true,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1120,
+    "outputTokens": 43,
+    "totalTokens": 1163,
+    "seconds": 0.776563110999632
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "rbi",
+  "question": "How long should I boil an egg?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1117,
+    "outputTokens": 26,
+    "totalTokens": 1143,
+    "ms": 478
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I open a WebSocket connection?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1118,
+    "outputTokens": 26,
+    "totalTokens": 1144,
+    "ms": 500
+   },
+   {
+    "inputTokens": 3074,
+    "outputTokens": 25,
+    "totalTokens": 3099,
+    "ms": 604
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I pull all the links out of an HTML page?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "ms": 464
+   },
+   {
+    "inputTokens": 3286,
+    "outputTokens": 25,
+    "totalTokens": 3311,
+    "ms": 561
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I schedule a script to run every night?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1120,
+    "outputTokens": 26,
+    "totalTokens": 1146,
+    "ms": 463
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I connect to a PostgreSQL database?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1119,
+    "outputTokens": 26,
+    "totalTokens": 1145,
+    "ms": 769
+   },
+   {
+    "inputTokens": 3094,
+    "outputTokens": 25,
+    "totalTokens": 3119,
+    "ms": 590
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I fill in and submit a web form in a headless browser?",
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "To send form-encoded data, pass a dictionary to the data argument and use the post method. [1]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 13,
+    "quote": "Typically, you want to send some form-encoded data — much like an HTML form. To do this, simply pass a dictionary to the data argument. Your dictionary of data will automatically be form-encoded when the request is made:\n>>> payload = {'key1': 'value1', 'key2': 'value2'}\n>>> r = requests.post('https://httpbin.org/post', data=payload)"
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "To send form-encoded data, pass a dictionary to the data argument and use the post method.",
+    "source": 1,
+    "quote": "Typically, you want to send some form-encoded data — much like an HTML form. To do this, simply pass a dictionary to the data argument. Your dictionary of data will automatically be form-encoded when the request is made:\n>>> payload = {'key1': 'value1', 'key2': 'value2'}\n>>> r = requests.post('https://httpbin.org/post', data=payload)"
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 506
+   },
+   {
+    "inputTokens": 3049,
+    "outputTokens": 144,
+    "totalTokens": 3193,
+    "ms": 1154
+   }
+  ],
+  "correct": false
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I build a REST API server with routes?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1120,
+    "outputTokens": 26,
+    "totalTokens": 1146,
+    "ms": 453
+   },
+   {
+    "inputTokens": 3324,
+    "outputTokens": 25,
+    "totalTokens": 3349,
+    "ms": 724
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I send an email with an attachment?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1119,
+    "outputTokens": 26,
+    "totalTokens": 1145,
+    "ms": 528
+   },
+   {
+    "inputTokens": 3265,
+    "outputTokens": 25,
+    "totalTokens": 3290,
+    "ms": 565
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "What is the salary of a Requests maintainer?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1118,
+    "outputTokens": 26,
+    "totalTokens": 1144,
+    "ms": 567
+   },
+   {
+    "inputTokens": 2863,
+    "outputTokens": 25,
+    "totalTokens": 2888,
+    "ms": 538
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "What is the capital of Australia?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1116,
+    "outputTokens": 26,
+    "totalTokens": 1142,
+    "seconds": 1.4994179339992115
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable",
+  "tenant": "requests",
+  "question": "How do I train a neural network?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1117,
+    "outputTokens": 26,
+    "totalTokens": 1143,
+    "seconds": 3.2973579749996134
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "rbi",
+  "question": "What is the highest annual fee a bank may charge for a credit card?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 668
+   },
+   {
+    "inputTokens": 3065,
+    "outputTokens": 25,
+    "totalTokens": 3090,
+    "ms": 838
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "rbi",
+  "question": "What compensation do I get if a cheque takes too long to clear?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1123,
+    "outputTokens": 26,
+    "totalTokens": 1149,
+    "ms": 666
+   },
+   {
+    "inputTokens": 3193,
+    "outputTokens": 25,
+    "totalTokens": 3218,
+    "ms": 590
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "rbi",
+  "question": "How many credit cards is one person allowed to hold?",
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "As holding several credit cards enhances the total credit available to any consumer, card-issuers shall assess the credit limit for a credit card customer taking into consideration all the limits enjoyed by the cardholder from other entities on the basis of self-declaration/credit information obtained from a Credit Information Company, as appropriate. [1]",
+  "citations": [
+   {
+    "title": "card-directions-2022",
+    "page": 8,
+    "quote": "As holding several credit cards enhances the total credit available to any consumer, card-issuers shall assess the credit limit for a credit card customer taking into consideration all the limits enjoyed by the cardholder from other entities on the basis of self-declaration/credit information obtained from a Credit Information Company, as appropriate."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "As holding several credit cards enhances the total credit available to any consumer, card-issuers shall assess the credit limit for a credit card customer taking into consideration all the limits enjoyed by the cardholder from other entities on the basis of self-declaration/credit information obtained from a Credit Information Company, as appropriate.",
+    "source": 1,
+    "quote": "As holding several credit cards enhances the total credit available to any consumer, card-issuers shall assess the credit limit for a credit card customer taking into consideration all the limits enjoyed by the cardholder from other entities on the basis of self-declaration/credit information obtained from a Credit Information Company, as appropriate."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1120,
+    "outputTokens": 26,
+    "totalTokens": 1146,
+    "ms": 605
+   },
+   {
+    "inputTokens": 3726,
+    "outputTokens": 162,
+    "totalTokens": 3888,
+    "ms": 1073
+   }
+  ],
+  "correct": false
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "rbi",
+  "question": "How long must a bank keep the camera footage from an ATM?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1122,
+    "outputTokens": 26,
+    "totalTokens": 1148,
+    "ms": 548
+   },
+   {
+    "inputTokens": 3151,
+    "outputTokens": 25,
+    "totalTokens": 3176,
+    "ms": 693
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "requests",
+  "question": "How do I send requests over HTTP/2?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1119,
+    "outputTokens": 26,
+    "totalTokens": 1145,
+    "ms": 519
+   },
+   {
+    "inputTokens": 2863,
+    "outputTokens": 25,
+    "totalTokens": 2888,
+    "ms": 882
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "requests",
+  "question": "How do I limit my script to a set number of requests per second?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1124,
+    "outputTokens": 26,
+    "totalTokens": 1150,
+    "ms": 461
+   },
+   {
+    "inputTokens": 3340,
+    "outputTokens": 25,
+    "totalTokens": 3365,
+    "ms": 595
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "requests",
+  "question": "How do I show a progress bar while a file uploads?",
+  "as_of": null,
+  "status": "not_found",
+  "intent": "current",
+  "answer": "I could not find the answer to this in your documents.",
+  "citations": [],
+  "flagged_uncertain": false,
+  "claims_made": [],
+  "calls": [
+   {
+    "inputTokens": 1121,
+    "outputTokens": 26,
+    "totalTokens": 1147,
+    "ms": 410
+   },
+   {
+    "inputTokens": 2896,
+    "outputTokens": 25,
+    "totalTokens": 2921,
+    "ms": 487
+   }
+  ],
+  "correct": true
+ },
+ {
+  "group": "unanswerable",
+  "file": "questions_unanswerable_hard",
+  "tenant": "requests",
+  "question": "How do I find out when a server's TLS certificate expires?",
+  "as_of": null,
+  "status": "answered",
+  "intent": "current",
+  "answer": "To find out when a server's TLS certificate expires, you can use the `verify` parameter set to a string which is the path to a CA bundle file that will be used to verify the TLS certificate. [1] The `verify` parameter can be set to a boolean to control whether to verify the server’s TLS certificate, or a string to specify a path to a CA bundle to use for verification. [2]",
+  "citations": [
+   {
+    "title": "requests-2.34.2",
+    "page": 93,
+    "quote": "If verify is set to a string, it must be the path to a CA bundle file that will be used to verify the TLS certificate."
+   },
+   {
+    "title": "requests-2.34.2",
+    "page": 92,
+    "quote": "• verify – (optional) Either a boolean, in which case it controls whether we verify the server’s TLS certificate, or a string, in which case it must be a path to a CA bundle to use."
+   }
+  ],
+  "flagged_uncertain": false,
+  "claims_made": [
+   {
+    "text": "To find out when a server's TLS certificate expires, you can use the `verify` parameter set to a string which is the path to a CA bundle file that will be used to verify the TLS certificate.",
+    "source": 1,
+    "quote": "If verify is set to a string, it must be the path to a CA bundle file that will be used to verify the TLS certificate."
+   },
+   {
+    "text": "The `verify` parameter can be set to a boolean to control whether to verify the server’s TLS certificate, or a string to specify a path to a CA bundle to use for verification.",
+    "source": 4,
+    "quote": "• verify – (optional) Either a boolean, in which case it controls whether we verify the server’s TLS certificate, or a string, in which case it must be a path to a CA bundle to use."
+   }
+  ],
+  "calls": [
+   {
+    "inputTokens": 1121,
+    "outputTokens": 26,
+    "totalTokens": 1147,
+    "seconds": 2.8060357720005413
+   },
+   {
+    "inputTokens": 3180,
+    "outputTokens": 214,
+    "totalTokens": 3394,
+    "seconds": 1.4052876189998642
+   }
+  ],
+  "correct": false
+ }
+]
