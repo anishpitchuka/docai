@@ -1,0 +1,14 @@
+[
+  {"tenant": "rbi", "document": "card-directions-2022", "page": 9, "question": "I asked to cancel my card and the company is dragging its feet. What does it owe me for each day?", "facts": ["500"]},
+  {"tenant": "rbi", "document": "card-directions-2022", "page": 10, "question": "I cancelled my card while the company still owed me money. Where does that money go?", "facts": ["bank account"]},
+  {"tenant": "rbi", "document": "card-directions-2022", "page": 13, "question": "I have paid off a debt that I was reported for not paying. How soon must my credit record be corrected?", "facts": ["\\b30\\b|thirty"]},
+  {"tenant": "rbi", "document": "card-directions-2022", "page": 5, "question": "How much capital of its own does a finance company need before it can start issuing credit cards?", "facts": ["\\b100\\b"]},
+  {"tenant": "rbi", "document": "card-directions-2022", "page": 17, "question": "Can the airline whose name is on my card see what I buy with it?", "facts": ["\\b(no|not|cannot|can't|never|without)\\b"]},
+  {"tenant": "rbi", "document": "card-directions-2022", "page": 15, "question": "How often must banks look back over how their debit cards are being used?", "facts": ["half-?\\s?year|six months|6 months|twice a year"]},
+  {"tenant": "rbi", "document": "digital-lending-2022", "page": 5, "question": "Can an online lender add a fee later that was not listed in the fact sheet I was given?", "facts": ["\\b(no|not|cannot|can't|never|without)\\b"]},
+  {"tenant": "rbi", "document": "digital-lending-2025", "page": 11, "question": "How long do I wait for a reply to my complaint about a loan before I can go to the Reserve Bank?", "facts": ["\\b30\\b|thirty"]},
+  {"tenant": "rbi", "document": "failed-transactions-2019", "page": 2, "question": "Do I have to file a claim to be compensated for a payment that failed?", "facts": ["\\b(no|not|cannot|can't|never|without)\\b"]},
+  {"tenant": "requests", "document": "requests-2.34.2", "page": 14, "question": "How do I post a dict as JSON without encoding it or setting the content type myself?", "facts": ["\\bjson\\b"]},
+  {"tenant": "requests", "document": "requests-2.34.2", "page": 26, "question": "How do I make my own function run every time a response arrives?", "facts": ["hook"]},
+  {"tenant": "requests", "document": "requests-2.34.2", "page": 36, "question": "How do I tell Requests to wait as long as it takes for a slow server?", "facts": ["none"]}
+]

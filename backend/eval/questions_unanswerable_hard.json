@@ -1,0 +1,10 @@
+[
+  {"tenant": "rbi", "question": "What is the highest annual fee a bank may charge for a credit card?"},
+  {"tenant": "rbi", "question": "What compensation do I get if a cheque takes too long to clear?"},
+  {"tenant": "rbi", "question": "How many credit cards is one person allowed to hold?"},
+  {"tenant": "rbi", "question": "How long must a bank keep the camera footage from an ATM?"},
+  {"tenant": "requests", "question": "How do I send requests over HTTP/2?"},
+  {"tenant": "requests", "question": "How do I limit my script to a set number of requests per second?"},
+  {"tenant": "requests", "question": "How do I show a progress bar while a file uploads?"},
+  {"tenant": "requests", "question": "How do I find out when a server's TLS certificate expires?"}
+]
