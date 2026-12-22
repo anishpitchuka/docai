@@ -1,0 +1,135 @@
+"""Background processing. Run with: python -m app.worker
+
+The documents table is the queue, so there is no broker to run, and a document and its
+place in the queue are saved in the same transaction.
+"""
+
+import logging
+import time
+from dataclasses import dataclass
+from uuid import UUID
+
+from sqlalchemy import func, text, update
+from sqlalchemy.exc import OperationalError
+from sqlalchemy.orm import Session
+
+from app import storage
+from app.chunking import chunk
+from app.config import settings
+from app.db import SessionLocal, set_tenant
+from app.extraction import ExtractionError, open_pdf, read_page
+from app.models import Chunk, Document
+
+log = logging.getLogger("worker")
+
+
+@dataclass(frozen=True)
+class Job:
+    document_id: UUID
+    tenant_id: UUID
+    attempt: int
+
+
+class JobLost(Exception):
+    """The document was deleted, or another worker has taken it over."""
+
+
+def claim() -> Job | None:
+    with SessionLocal.begin() as session:
+        row = session.execute(text("SELECT * FROM claim_document()")).one_or_none()
+        return Job(*row) if row else None
+
+
+def save(session: Session, job: Job, **values) -> None:
+    """Update the document, but only while this attempt still owns it."""
+    set_tenant(session, job.tenant_id)
+    result = session.execute(
+        update(Document)
+        .where(
+            Document.id == job.document_id,
+            Document.tenant_id == job.tenant_id,
+            Document.status == "processing",
+            Document.attempts == job.attempt,
+        )
+        .values(heartbeat_at=func.now(), **values)
+    )
+    if result.rowcount == 0:
+        raise JobLost
+
+
+def process(job: Job) -> None:
+    path = storage.file_path(job.tenant_id, job.document_id)
+    reader = open_pdf(path)
+    page_count = len(reader.pages)
+    with SessionLocal.begin() as session:
+        save(session, job, page_count=page_count)
+
+    chunks: list[Chunk] = []
+    ocr_pages = 0
+    for number in range(1, page_count + 1):
+        page_text, used_ocr = read_page(reader, path, number)
+        ocr_pages += used_ocr
+        # Chunks never cross a page, so every citation points at exactly one page.
+        for part in chunk(page_text, settings.chunk_size, settings.chunk_overlap):
+            chunks.append(
+                Chunk(
+                    tenant_id=job.tenant_id,
+                    document_id=job.document_id,
+                    position=len(chunks),
+                    page=number,
+                    text=part,
+                )
+            )
+        with SessionLocal.begin() as session:
+            save(session, job, pages_done=number, ocr_pages=ocr_pages)
+
+    if not chunks:
+        raise ExtractionError("No text was found in this PDF")
+    # One transaction, so a document is never "ready" with only some of its chunks.
+    with SessionLocal.begin() as session:
+        save(session, job, status="ready", error=None)
+        session.add_all(chunks)
+
+
+def run_once() -> bool:
+    """Process one document. Returns False when there is nothing to do."""
+    job = claim()
+    if job is None:
+        return False
+    log.info("processing %s, attempt %s", job.document_id, job.attempt)
+    try:
+        try:
+            process(job)
+            log.info("ready %s", job.document_id)
+        except (JobLost, OperationalError):
+            raise
+        except Exception as error:
+            if isinstance(error, ExtractionError):
+                message = str(error)
+            else:
+                log.exception("unexpected error in %s", job.document_id)
+                message = "Something went wrong while processing this file"
+            with SessionLocal.begin() as session:
+                save(session, job, status="failed", error=message)
+            log.info("failed %s: %s", job.document_id, message)
+    except JobLost:
+        log.info("dropped %s: deleted or taken over", job.document_id)
+    return True
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
+    log.info("waiting for documents")
+    while True:
+        try:
+            worked = run_once()
+        except OperationalError:
+            # The document keeps its claim and is retried once its heartbeat is stale.
+            log.exception("database unavailable")
+            worked = False
+        if not worked:
+            time.sleep(1)
+
+
+if __name__ == "__main__":
+    main()

@@ -12,10 +12,16 @@ dependencies = [
     "pyjwt>=2.10",
     "sqlalchemy>=2.0",
     "uvicorn>=0.32",
+    "pypdf[crypto]>=5.1",
+    "python-multipart>=0.0.20",
 ]
 
 [dependency-groups]
-dev = ["httpx>=0.28", "pytest>=8.3"]
+dev = [
+    "fpdf2>=2.8",
+    "httpx>=0.28",
+    "pytest>=8.3",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

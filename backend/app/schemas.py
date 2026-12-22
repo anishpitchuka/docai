@@ -2,6 +2,7 @@ from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
+from fastapi import UploadFile
 from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, StringConstraints
 
 Email = Annotated[EmailStr, AfterValidator(str.lower)]
@@ -43,6 +44,11 @@ class DocumentIn(Input):
     title: Name
 
 
+class UploadIn(Input):
+    file: UploadFile
+    title: Name | None = None
+
+
 class TokenOut(Output):
     access_token: str
     token_type: str = "bearer"
@@ -66,3 +72,8 @@ class DocumentOut(Output):
     title: str
     created_by: UUID | None
     created_at: datetime
+    status: Literal["queued", "processing", "ready", "failed"]
+    error: str | None
+    page_count: int | None
+    pages_done: int
+    ocr_pages: int

@@ -40,9 +40,47 @@ services:
       JWT_SECRET: ${JWT_SECRET:?copy .env.example to .env}
     ports:
       - "127.0.0.1:8000:8000"
+    volumes:
+      - uploads:/data/uploads
     depends_on:
       migrate:
         condition: service_completed_successfully
 
+  # Reads uploaded PDFs. A separate process, so slow OCR never slows the API down.
+  worker:
+    image: docai-api
+    pull_policy: never
+    command: ["python", "-m", "app.worker"]
+    init: true
+    restart: unless-stopped
+    # A PDF that needs too much memory kills this container, not the database.
+    mem_limit: 1g
+    environment:
+      DATABASE_URL: postgresql+psycopg://docai_app:${APP_DB_PASSWORD}@db:5432/docai
+      JWT_SECRET: ${JWT_SECRET}
+    volumes:
+      - uploads:/data/uploads
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  # Only runs when asked: docker compose run --rm --build test
+  test:
+    build:
+      context: ./backend
+      target: test
+    profiles: ["test"]
+    init: true
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      TEST_DB_HOST: db:5432
+    volumes:
+      - ./backend/tests:/srv/tests:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
+  uploads:

@@ -39,3 +39,21 @@ class Document(Base):
     title: Mapped[str]
     created_by: Mapped[UUID | None]
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    status: Mapped[str] = mapped_column(default="queued")
+    error: Mapped[str | None]
+    page_count: Mapped[int | None]
+    pages_done: Mapped[int] = mapped_column(default=0)
+    ocr_pages: Mapped[int] = mapped_column(default=0)
+    attempts: Mapped[int] = mapped_column(default=0)
+    heartbeat_at: Mapped[datetime | None]
+
+
+class Chunk(Base):
+    __tablename__ = "chunks"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    tenant_id: Mapped[UUID]
+    document_id: Mapped[UUID] = mapped_column(ForeignKey("documents.id"))
+    position: Mapped[int]
+    page: Mapped[int]
+    text: Mapped[str]

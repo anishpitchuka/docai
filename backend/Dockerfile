@@ -1,10 +1,22 @@
-FROM python:3.12-slim
+FROM python:3.12-slim AS base
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends poppler-utils tesseract-ocr \
+    && rm -rf /var/lib/apt/lists/*
 COPY --from=ghcr.io/astral-sh/uv:0.8.8 /uv /bin/uv
 WORKDIR /srv
-ENV PATH="/srv/.venv/bin:$PATH" PYTHONUNBUFFERED=1
+ENV PATH="/srv/.venv/bin:$PATH" PYTHONUNBUFFERED=1 UPLOAD_DIR=/data/uploads
 COPY pyproject.toml uv.lock .python-version ./
 RUN uv sync --frozen --no-dev --no-cache
+# A new volume mounted here copies this folder's owner, so the app user can write to it.
+RUN useradd --system app && install -d -o app /data/uploads
+
+FROM base AS test
+RUN uv sync --frozen --no-cache
 COPY . .
-RUN useradd --system app
+USER app
+CMD ["pytest", "-p", "no:cacheprovider"]
+
+FROM base
+COPY . .
 USER app
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
