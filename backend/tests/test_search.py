@@ -152,7 +152,7 @@ def test_word_search_adds_exact_matches_that_vectors_miss(a, monkeypatch):
 
 @pytest.mark.parametrize("on", [False, True])
 def test_reranking_follows_the_setting(client, a, monkeypatch, on):
-    assert settings.rerank is False  # off unless someone turns it on
+    assert settings.rerank is True  # on unless someone turns it off
     add_document(a, ["The canteen opens at noon."])
     calls = []
     monkeypatch.setattr(settings, "rerank", on)

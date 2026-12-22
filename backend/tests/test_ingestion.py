@@ -78,6 +78,36 @@ def test_broken_pdf_fails_with_a_reason_and_no_chunks(client, admin, upload, run
 # --- Other files ---
 
 
+GLUED = "Ifyouneedthatpleaseusethesettings"
+
+
+@pytest.mark.parametrize(
+    ("pypdf_text", "expected"),
+    [
+        (f"Leave policy. {GLUED}.", pdfs.PAGES[0]),
+        ("Leave policy, read by pypdf.", "Leave policy, read by pypdf."),
+    ],
+    ids=["missing spaces", "normal"],
+)
+def test_only_a_page_with_missing_spaces_is_read_again(
+    client, admin, upload, run_worker, monkeypatch, pypdf_text, expected
+):
+    monkeypatch.setattr("pypdf.PageObject.extract_text", lambda _: pypdf_text)
+    document = upload(admin, pdfs.normal(pdfs.PAGES[:1]))
+    run_worker()
+    assert chunks_of(admin, document) == [(1, expected)]
+
+
+def test_page_that_cannot_be_read_again_keeps_its_first_text(
+    client, admin, upload, run_worker, monkeypatch
+):
+    monkeypatch.setattr("pypdf.PageObject.extract_text", lambda _: GLUED)
+    monkeypatch.setattr("pdfplumber.open", lambda *_, **__: 1 / 0)
+    document = upload(admin, pdfs.normal(pdfs.PAGES[:1]))
+    run_worker()
+    assert chunks_of(admin, document) == [(1, GLUED)]
+
+
 def test_only_the_page_without_text_is_ocred(client, admin, upload, run_worker):
     document = upload(admin, pdfs.scanned([pdfs.PAGES[1]], native_first_page=pdfs.PAGES[0]))
     run_worker()

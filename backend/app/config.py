@@ -15,8 +15,8 @@ class Settings(BaseSettings):
     # In the embedding model's tokens. It reads at most 512, two of which it adds itself.
     chunk_tokens: int = 500
     chunk_overlap_tokens: int = 100
-    # Reranking is slow on a CPU, and the eval has not shown a clear gain. See the README.
-    rerank: bool = False
+    # Finds more of the right pages, but takes seconds on a CPU. See the README.
+    rerank: bool = True
     # How many chunks each search puts forward, and how many of those the reranker reads.
     search_candidates: int = 30
     rerank_candidates: int = 20

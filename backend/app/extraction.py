@@ -1,12 +1,14 @@
 """Turn PDF pages into text: the PDF's own text first, OCR only for pages with none."""
 
 import logging
+import re
 import signal
 import subprocess
 from collections.abc import Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+import pdfplumber
 from pypdf import PdfReader
 
 from app.config import settings
@@ -15,6 +17,10 @@ log = logging.getLogger(__name__)
 
 # Must stay well below the 5 minutes after which claim_document() presumes a worker dead.
 PAGE_SECONDS = 120
+
+# No ordinary English word is this long, so it is a line whose spaces were lost. A long name
+# in code can match too, which only means that page is read the slower way.
+MISSING_SPACES = re.compile(r"[A-Za-z]{24,}")
 
 
 class ExtractionError(Exception):
@@ -68,12 +74,26 @@ def read_page(reader: PdfReader, path: Path, number: int) -> tuple[str, bool]:
         try:
             text = clean(reader.pages[number - 1].extract_text())
             if text:
-                return text, False
+                return (respace(text, path, number) if MISSING_SPACES.search(text) else text), False
             return clean(ocr(path, number)), True
         except Exception as error:
             # Fail the document. Skipping the page would leave a gap nobody knows about.
             log.warning("cannot read page %s of %s: %r", number, path.name, error)
             raise ExtractionError(f"Page {number} could not be read") from error
+
+
+def respace(text: str, path: Path, number: int) -> str:
+    """Read the page again with pdfplumber, which finds spaces by measuring the gaps between
+    letters. Not used on every page: it is slower, and reads straight across table columns."""
+    try:
+        with pdfplumber.open(path, pages=[number]) as pdf:
+            # A gap wider than 15% of the letter size is a space. The default is a fixed
+            # width, which joined nearly every word in our test manual.
+            return clean(pdf.pages[0].extract_text(x_tolerance_ratio=0.15)) or text
+    except Exception as error:
+        # Text with some spaces missing is still better than failing the document.
+        log.warning("cannot respace page %s of %s: %r", number, path.name, error)
+        return text
 
 
 def ocr(path: Path, number: int) -> str:

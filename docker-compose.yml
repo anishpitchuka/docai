@@ -38,7 +38,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://docai_app:${APP_DB_PASSWORD}@db:5432/docai
       JWT_SECRET: ${JWT_SECRET:?copy .env.example to .env}
-      RERANK: ${RERANK:-false}
+      RERANK: ${RERANK:-true}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:
