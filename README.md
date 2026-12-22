@@ -3,10 +3,12 @@
 Document Q&A that knows when one document replaces another. See [PROJECT.md](PROJECT.md)
 for the spec.
 
-**Status:** steps 1 to 6 of 8 are done, and step 7 (evaluation) is mostly done: login, tenant isolation, PDF upload, OCR, chunking,
-search, the answering flow with page citations, document versions with as-of questions, and the web
-interface. Answers can be written by Amazon Nova 2 Lite on Bedrock, which was evaluated below. The app
-still uses a free mock by default, because it gets its AWS permission from the server in step 8.
+**Live site:** https://docai-anish.duckdns.org. It is switched on only for demos, to save money, and
+sign-up is closed.
+
+**Status:** all 8 steps are built and deployed. Two parts of the evaluation are still missing: the
+comparison with a plain RAG baseline, and response times (p50 and p95). See the limitations at the end.
+Answers are written by Amazon Nova 2 Lite on the live site, and by a free mock when you run it yourself.
 
 ![Documents: when each version was in force](docs/screenshots/documents.png)
 
@@ -77,6 +79,19 @@ aws ec2 start-instances --region ap-southeast-2 --instance-ids <server ID>
 **Delete it.** `deploy/delete.sh` lists what it found, asks you to type "delete", then removes the server
 with its disk, the address, the firewall, the bucket with every file, and the role. Then it lists
 anything left over. Remove the domain name yourself.
+
+**Checked on the live site, 23 December 2026.** From a laptop, over the internet:
+
+- HTTP goes to HTTPS, with a certificate from Let's Encrypt. Creating an account is refused (403).
+- Of the ten ports tried, only 80 and 443 answered. The other eight included SSH, Postgres and the API.
+- A second organisation got "not found" when it tried to open, view, edit, compare, link or delete a
+  document of the first.
+- A file in the bucket could not be read without signing in. The server's role could not list the bucket,
+  write outside `uploads/` or call another model.
+- After 20 sign-in attempts in 15 minutes, the next was refused.
+- A scanned PDF was read with OCR and answered from. A question the documents do not answer got "not found".
+- Eight questions took between 2.4 and 6.9 seconds each. That is too few for a p50 or p95.
+- After a stop and a start, the site was back in 49 seconds with all its data.
 
 **Choices.**
 - *No AWS keys anywhere.* The server has an IAM role, and AWS gives it temporary keys that change by
