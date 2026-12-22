@@ -117,8 +117,9 @@ def test_worker_cannot_write_outside_the_tenant_it_claimed(a, b, docs):
 
 def test_cannot_add_chunks_to_another_tenant_or_its_documents(as_a, a, b, docs):
     insert = text("""
-        INSERT INTO chunks (id, tenant_id, document_id, position, page, text)
-        VALUES (gen_random_uuid(), :tenant, :document, 99, 1, 'planted')
+        INSERT INTO chunks (id, tenant_id, document_id, position, page, text, embedding)
+        VALUES (gen_random_uuid(), :tenant, :document, 99, 1, 'planted',
+                array_fill(0, ARRAY[384])::vector)
     """)
     with pytest.raises(DBAPIError, match="row-level security"), as_a.begin_nested():
         as_a.execute(insert, {"tenant": b.tenant_id, "document": docs[1]})

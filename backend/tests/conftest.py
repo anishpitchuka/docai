@@ -16,7 +16,7 @@ from sqlalchemy import create_engine, text
 BACKEND = Path(__file__).parents[1]
 env = {**dotenv_values(BACKEND.parent / ".env"), **os.environ}
 HOST = env.get("TEST_DB_HOST", "127.0.0.1:5434")
-TEST_DB = "docai_test"
+TEST_DB = env.get("TEST_DB", "docai_test")
 OWNER = f"postgresql+psycopg://docai_owner:{env['POSTGRES_PASSWORD']}@{HOST}"
 
 # Must be set before anything imports app.config.
