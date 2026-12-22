@@ -7,7 +7,7 @@ from sqlalchemy.exc import IntegrityError
 from app.db import set_tenant
 from app.deps import SessionDep, SignedInUser
 from app.models import Tenant, User
-from app.schemas import ChangePasswordIn, LoginIn, SignupIn, TokenOut, UserOut
+from app.schemas import ChangePasswordIn, LoginIn, MeOut, SignupIn, TokenOut, UserOut
 from app.security import create_token, hash_password, verify_password
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -46,8 +46,9 @@ def login(body: LoginIn, session: SessionDep) -> TokenOut:
 
 
 @router.get("/me")
-def me(user: SignedInUser) -> UserOut:
-    return UserOut.model_validate(user)
+def me(user: SignedInUser, session: SessionDep) -> MeOut:
+    tenant = session.get_one(Tenant, user.tenant_id)
+    return MeOut(**UserOut.model_validate(user).model_dump(), organisation=tenant.name)
 
 
 @router.post("/change-password", status_code=204)

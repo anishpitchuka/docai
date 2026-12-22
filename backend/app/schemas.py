@@ -69,6 +69,12 @@ class AskIn(Input):
     as_of: date | None = None
 
 
+class FeedbackIn(Input):
+    question: Question
+    answer: str = Field(min_length=1, max_length=20_000)
+    helpful: bool
+
+
 class TokenOut(Output):
     access_token: str
     token_type: str = "bearer"
@@ -80,6 +86,10 @@ class UserOut(Output):
     email: str
     role: str
     must_change_password: bool
+
+
+class MeOut(UserOut):
+    organisation: str
 
 
 class TemporaryPasswordOut(Output):
@@ -139,3 +149,24 @@ class AnswerOut(Output):
     note: str | None
     as_of: date | None
     uncertain: bool
+
+
+class SpanOut(Output):
+    text: str
+    changed: bool
+
+
+class SideOut(Output):
+    page: int
+    spans: list[SpanOut]
+
+
+class ChangeOut(Output):
+    kind: Literal["changed", "added", "removed"]
+    old: SideOut | None
+    new: SideOut | None
+
+
+class ComparisonOut(Output):
+    same: int
+    changes: list[ChangeOut]

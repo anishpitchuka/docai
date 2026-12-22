@@ -87,6 +87,12 @@ def lineage(session: Session, tenant_id: UUID, document_id: UUID, limit: int) ->
     return list(reversed(rows.all()))
 
 
+def is_earlier_version(session: Session, tenant_id: UUID, older: UUID, newer: UUID) -> bool:
+    """Did `newer` replace `older`, directly or through others?"""
+    rows = session.execute(LINEAGE, {"tenant_id": tenant_id, "document_id": newer, "limit": None})
+    return older != newer and older in {row.id for row in rows}
+
+
 def lock_versions(session: Session, tenant_id: UUID) -> None:
     """One version change at a time per organisation, held until the transaction ends. The
     rules below compare several documents, which must not change in the middle of a check."""

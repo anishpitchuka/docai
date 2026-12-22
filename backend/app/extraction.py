@@ -112,6 +112,22 @@ def ocr(path: Path, number: int) -> str:
     return text.decode("utf-8", "ignore")
 
 
+def draw_page(path: Path, number: int) -> bytes:
+    """The page as a PNG, for showing where a quote came from. A picture works on phones too,
+    which cannot open a PDF at a given page inside a web page."""
+    page = str(number)
+    try:
+        return subprocess.run(
+            ["pdftoppm", "-f", page, "-l", page, "-scale-to", "1700", "-png", str(path)],
+            capture_output=True,
+            check=True,
+            timeout=30,
+        ).stdout
+    except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as error:
+        log.warning("cannot draw page %s of %s: %r", number, path.name, error)
+        raise ExtractionError(f"Page {number} could not be drawn") from error
+
+
 def clean(text: str) -> str:
     """Drop what Postgres cannot store: NUL characters and broken unicode."""
     return text.replace("\x00", "").encode("utf-8", "ignore").decode().strip()

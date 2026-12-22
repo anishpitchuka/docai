@@ -65,6 +65,20 @@ class LikelyReplacement(Base):
     shared: Mapped[float]
 
 
+class Feedback(Base):
+    """Whether an answer helped. It keeps the words, because answers are not stored anywhere."""
+
+    __tablename__ = "feedback"
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid4)
+    tenant_id: Mapped[UUID] = mapped_column(ForeignKey("tenants.id"))
+    user_id: Mapped[UUID | None]
+    question: Mapped[str]
+    answer: Mapped[str]
+    helpful: Mapped[bool]
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
 class Chunk(Base):
     __tablename__ = "chunks"
 
