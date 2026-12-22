@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     upload_dir: Path
     # Empty keeps uploads in upload_dir, on this machine's own disk.
     s3_bucket: str = ""
+    s3_region: str = "us-east-1"
     model_dir: Path = Path("/models")
     max_upload_mb: int = 50
     max_pages: int = 1000
@@ -41,7 +42,7 @@ class Settings(BaseSettings):
     llm: Literal["mock", "nova"] = "mock"
     # "us." lets AWS run each request in any of a few US regions. Nova 2 Lite needs a prefix.
     nova_model: str = "us.amazon.nova-2-lite-v1:0"
-    aws_region: str = "us-east-1"
+    nova_region: str = "us-east-1"
     # For the whole service, not per tenant. Each question makes up to two calls.
     daily_model_calls: int = 500
     # For each user, counting both /ask and /search. Starts again on the hour.

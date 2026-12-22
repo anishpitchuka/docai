@@ -16,11 +16,31 @@ from uuid import UUID
 from app.config import settings
 
 
+class StorageDown(Exception):
+    """S3 did not answer, or refused. Trying again later may work."""
+
+
+# The AWS library is imported inside functions, so running locally never loads it.
 @lru_cache
 def s3():
-    import boto3  # only when a bucket is set, so running locally never loads the AWS library
+    import boto3
+    from botocore.config import Config
 
-    return boto3.client("s3", region_name=settings.aws_region)
+    # The defaults could wait 15 minutes for a transfer that has stalled.
+    config = Config(connect_timeout=5, read_timeout=10, retries={"total_max_attempts": 3})
+    return boto3.client("s3", region_name=settings.s3_region, config=config)
+
+
+@contextmanager
+def s3_errors() -> Iterator[None]:
+    """Turn any of the AWS library's three kinds of error into ours."""
+    from boto3.exceptions import Boto3Error
+    from botocore.exceptions import BotoCoreError, ClientError
+
+    try:
+        yield
+    except (Boto3Error, BotoCoreError, ClientError) as error:
+        raise StorageDown(str(error)) from error
 
 
 def key(tenant_id: UUID, document_id: UUID) -> str:
@@ -35,7 +55,8 @@ def file_path(tenant_id: UUID, document_id: UUID) -> Path:
 def save(tenant_id: UUID, document_id: UUID, source: BinaryIO) -> None:
     if settings.s3_bucket:
         # S3 shows a file only once all of it has arrived, so there is no half to clean up.
-        s3().upload_fileobj(source, settings.s3_bucket, key(tenant_id, document_id))
+        with s3_errors():
+            s3().upload_fileobj(source, settings.s3_bucket, key(tenant_id, document_id))
         return
     path = file_path(tenant_id, document_id)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -55,12 +76,14 @@ def local_copy(tenant_id: UUID, document_id: UUID) -> Iterator[Path]:
         return
     with tempfile.TemporaryDirectory(prefix="docai-") as folder:
         path = Path(folder) / f"{document_id}.pdf"
-        s3().download_file(settings.s3_bucket, key(tenant_id, document_id), str(path))
+        with s3_errors():
+            s3().download_file(settings.s3_bucket, key(tenant_id, document_id), str(path))
         yield path
 
 
 def delete(tenant_id: UUID, document_id: UUID) -> None:
     if settings.s3_bucket:
-        s3().delete_object(Bucket=settings.s3_bucket, Key=key(tenant_id, document_id))
+        with s3_errors():
+            s3().delete_object(Bucket=settings.s3_bucket, Key=key(tenant_id, document_id))
     else:
         file_path(tenant_id, document_id).unlink(missing_ok=True)

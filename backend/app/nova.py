@@ -99,7 +99,7 @@ class Claims(BaseModel):
 def client():
     return boto3.client(
         "bedrock-runtime",
-        region_name=settings.aws_region,
+        region_name=settings.nova_region,
         config=Config(
             connect_timeout=5,
             read_timeout=60,

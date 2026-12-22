@@ -2,13 +2,14 @@ from pathlib import PurePath
 from typing import Annotated
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, BackgroundTasks, Form, HTTPException, Response
+from fastapi import APIRouter, Form, HTTPException, Response
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app import storage
 from app.comparing import compare
 from app.config import settings
+from app.db import SessionLocal, set_tenant
 from app.deps import AdminUser, CurrentUser, SessionDep, UploadingUser
 from app.extraction import ExtractionError, draw_page
 from app.models import Chunk, Document, LikelyReplacement, User
@@ -86,11 +87,16 @@ def upload_document(
         created_by=user.id,
         effective_date=body.effective_date,
     )
+    # Hands the database connection back while the file is sent. Otherwise a few slow uploads
+    # could use up all the connections, and nobody could even sign in.
+    session.commit()
     # File first: once the row is saved, the worker may look for it.
     storage.save(document.tenant_id, document.id, upload.file)
-    session.add(document)
-    session.flush()
-    return DocumentOut.model_validate(document)
+    with SessionLocal.begin() as saving:
+        set_tenant(saving, document.tenant_id)
+        saving.add(document)
+        saving.flush()
+        return DocumentOut.model_validate(document)
 
 
 @router.get("/{document_id}")
@@ -198,9 +204,8 @@ def reject_replacement(
 
 
 @router.delete("/{document_id}", status_code=204)
-def delete_document(
-    document_id: UUID, admin: AdminUser, session: SessionDep, after: BackgroundTasks
-) -> None:
+def delete_document(document_id: UUID, admin: AdminUser, session: SessionDep) -> None:
     session.delete(find_document(session, admin, document_id))
-    # Runs after the commit, so a failed delete never leaves a document without its file.
-    after.add_task(storage.delete, admin.tenant_id, document_id)
+    session.flush()
+    # Before the commit: if the file cannot be deleted, the document stays and can be tried again.
+    storage.delete(admin.tenant_id, document_id)

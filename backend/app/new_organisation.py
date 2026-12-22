@@ -8,6 +8,8 @@ Prints a temporary password, which the admin has to change at the first login.
 import sys
 from uuid import uuid4
 
+from sqlalchemy.exc import IntegrityError
+
 from app.db import SessionLocal, set_tenant
 from app.models import Tenant, User
 from app.schemas import SignupIn
@@ -38,4 +40,7 @@ def create(organisation: str, email: str) -> str:
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         sys.exit(__doc__)
-    print("Temporary password:", create(*sys.argv[1:]))
+    try:
+        print("Temporary password:", create(*sys.argv[1:]))
+    except IntegrityError:
+        sys.exit("This email is already registered")

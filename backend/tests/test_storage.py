@@ -2,13 +2,17 @@
 
 import subprocess
 import sys
+from uuid import UUID
 
 import pdfs
 import pytest
+from botocore.exceptions import ClientError
 from conftest import PASSWORD
+from sqlalchemy import text
 
 from app import storage
 from app.config import settings
+from app.db import SessionLocal, engine, set_tenant
 from app.new_organisation import create
 
 
@@ -56,6 +60,55 @@ def test_a_document_lives_in_s3_from_upload_to_deletion(
     assert list(tmp_path.iterdir()) == []
     assert client.delete(url, headers=admin.headers).status_code == 204
     assert bucket.files == {}
+
+
+def test_when_s3_is_down_nothing_is_lost_and_it_can_be_tried_again(
+    client, signup, upload, run_worker, bucket, monkeypatch
+):
+    admin = signup()
+    document = upload(admin, pdfs.normal())
+    url = f"/documents/{document['id']}"
+
+    def status():
+        return client.get(url, headers=admin.headers).json()["status"]
+
+    def refuse(*_, **__):
+        raise ClientError({"Error": {"Code": "AccessDenied"}}, "S3")
+
+    with monkeypatch.context() as down:
+        for call in ("upload_fileobj", "download_file", "delete_object"):
+            down.setattr(bucket, call, refuse)
+        # The document stays in the queue, not failed for good.
+        with pytest.raises(storage.StorageDown):
+            run_worker()
+        assert status() == "processing"
+        file = {"file": ("a.pdf", pdfs.normal(), "application/pdf")}
+        assert client.post("/documents", files=file, headers=admin.headers).status_code == 503
+        assert client.delete(url, headers=admin.headers).status_code == 503
+    # The failed upload left no document, and the failed delete left this one.
+    assert len(client.get("/documents", headers=admin.headers).json()) == 1
+    with SessionLocal.begin() as session:
+        set_tenant(session, UUID(admin.tenant_id))
+        session.execute(text("UPDATE documents SET heartbeat_at = now() - interval '1 hour'"))
+    run_worker()
+    assert status() == "ready"
+
+
+def test_an_upload_holds_no_database_connection_while_the_file_is_sent(
+    signup, upload, bucket, monkeypatch
+):
+    held = []
+    monkeypatch.setattr(bucket, "upload_fileobj", lambda *_: held.append(engine.pool.checkedout()))
+    upload(signup(), pdfs.normal())
+    assert held == [0]
+
+
+def test_a_stalled_transfer_is_given_up_quickly_and_in_the_right_region(monkeypatch):
+    monkeypatch.setattr(settings, "s3_region", "ap-southeast-2")
+    client = storage.s3.__wrapped__()
+    assert client.meta.region_name == "ap-southeast-2"
+    config = client.meta.config
+    assert (config.connect_timeout, config.read_timeout) == (5, 10)
 
 
 def test_another_tenant_never_reaches_the_bucket(client, signup, upload, run_worker, bucket):

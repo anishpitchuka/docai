@@ -122,7 +122,7 @@ def run_once() -> bool:
         try:
             process(job)
             log.info("ready %s", job.document_id)
-        except (JobLost, OperationalError):
+        except (JobLost, OperationalError, storage.StorageDown):
             raise
         except Exception as error:
             if isinstance(error, ExtractionError):
@@ -144,9 +144,9 @@ def main() -> None:
     while True:
         try:
             worked = run_once()
-        except OperationalError:
+        except (OperationalError, storage.StorageDown):
             # The document keeps its claim and is retried once its heartbeat is stale.
-            log.exception("database unavailable")
+            log.exception("database or file storage unavailable")
             worked = False
         if not worked:
             time.sleep(1)
