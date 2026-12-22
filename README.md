@@ -3,8 +3,8 @@
 Document Q&A that knows when one document replaces another. See [PROJECT.md](PROJECT.md)
 for the spec.
 
-**Status:** steps 1 and 2 of 8 are done: login, tenant isolation, PDF upload, OCR and
-chunking. There is no search, AI or UI yet.
+**Status:** steps 1 to 3 of 8 are done: login, tenant isolation, PDF upload, OCR, chunking
+and search. It finds passages but does not write answers yet, and there is no UI.
 
 ## Run it
 
@@ -55,7 +55,64 @@ separate worker container then does the slow part. Poll `GET /documents/{id}` to
 then sets that tenant and works under row-level security like the API does. If a worker dies,
 its document is picked up again after 5 minutes, up to 3 attempts.
 
+## How search works
+
+`POST /search` takes a question and returns the best passages with their document and page.
+
+1. **By meaning.** At upload, a small local model (`bge-small-en-v1.5`) turns each chunk into
+   384 numbers, stored with pgvector. The question gets the same treatment, and the 30
+   chunks with the closest numbers are kept.
+2. **By words.** Postgres full-text search ranks chunks that share words with the question,
+   and the top 30 are kept. This catches exact names and codes that step 1 can miss.
+3. **Combine.** The two scores are on different scales, so only positions count: a chunk earns
+   1 / (60 + position) from each list (reciprocal rank fusion).
+4. **Rerank.** A second local model (`ms-marco-MiniLM-L6-v2`) reads the question together with
+   each of the top 20 chunks and puts them in their final order.
+
+Steps 1 to 3 are one SQL query. Each search filters by tenant before it picks its top 30, so
+another tenant's chunks cannot even take up places. Row-level security is still underneath.
+
+There is no vector or keyword index on purpose. Postgres uses the tenant index to reach one
+tenant's chunks and compares them all, which is exact. An approximate vector index (HNSW)
+is worth adding when a single tenant has very many chunks.
+
+## Search results so far
+
+15 questions on the demo documents, each with one expected page. The questions were written
+from the documents before any search was run. A hit means a chunk from that page is in the
+top 5.
+
+| Search | In top 5 | In first place | Time per question |
+|---|---|---|---|
+| Vector only | 14 of 15 | 9 of 15 | about 0.04 s |
+| Hybrid | 15 of 15 | 13 of 15 | about 0.04 s |
+| Hybrid + reranking | 15 of 15 | 12 of 15 | about 2.3 s |
+
+Times are from a 12-thread laptop with no GPU. With 15 questions, one question is 7 points, so
+the differences are too small to prove much. So far reranking has not earned its 2 seconds. The
+100-question eval in step 7 will decide whether it stays.
+
+To repeat it (about 2 minutes, mostly spent embedding the documents):
+
+```
+python demo/fetch.py
+docker compose up -d --build
+docker compose run --rm eval
+```
+
+The documents are six RBI circulars, downloaded from rbi.org.in, and the Requests 2.34.2
+manual (Apache 2.0), which is in `demo/`.
+
 ## Known limitations
+
+- The embedding model reads only the first 512 tokens of a chunk. In the demo data that cuts
+  the end off 5 of 144 RBI chunks and 51 of 162 Requests chunks. Word search still covers the
+  rest. Chunk size will be tuned with the full eval.
+- pypdf loses the spaces in some lines of the Requests manual ("Ifyouneedthat"), and word
+  search cannot match those lines.
+- Search does not know about versions yet. Old and new circulars are searched alike, and some
+  of the demo circulars are themselves marked "Withdrawn" by RBI.
+- Search is for English only, and searches do not have a rate limit yet.
 
 - OCR reads English only.
 - A page with any text of its own is not OCRed, so a scan with a typed header or page number
