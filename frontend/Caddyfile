@@ -12,7 +12,7 @@
 	handle_path /api/* {
 		# Stops an oversized upload early. The API checks its own 50 MB limit after this.
 		request_body {
-			max_size 52MB
+			max_size 52MiB
 		}
 		reverse_proxy api:8000
 	}
