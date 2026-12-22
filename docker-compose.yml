@@ -1,0 +1,48 @@
+name: docai
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: docai_owner
+      POSTGRES_DB: docai
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?copy .env.example to .env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?copy .env.example to .env}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sh:/docker-entrypoint-initdb.d/init.sh:ro
+    healthcheck:
+      # -h forces TCP: the temporary server used during init only listens on a socket.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U docai_owner -d docai"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # Runs the migrations as the owner, then exits.
+  migrate:
+    build: ./backend
+    image: docai-api
+    command: ["alembic", "upgrade", "head"]
+    environment:
+      MIGRATION_DATABASE_URL: postgresql+psycopg://docai_owner:${POSTGRES_PASSWORD}@db:5432/docai
+    depends_on:
+      db:
+        condition: service_healthy
+
+  # Only ever gets the restricted role's password.
+  api:
+    image: docai-api
+    pull_policy: never
+    environment:
+      DATABASE_URL: postgresql+psycopg://docai_app:${APP_DB_PASSWORD}@db:5432/docai
+      JWT_SECRET: ${JWT_SECRET:?copy .env.example to .env}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+volumes:
+  pgdata:
