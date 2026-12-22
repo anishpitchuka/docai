@@ -38,6 +38,7 @@ services:
     environment:
       DATABASE_URL: postgresql+psycopg://docai_app:${APP_DB_PASSWORD}@db:5432/docai
       JWT_SECRET: ${JWT_SECRET:?copy .env.example to .env}
+      LLM: ${LLM:-mock}
       RERANK: ${RERANK:-true}
       DAILY_MODEL_CALLS: ${DAILY_MODEL_CALLS:-500}
       HOURLY_QUESTIONS: ${HOURLY_QUESTIONS:-30}
@@ -94,6 +95,7 @@ services:
     volumes:
       - uploads:/data/uploads
       - ./demo:/demo:ro
+      - ./backend/eval/results:/srv/eval/results
     depends_on:
       - worker
 

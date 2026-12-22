@@ -1,4 +1,5 @@
-"""The language model. For now a mock, so nothing leaves this machine and nothing costs money.
+"""The language model: Amazon Nova, or a mock that costs nothing and sends nothing anywhere.
+The LLM setting chooses. The mock is the default, so nobody calls AWS by accident.
 
 Everything else in the app gets its model from get_model(), which counts every call against
 the daily cap. There is no other way to reach a model, so the cap cannot be forgotten.
@@ -48,6 +49,10 @@ class Model(Protocol):
 
 class DailyLimitReached(Exception):
     pass
+
+
+class ModelFailed(Exception):
+    """No usable reply. Kept apart from "not found", which would be a claim about the documents."""
 
 
 def take_model_call() -> None:
@@ -155,7 +160,13 @@ class MockModel:
         return {word.removesuffix("s") for word in found if word not in self.COMMON}
 
 
-MODELS = {"mock": MockModel}
+def nova() -> Model:
+    from app.nova import NovaModel  # only when chosen, so the mock never loads the AWS library
+
+    return NovaModel()
+
+
+MODELS = {"mock": MockModel, "nova": nova}
 
 
 def get_model() -> Model:

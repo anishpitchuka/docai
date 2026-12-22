@@ -1,11 +1,14 @@
+import logging
+
 from fastapi import APIRouter, HTTPException
 
 from app.answering import answer_question
 from app.deps import AskingUser, CurrentUser, SessionDep
-from app.llm import DailyLimitReached
+from app.llm import DailyLimitReached, ModelFailed
 from app.models import Feedback
 from app.schemas import AnswerOut, AskIn, FeedbackIn
 
+log = logging.getLogger("uvicorn.error")
 router = APIRouter(prefix="/ask", tags=["ask"])
 
 
@@ -20,6 +23,11 @@ def ask(body: AskIn, user: AskingUser, session: SessionDep) -> AnswerOut:
     except DailyLimitReached:
         raise HTTPException(
             429, "The daily limit on questions has been reached. Please try again tomorrow."
+        ) from None
+    except ModelFailed as error:
+        log.error("Model failed: %s", error)
+        raise HTTPException(
+            503, "The language model did not respond properly. Please try again."
         ) from None
 
 

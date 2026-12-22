@@ -36,7 +36,10 @@ class Settings(BaseSettings):
     # "What changed" looks back over this many versions, reading this many chunks of each.
     compared_versions: int = 5
     compared_candidates: int = 8
-    llm: Literal["mock"] = "mock"
+    llm: Literal["mock", "nova"] = "mock"
+    # "us." lets AWS run each request in any of a few US regions. Nova 2 Lite needs a prefix.
+    nova_model: str = "us.amazon.nova-2-lite-v1:0"
+    aws_region: str = "us-east-1"
     # For the whole service, not per tenant. Each question makes up to two calls.
     daily_model_calls: int = 500
     # For each user, counting both /ask and /search. Starts again on the hour.
