@@ -198,3 +198,13 @@ def test_version_check_filters_by_tenant_without_rls(a, b, versions, without_rls
     old, new = versions
     assert is_earlier_version(without_rls, UUID(a.tenant_id), old, new)
     assert not is_earlier_version(without_rls, UUID(b.tenant_id), old, new)
+
+
+def test_the_closest_sentence_is_found_among_many_that_share_as_many_words():
+    """Only the first ten used to be looked at, in an order that changed with every restart."""
+    shared = "The card issuer shall refund the fee"
+    longer = [f"{shared} within {n} days of claim{n} number{n}." for n in range(20)]
+    result = compare([(1, f"{shared} today.")], [(1, " ".join([*longer, f"{shared} promptly."]))])
+    changed = [change for change in result.changes if change.kind == "changed"]
+    assert len(changed) == 1
+    assert " ".join(span.text for span in changed[0].new.spans) == f"{shared} promptly."

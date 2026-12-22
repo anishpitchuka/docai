@@ -4,7 +4,7 @@
 #   deploy/create.sh <domain> <git address of this repository>
 # Run "aws login" first. deploy/delete.sh removes all of it again.
 set -euo pipefail
-export AWS_REGION=us-east-1 AWS_PAGER="" MSYS_NO_PATHCONV=1
+export AWS_REGION=ap-southeast-2 AWS_PAGER="" MSYS_NO_PATHCONV=1
 aws() { command aws "$@" | tr -d '\r'; }  # on Windows its lines end in \r\n
 DOMAIN=$1 REPO=$2 TYPE=m7i-flex.large
 TAGS="{Key=Project,Value=docai},{Key=Name,Value=docai}"
@@ -19,12 +19,17 @@ existing=$(aws ec2 describe-instances --query "Reservations[].Instances[].Instan
   --filters Name=tag:Project,Values=docai Name=instance-state-name,Values=pending,running,stopping,stopped)
 [ -z "$existing" ] || { echo "There is already a server: $existing"; exit 1; }
 
+GIT_TERMINAL_PROMPT=0 git -c credential.helper= ls-remote "$REPO" >/dev/null || {
+  echo "The server could not download $REPO without signing in"; exit 1; }
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
+# Nova is called in us-east-1, wherever the server is.
 PROFILE=arn:aws:bedrock:us-east-1:$ACCOUNT:inference-profile/us.amazon.nova-2-lite-v1:0
 
+trap '[ $? = 0 ] || echo "Stopped partway. Run deploy/delete.sh before trying again."' EXIT
 echo "1. Bucket"
 BUCKET=docai-uploads-$(openssl rand -hex 6)
-aws s3api create-bucket --bucket "$BUCKET" >/dev/null
+aws s3api create-bucket --bucket "$BUCKET" \
+  --create-bucket-configuration LocationConstraint=$AWS_REGION >/dev/null
 aws s3api put-public-access-block --bucket "$BUCKET" --public-access-block-configuration \
   BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
 aws s3api put-bucket-policy --bucket "$BUCKET" --policy '{
@@ -78,8 +83,11 @@ read -r ADDRESS_ID ADDRESS < <(aws ec2 allocate-address --query "[AllocationId,P
 echo "5. Server"
 IMAGE=$(aws ssm get-parameter --query Parameter.Value --output text --name \
   /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id)
+# AWS swaps the server's first, temporary address for the fixed one. Wait for that, because the
+# swap would break a download.
 SETUP="#!/bin/bash
-git clone $REPO /opt/docai && bash /opt/docai/deploy/server-setup.sh $DOMAIN $BUCKET"
+until [ \"\$(curl -s -m 5 https://checkip.amazonaws.com)\" = $ADDRESS ]; do sleep 5; done
+git clone $REPO /opt/docai && bash /opt/docai/deploy/server-setup.sh $DOMAIN $BUCKET $AWS_REGION"
 # A new role takes a few seconds to be usable, so try a few times.
 # Metadata: only the newer, safer version. Two hops, because containers are one hop further away.
 for try in 1 2 3 4 5 6; do

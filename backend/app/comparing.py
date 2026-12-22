@@ -6,7 +6,7 @@ share most of their words are paired as "changed", and what is left was added or
 """
 
 import re
-from collections import Counter, defaultdict
+from collections import defaultdict
 from collections.abc import Iterable
 from dataclasses import dataclass
 from difflib import SequenceMatcher
@@ -199,13 +199,13 @@ def match_similar(
     scored = []
     for i in old_left:
         words = old[i].distinct
-        shared = Counter(
+        candidates = {
             j
             for word in words
             if len(containing.get(word, ())) <= COMMON
             for j in containing.get(word, ())
-        )
-        for j, _ in shared.most_common(10):
+        }
+        for j in candidates:
             score = len(words & new[j].distinct) / len(words | new[j].distinct)
             if score >= SIMILAR:
                 scored.append((-score, abs(i - j), i, j))
