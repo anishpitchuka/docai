@@ -1,0 +1,68 @@
+from datetime import datetime
+from typing import Annotated, Literal
+from uuid import UUID
+
+from pydantic import AfterValidator, BaseModel, ConfigDict, EmailStr, Field, StringConstraints
+
+Email = Annotated[EmailStr, AfterValidator(str.lower)]
+Password = Annotated[str, Field(min_length=10, max_length=128)]
+Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+
+
+class Input(BaseModel):
+    # Unknown fields, such as a tenant_id, are an error rather than silently ignored.
+    model_config = ConfigDict(extra="forbid")
+
+
+class Output(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+
+class SignupIn(Input):
+    organisation: Name
+    email: Email
+    password: Password
+
+
+class LoginIn(Input):
+    email: Email
+    password: str = Field(max_length=128)
+
+
+class ChangePasswordIn(Input):
+    current_password: str = Field(max_length=128)
+    new_password: Password
+
+
+class UserIn(Input):
+    email: Email
+    role: Literal["admin", "member"] = "member"
+
+
+class DocumentIn(Input):
+    title: Name
+
+
+class TokenOut(Output):
+    access_token: str
+    token_type: str = "bearer"
+
+
+class UserOut(Output):
+    id: UUID
+    tenant_id: UUID
+    email: str
+    role: str
+    must_change_password: bool
+
+
+class TemporaryPasswordOut(Output):
+    user: UserOut
+    temporary_password: str
+
+
+class DocumentOut(Output):
+    id: UUID
+    title: str
+    created_by: UUID | None
+    created_at: datetime
