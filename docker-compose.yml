@@ -54,7 +54,7 @@ services:
     init: true
     restart: unless-stopped
     # A PDF that needs too much memory kills this container, not the database.
-    mem_limit: 1g
+    mem_limit: 2g
     environment:
       DATABASE_URL: postgresql+psycopg://docai_app:${APP_DB_PASSWORD}@db:5432/docai
       JWT_SECRET: ${JWT_SECRET}
@@ -63,6 +63,22 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+
+  # Only runs when asked: docker compose run --rm eval
+  eval:
+    image: docai-api
+    pull_policy: never
+    command: ["python", "-m", "eval.retrieval"]
+    profiles: ["eval"]
+    init: true
+    environment:
+      DATABASE_URL: postgresql+psycopg://docai_app:${APP_DB_PASSWORD}@db:5432/docai
+      JWT_SECRET: ${JWT_SECRET}
+    volumes:
+      - uploads:/data/uploads
+      - ./demo:/demo:ro
+    depends_on:
+      - worker
 
   # Only runs when asked: docker compose run --rm --build test
   test:

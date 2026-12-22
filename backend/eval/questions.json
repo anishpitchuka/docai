@@ -1,0 +1,17 @@
+[
+  {"tenant": "rbi", "document": "failed-transactions-2019", "page": 4, "question": "The ATM took money from my account but gave me no cash. How much compensation do I get for each day of delay?"},
+  {"tenant": "rbi", "document": "unauthorised-transactions-2017", "page": 4, "question": "What is the most the holder of a BSBD account can lose if they report a fraudulent transaction late?"},
+  {"tenant": "rbi", "document": "unauthorised-transactions-2017", "page": 6, "question": "Who has to prove that the customer was at fault for an unauthorised transaction?"},
+  {"tenant": "rbi", "document": "card-directions-2022", "page": 9, "question": "What happens to a credit card that nobody has used for over a year?"},
+  {"tenant": "rbi", "document": "card-directions-2022", "page": 15, "question": "Can my bank make me take a debit card in order to get some other service?"},
+  {"tenant": "rbi", "document": "digital-lending-2022", "page": 7, "question": "How many days does a borrower have to back out of a digital loan with a tenor of seven days or more?"},
+  {"tenant": "rbi", "document": "digital-lending-2025", "page": 12, "question": "If borrower data is processed abroad, how soon must it be deleted there and brought back to India?"},
+  {"tenant": "rbi", "document": "digital-lending-2025", "page": 17, "question": "What share of a loan portfolio can a default loss guarantee cover at most?"},
+  {"tenant": "requests", "document": "requests-2.34.2", "page": 18, "question": "How do I stop Requests from following redirects?"},
+  {"tenant": "requests", "document": "requests-2.34.2", "page": 19, "question": "Which base class do all the exceptions raised by Requests inherit from?"},
+  {"tenant": "requests", "document": "requests-2.34.2", "page": 30, "question": "How do I make DNS lookups happen on the SOCKS proxy instead of on my machine?"},
+  {"tenant": "requests", "document": "requests-2.34.2", "page": 35, "question": "How can I retry failed connections automatically with a backoff?"},
+  {"tenant": "requests", "document": "requests-2.34.2", "page": 36, "question": "How do I set one time limit for connecting and a different one for reading?"},
+  {"tenant": "requests", "document": "requests-2.34.2", "page": 37, "question": "How do I stop Requests from using the credentials in my netrc file?"},
+  {"tenant": "requests", "document": "requests-2.34.2", "page": 44, "question": "What version number does a release get when it contains breaking changes?"}
+]
