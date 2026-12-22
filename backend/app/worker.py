@@ -19,7 +19,7 @@ from app.config import settings
 from app.db import SessionLocal, set_tenant
 from app.extraction import ExtractionError, open_pdf, read_page
 from app.models import Chunk, Document
-from app.ranking import embed_chunks
+from app.ranking import count_tokens, embed_chunks
 
 log = logging.getLogger("worker")
 
@@ -73,7 +73,8 @@ def process(job: Job) -> None:
         page_text, used_ocr = read_page(reader, path, number)
         ocr_pages += used_ocr
         # Chunks never cross a page, so every citation points at exactly one page.
-        for part in chunk(page_text, settings.chunk_size, settings.chunk_overlap):
+        parts = chunk(page_text, settings.chunk_tokens, settings.chunk_overlap_tokens, count_tokens)
+        for part in parts:
             chunks.append(
                 Chunk(
                     tenant_id=job.tenant_id,

@@ -25,6 +25,11 @@ def reranker() -> CrossEncoder:
     return CrossEncoder(str(settings.model_dir / "reranker"), device="cpu")
 
 
+def count_tokens(text: str) -> int:
+    """Length as the embedder sees it, without the two tokens it adds to every text."""
+    return len(embedder().tokenizer.encode(text, add_special_tokens=False, verbose=False))
+
+
 def embed_chunks(texts: list[str]) -> list[list[float]]:
     return embedder().encode(texts, normalize_embeddings=True, show_progress_bar=False).tolist()
 

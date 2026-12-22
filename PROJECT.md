@@ -14,7 +14,8 @@ The difference from a basic RAG: it knows when one document replaces another.
      delete documents.
 2. Upload PDFs. Extract native text first; OCR only pages with none. Process in the
    background and show status.
-3. Recursive chunking (start at 2000 characters, 20% overlap; tune with the eval).
+3. Recursive chunking, sized by the embedding model's tokens so nothing is cut off (start at
+   500 tokens, 20% overlap; tune with the eval).
 4. Versions: each document has an effective date and may replace another. Detect likely
    replacements and ask the user to confirm.
 5. Hybrid search (vector + full-text), reranking, filtered by tenant and as-of date.
