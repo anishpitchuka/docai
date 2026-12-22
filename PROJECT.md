@@ -36,6 +36,13 @@ Plain ops-tool look: off-white, near-black text, one dark green accent.
 ## Demo data
 Public RBI circulars and one open-source library's docs, as two tenants.
 
+## Security
+Each of these needs a test.
+- `ALLOW_SIGNUP` setting, off in production.
+- Rate limits: login by IP, questions and uploads by user.
+- Upload size limits.
+- A global daily cap on model calls.
+
 ## Build order
 1. Compose, database, auth, tenant isolation tests
 2. Ingestion and OCR
