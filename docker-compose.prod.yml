@@ -12,12 +12,16 @@ services:
   api:
     ports: !reset []
     restart: unless-stopped
+    # Searches use the most memory. This keeps a rush of them from starving Postgres.
+    mem_limit: 5g
     environment: &aws
       S3_BUCKET: ${S3_BUCKET:?}
-      AWS_REGION: ${AWS_REGION:-us-east-1}
+      S3_REGION: ${S3_REGION:?}
 
   worker:
     environment: *aws
+    # Copies of uploads are kept in memory, so none stays on the disk if the worker is stopped.
+    tmpfs: [/tmp]
 
   web:
     ports: !override

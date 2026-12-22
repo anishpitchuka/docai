@@ -43,24 +43,25 @@ One EC2 server runs everything with Docker Compose: Caddy, the API, the worker a
 search models inside the API and the worker. Uploaded files go to a private S3 bucket and answers come
 from Amazon Nova on Bedrock.
 
-| us-east-1, in US dollars a month | Running all the time | Stopped |
+| Sydney, in US dollars a month | Running all the time | Stopped |
 |---|---|---|
-| Server, m7i-flex.large (2 CPUs, 8 GB) | 69.90 | 0 |
-| Disk, 30 GB | 2.40 | 2.40 |
+| Server, m7i-flex.large (2 CPUs, 8 GB) | 87.38 | 0 |
+| Disk, 30 GB | 2.88 | 2.88 |
 | Fixed address | 3.65 | 3.65 |
-| S3, for 1 GB | 0.02 | 0.02 |
-| **Total, before Nova at about $0.002 a question** | **about 76** | **about 6** |
+| S3, for 1 GB | 0.03 | 0.03 |
+| **Total, before Nova at about $0.002 a question** | **about 94** | **about 6.50** |
 
-About 20 hours of demos a month comes to about $8. Set up a budget alert before you start.
+About 20 hours of demos a month comes to about $9. Set up a budget alert before you start.
 
 **Create it.** You need the AWS CLI, signed in with `aws login`, and Bash (Git Bash on Windows). The
 server downloads the code from GitHub, so the repository must be public.
 
 1. Run `deploy/create.sh <domain> <repository address>`. It prints the server's ID and address.
 2. Point the domain at that address. A free name from duckdns.org works.
-3. Open a shell on the server with `aws ssm start-session --region us-east-1 --target <server ID>`, then
+3. Open a shell on the server with `aws ssm start-session --region ap-southeast-2 --target <server ID>`, then
    `sudo -i` and `cd /opt/docai`. This needs AWS's Session Manager plugin. Setup is over when
-   `/var/log/cloud-init-output.log` says "server-setup finished".
+   `/var/log/cloud-init-output.log` says "server-setup finished". If it stopped with an error, run
+   `deploy/server-setup.sh <domain> <bucket> ap-southeast-2` again.
 4. Create an organisation while the site is still closed:
    `docker compose exec api python -m app.new_organisation "Name" admin@example.com`
 5. Open the site: `docker compose up -d web`. Caddy gets the HTTPS certificate by itself.
@@ -69,8 +70,8 @@ server downloads the code from GitHub, so the repository must be public.
 server also stops itself at 1:00 every night in India, in case it is forgotten.
 
 ```
-aws ec2 stop-instances --region us-east-1 --instance-ids <server ID>
-aws ec2 start-instances --region us-east-1 --instance-ids <server ID>
+aws ec2 stop-instances --region ap-southeast-2 --instance-ids <server ID>
+aws ec2 start-instances --region ap-southeast-2 --instance-ids <server ID>
 ```
 
 **Delete it.** `deploy/delete.sh` lists what it found, asks you to type "delete", then removes the server
@@ -86,6 +87,8 @@ anything left over. Remove the domain name yourself.
 - *The bucket's file names are our own IDs*, starting with the tenant's. The browser never talks to S3: the
   API checks the tenant first, then fetches the file.
 - *Secrets are generated on the server* and are never copied off it.
+- *The server is in Sydney and Nova is in us-east-1.* This AWS account blocks servers in us-east-1. Only the
+  question and the passages found for it go to Nova, never whole files.
 - *One server* is cheap and easy to explain. The price is that the site is down while it is stopped.
 
 ## How tenants are kept apart
