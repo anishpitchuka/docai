@@ -41,6 +41,12 @@ services:
       RERANK: ${RERANK:-true}
       DAILY_MODEL_CALLS: ${DAILY_MODEL_CALLS:-500}
       HOURLY_QUESTIONS: ${HOURLY_QUESTIONS:-30}
+      HOURLY_UPLOADS: ${HOURLY_UPLOADS:-20}
+      LOGIN_ATTEMPTS: ${LOGIN_ATTEMPTS:-20}
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-false}
+      # Believe the visitor's address that Caddy passes on. Safe only because nobody outside
+      # this machine can reach the API except through Caddy.
+      FORWARDED_ALLOW_IPS: "*"
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

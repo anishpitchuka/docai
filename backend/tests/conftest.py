@@ -25,6 +25,9 @@ os.environ["DATABASE_URL"] = (
 )
 os.environ["MIGRATION_DATABASE_URL"] = f"{OWNER}/{TEST_DB}"
 os.environ["JWT_SECRET"] = "test-secret-that-is-at-least-32-characters"
+os.environ["ALLOW_SIGNUP"] = "true"
+# Every test client has the same address. test_limits.py sets its own, lower number.
+os.environ["LOGIN_ATTEMPTS"] = "100000"
 os.environ["UPLOAD_DIR"] = tempfile.mkdtemp(prefix="docai-test-")
 
 PASSWORD = "correct-horse-battery"

@@ -1,4 +1,4 @@
-import { type FormEvent, type ReactNode, useState } from "react";
+import { type FormEvent, type ReactNode, useEffect, useState } from "react";
 import { api } from "../api";
 import { Button, ErrorNote, Field, linkLook, useAction } from "../ui";
 
@@ -21,6 +21,11 @@ const values = (event: FormEvent<HTMLFormElement>) => {
 
 export function SignIn({ ended, onToken }: { ended: boolean; onToken: (token: string) => void }) {
   const [joining, setJoining] = useState(false);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    // If this fails, the sign-up link simply stays hidden.
+    api.signUpOpen().then(setOpen, () => {});
+  }, []);
   const { busy, error, run } = useAction();
   const submit = (event: FormEvent<HTMLFormElement>) => {
     const get = values(event);
@@ -61,12 +66,14 @@ export function SignIn({ ended, onToken }: { ended: boolean; onToken: (token: st
           {busy ? "Please wait…" : joining ? "Create organisation" : "Sign in"}
         </Button>
       </form>
-      <p className="mt-6 text-sm text-muted">
-        {joining ? "Already have an account? " : "New here? "}
-        <button type="button" className={linkLook} onClick={() => setJoining(!joining)}>
-          {joining ? "Sign in" : "Create an organisation"}
-        </button>
-      </p>
+      {open && (
+        <p className="mt-6 text-sm text-muted">
+          {joining ? "Already have an account? " : "New here? "}
+          <button type="button" className={linkLook} onClick={() => setJoining(!joining)}>
+            {joining ? "Sign in" : "Create an organisation"}
+          </button>
+        </p>
+      )}
     </Frame>
   );
 }

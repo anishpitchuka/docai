@@ -75,6 +75,10 @@ class FeedbackIn(Input):
     helpful: bool
 
 
+class SignupOut(Output):
+    open: bool
+
+
 class TokenOut(Output):
     access_token: str
     token_type: str = "bearer"

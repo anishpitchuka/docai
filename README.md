@@ -14,7 +14,7 @@ not yet written by AI.
 
 Needs Docker.
 
-1. Copy `.env.example` to `.env` and fill in the three values.
+1. Copy `.env.example` to `.env` and fill in the three secrets.
 2. `docker compose up -d --build`
 3. Open http://localhost:3000 and create an organisation. The API's own pages are at
    http://localhost:8000/docs
@@ -44,6 +44,18 @@ Postgres, in a separate `docai_test` database that is recreated each run.
 The tenant is set per transaction, so it cannot carry over to the next request on the same
 connection. If none is set, no rows are visible. The one exception is `find_login`, a
 database function that looks up a single email at login, before the tenant is known.
+
+## Sign-up and rate limits
+
+- **Sign-up** is closed unless `ALLOW_SIGNUP=true`. In production, switch it on, create your
+  organisation, and switch it off again. The sign-in page hides the link while it is closed.
+- **Sign-in:** 20 attempts per IP address in 15 minutes (`LOGIN_ATTEMPTS`), counted before the password
+  is checked. Successful ones count too, so an office behind one address shares the 20.
+- **Uploads:** 20 files per user per hour (`HOURLY_UPLOADS`). Rejected files count.
+
+All counts are in Postgres and are checked and raised in one statement, so simultaneous requests cannot
+pass a limit. The visitor's address comes from a header that Caddy writes itself. This is safe only while
+port 8000 is not open to the internet.
 
 ## How a PDF is processed
 
@@ -331,7 +343,7 @@ manual (Apache 2.0), which is in `demo/`.
 - The search results above were measured without any versions linked, so old and new circulars were
   searched alike.
 - Search is for English only.
-- The hourly limit restarts on the hour, so someone can ask up to twice the limit in a short time
+- Limits restart on the hour, or every 15 minutes for sign-in, so someone can ask up to twice the limit in a short time
   around it.
 - OCR reads English only.
 - A page with any text of its own is not OCRed, so a scan with a typed header or page number
@@ -345,6 +357,5 @@ manual (Apache 2.0), which is in `demo/`.
 - No email is sent. An admin passes on temporary passwords, and there is no self-service
   reset: a sole admin who forgets their password is locked out.
 - Sign-up reveals whether an email is already registered.
-- No rate limit on login attempts or uploads yet.
 - Changing a password does not cancel tokens already issued. They last up to 60 minutes.
   Removing a user does take effect at once.

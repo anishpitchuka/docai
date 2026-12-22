@@ -1,21 +1,30 @@
 from uuid import uuid4
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
+from app.config import settings
 from app.db import set_tenant
-from app.deps import SessionDep, SignedInUser
+from app.deps import SessionDep, SignedInUser, take_login_attempt
 from app.models import Tenant, User
-from app.schemas import ChangePasswordIn, LoginIn, MeOut, SignupIn, TokenOut, UserOut
+from app.schemas import ChangePasswordIn, LoginIn, MeOut, SignupIn, SignupOut, TokenOut, UserOut
 from app.security import create_token, hash_password, verify_password
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
+@router.get("/signup")
+def signup_status() -> SignupOut:
+    """Lets the sign-in page hide what would be refused."""
+    return SignupOut(open=settings.allow_signup)
+
+
 @router.post("/signup", status_code=201)
 def signup(body: SignupIn, session: SessionDep) -> TokenOut:
     """Create an organisation and its first admin."""
+    if not settings.allow_signup:
+        raise HTTPException(403, "Sign-up is closed. Ask your organisation's admin to add you.")
     tenant = Tenant(id=uuid4(), name=body.organisation)
     set_tenant(session, tenant.id)
     session.add(tenant)
@@ -34,7 +43,7 @@ def signup(body: SignupIn, session: SessionDep) -> TokenOut:
     return TokenOut(access_token=create_token(user.id, tenant.id))
 
 
-@router.post("/login")
+@router.post("/login", dependencies=[Depends(take_login_attempt)])
 def login(body: LoginIn, session: SessionDep) -> TokenOut:
     found = session.execute(
         text("SELECT user_id, tenant_id, password_hash FROM find_login(:email)"),

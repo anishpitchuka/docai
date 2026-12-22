@@ -127,6 +127,7 @@ export const api = {
     json<Token>("POST", "/auth/login", { email, password }),
   signUp: (organisation: string, email: string, password: string) =>
     json<Token>("POST", "/auth/signup", { organisation, email, password }),
+  signUpOpen: async () => (await json<{ open: boolean }>("GET", "/auth/signup")).open,
   me: () => json<Me>("GET", "/auth/me"),
   changePassword: (current_password: string, new_password: string) =>
     request("POST", "/auth/change-password", { current_password, new_password }),

@@ -1,8 +1,9 @@
+from ipaddress import ip_address, ip_network
 from typing import Annotated
 
-from fastapi import Depends, HTTPException
+from fastapi import Depends, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from sqlalchemy import case, func, select, update
+from sqlalchemy import case, func, select, text, update
 from sqlalchemy.orm import Session
 
 from app.config import settings
@@ -50,33 +51,76 @@ def get_current_user(user: SignedInUser) -> User:
 CurrentUser = Annotated[User, Depends(get_current_user)]
 
 
-def take_question(user: CurrentUser) -> User:
-    """Count one question for this user, or refuse it.
+def count_this_hour(user: User, hour, count, limit: int) -> bool:
+    """Count one action in the user's `hour` and `count` columns. False if they are at the limit.
 
     The check and the count are one UPDATE, and Postgres locks the user's row for it, so
-    questions sent at the same moment cannot pass the limit. It has its own transaction, so
-    the count is kept even if answering then fails.
+    requests sent at the same moment cannot pass the limit. It has its own transaction, so
+    the count is kept even if the request then fails.
     """
-    hour = func.date_trunc("hour", func.now())
-    so_far = case((User.question_hour == hour, User.questions_this_hour), else_=0)
+    now = func.date_trunc("hour", func.now())
+    so_far = case((hour == now, count), else_=0)
     with SessionLocal.begin() as session:
         set_tenant(session, user.tenant_id)
         counted = session.execute(
             update(User)
             .where(User.id == user.id, User.tenant_id == user.tenant_id)
-            .where(so_far < settings.hourly_questions)
-            .values(question_hour=hour, questions_this_hour=so_far + 1)
+            .where(so_far < limit)
+            .values({hour: now, count: so_far + 1})
         )
-    if counted.rowcount == 0:
+    return counted.rowcount == 1
+
+
+def take_question(user: CurrentUser) -> User:
+    """Count one question for this user, or refuse it."""
+    limit = settings.hourly_questions
+    if not count_this_hour(user, User.question_hour, User.questions_this_hour, limit):
         raise HTTPException(
-            429,
-            f"You can ask {settings.hourly_questions} questions an hour. "
-            "Please try again after the hour.",
+            429, f"You can ask {limit} questions an hour. Please try again after the hour."
         )
     return user
 
 
 AskingUser = Annotated[User, Depends(take_question)]
+
+
+def take_upload(user: CurrentUser) -> User:
+    """Count one upload for this user, or refuse it. Files that are then rejected count too."""
+    limit = settings.hourly_uploads
+    if not count_this_hour(user, User.upload_hour, User.uploads_this_hour, limit):
+        raise HTTPException(
+            429, f"You can upload {limit} files an hour. Please try again after the hour."
+        )
+    return user
+
+
+UploadingUser = Annotated[User, Depends(take_upload)]
+
+
+def take_login_attempt(request: Request) -> None:
+    """Count one login attempt from this address, or refuse it before the password is checked.
+
+    Behind Caddy, uvicorn reads the visitor's address from X-Forwarded-For. Caddy writes that
+    header itself, so a visitor cannot fake it.
+    """
+    with SessionLocal.begin() as session:
+        allowed = session.scalar(
+            text("SELECT take_login_attempt(:address, :cap)"),
+            {"address": network(request.client.host), "cap": settings.login_attempts},
+        )
+    if not allowed:
+        raise HTTPException(429, "Too many sign-in attempts. Please try again in 15 minutes.")
+
+
+def network(address: str) -> str:
+    """One home or server usually controls a whole IPv6 /64, so all of it counts as one."""
+    try:
+        ip = ip_address(address)
+    except ValueError:
+        return address
+    if ip.version == 4:
+        return str(ip)
+    return str(ip.ipv4_mapped or ip_network((ip, 64), strict=False))
 
 
 def get_admin(user: CurrentUser) -> User:

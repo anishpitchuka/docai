@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from app import storage
 from app.comparing import compare
 from app.config import settings
-from app.deps import AdminUser, CurrentUser, SessionDep
+from app.deps import AdminUser, CurrentUser, SessionDep, UploadingUser
 from app.extraction import ExtractionError, draw_page
 from app.models import Chunk, Document, LikelyReplacement, User
 from app.schemas import ComparisonOut, DocumentIn, DocumentOut, LikelyReplacementOut, UploadIn
@@ -67,7 +67,7 @@ def list_documents(user: CurrentUser, session: SessionDep) -> list[DocumentOut]:
 @router.post("", status_code=202)
 def upload_document(
     body: Annotated[UploadIn, Form(media_type="multipart/form-data")],
-    user: CurrentUser,
+    user: UploadingUser,
     session: SessionDep,
 ) -> DocumentOut:
     """Save the file and queue it. The worker does the rest; poll the document's status."""

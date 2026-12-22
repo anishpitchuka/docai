@@ -9,6 +9,8 @@ class Settings(BaseSettings):
     database_url: str
     jwt_secret: str = Field(min_length=32)
     jwt_minutes: int = 60
+    # Off unless switched on, so that forgetting the setting is the safe mistake.
+    allow_signup: bool = False
     upload_dir: Path
     model_dir: Path = Path("/models")
     max_upload_mb: int = 50
@@ -39,6 +41,9 @@ class Settings(BaseSettings):
     daily_model_calls: int = 500
     # For each user, counting both /ask and /search. Starts again on the hour.
     hourly_questions: int = 30
+    hourly_uploads: int = 20
+    # From one IP address in 15 minutes, right or wrong. An office may share one address.
+    login_attempts: int = 20
 
 
 settings = Settings()
