@@ -36,8 +36,9 @@ FILES = {
 TENANTS = {name: uuid5(NAMESPACE_URL, f"docai-eval-{name}") for name in FILES}
 
 
-def load(tenant_id: UUID, name: str, files: list[Path]) -> None:
-    """Replace the tenant's documents, so the numbers always describe the current code."""
+def load(tenant_id: UUID, name: str, files: list[Path], details: dict | None = None) -> None:
+    """Replace the tenant's documents, so the numbers always describe the current code.
+    `details` can give a file's other fields, such as its dates, by file name."""
     with SessionLocal.begin() as session:
         set_tenant(session, tenant_id)
         if session.get(Tenant, tenant_id) is None:
@@ -46,7 +47,10 @@ def load(tenant_id: UUID, name: str, files: list[Path]) -> None:
         session.execute(delete(Document).where(Document.tenant_id == tenant_id))
         for path in files:
             document = Document(
-                id=uuid5(tenant_id, path.stem), tenant_id=tenant_id, title=path.stem
+                id=uuid5(tenant_id, path.stem),
+                tenant_id=tenant_id,
+                title=path.stem,
+                **(details or {}).get(path.stem, {}),
             )
             with path.open("rb") as source:
                 storage.save(tenant_id, document.id, source)

@@ -23,13 +23,19 @@ SECRET = "The merger with Northwind closes on the ninth of June for eighty milli
 QUESTION = "When does the Northwind merger close?"
 
 
-def add_document(who, texts: list[str]) -> UUID:
+def add_document(who, texts: list[str], title="Doc", **fields) -> UUID:
     """Store chunks directly, one per page. The upload path has its own test below."""
     document_id = uuid4()
     with SessionLocal.begin() as session:
         set_tenant(session, UUID(who.tenant_id))
         session.add(
-            Document(id=document_id, tenant_id=UUID(who.tenant_id), title="Doc", status="ready")
+            Document(
+                id=document_id,
+                tenant_id=UUID(who.tenant_id),
+                title=title,
+                status="ready",
+                **fields,
+            )
         )
         session.flush()
         for number, (body, vector) in enumerate(zip(texts, embed_chunks(texts), strict=True)):

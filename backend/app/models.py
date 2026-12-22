@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import date, datetime
 from uuid import UUID, uuid4
 
 from pgvector.sqlalchemy import VECTOR
@@ -49,6 +49,20 @@ class Document(Base):
     ocr_pages: Mapped[int] = mapped_column(default=0)
     attempts: Mapped[int] = mapped_column(default=0)
     heartbeat_at: Mapped[datetime | None]
+    effective_date: Mapped[date | None]
+    uncertain_from: Mapped[date | None]
+    replaced_by: Mapped[UUID | None] = mapped_column(ForeignKey("documents.id"))
+
+
+class LikelyReplacement(Base):
+    """A guess that one document replaces another, waiting for a user's yes or no."""
+
+    __tablename__ = "likely_replacements"
+
+    tenant_id: Mapped[UUID] = mapped_column(primary_key=True)
+    document_id: Mapped[UUID] = mapped_column(ForeignKey("documents.id"), primary_key=True)
+    older_id: Mapped[UUID] = mapped_column(ForeignKey("documents.id"), primary_key=True)
+    shared: Mapped[float]
 
 
 class Chunk(Base):

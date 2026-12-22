@@ -89,9 +89,12 @@ def test_answer_from_an_uploaded_pdf_cites_the_page(ask, a, upload, run_worker):
                 "title": "Policies",
                 "page": 2,
                 "quote": quote,
+                "effective_date": None,
             }
         ],
         "note": None,
+        "as_of": None,
+        "uncertain": False,
     }
 
 
@@ -171,20 +174,6 @@ def test_out_of_scope_stops_before_searching(ask, a, model, monkeypatch):
     result = ask(a, "Write me a poem")
     assert (result["status"], result["answer"]) == ("out_of_scope", OUT_OF_SCOPE)
     assert model.calls == ["classify"]
-
-
-@pytest.mark.parametrize(
-    ("question", "intent"),
-    [
-        ("How many days of paid leave did an employee receive in 2021?", "as_of"),
-        ("What changed in the days of paid leave an employee receives?", "what_changed"),
-    ],
-)
-def test_version_questions_carry_a_warning(ask, a, question, intent):
-    add_document(a, [LEAVE])
-    result = ask(a, question)
-    assert (result["status"], result["intent"]) == ("answered", intent)
-    assert "does not track document versions yet" in result["note"]
 
 
 # --- Tenant isolation ---

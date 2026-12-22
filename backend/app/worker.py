@@ -20,6 +20,7 @@ from app.db import SessionLocal, set_tenant
 from app.extraction import ExtractionError, open_pdf, read_page
 from app.models import Chunk, Document
 from app.ranking import count_tokens, embed_chunks
+from app.versions import suggest_replacements
 
 log = logging.getLogger("worker")
 
@@ -100,6 +101,8 @@ def process(job: Job) -> None:
     with SessionLocal.begin() as session:
         save(session, job, status="ready", error=None)
         session.add_all(chunks)
+        session.flush()
+        suggest_replacements(session, job.tenant_id, job.document_id)
 
 
 def run_once() -> bool:

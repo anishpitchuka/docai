@@ -15,7 +15,7 @@ def ask(body: AskIn, user: AskingUser, session: SessionDep) -> AnswerOut:
     # Hands the database connection back, so none is held while waiting for the model.
     session.commit()
     try:
-        return AnswerOut.model_validate(answer_question(tenant_id, body.question))
+        return AnswerOut.model_validate(answer_question(tenant_id, body.question, body.as_of))
     except DailyLimitReached:
         raise HTTPException(
             429, "The daily limit on questions has been reached. Please try again tomorrow."

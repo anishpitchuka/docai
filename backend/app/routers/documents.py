@@ -3,14 +3,15 @@ from typing import Annotated
 from uuid import UUID, uuid4
 
 from fastapi import APIRouter, BackgroundTasks, Form, HTTPException
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from app import storage
 from app.config import settings
 from app.deps import AdminUser, CurrentUser, SessionDep
-from app.models import Document, User
-from app.schemas import DocumentIn, DocumentOut, UploadIn
+from app.models import Document, LikelyReplacement, User
+from app.schemas import DocumentIn, DocumentOut, LikelyReplacementOut, UploadIn
+from app.versions import check_can_replace, check_new_date, lock_versions
 
 router = APIRouter(prefix="/documents", tags=["documents"])
 
@@ -25,6 +26,32 @@ def find_document(session: Session, user: User, document_id: UUID) -> Document:
     return document
 
 
+def describe(session: Session, user: User, documents: list[Document]) -> list[DocumentOut]:
+    """The documents, each with the older ones it seems to replace."""
+    session.flush()
+    guesses = session.execute(
+        select(LikelyReplacement, Document)
+        .join(Document, Document.id == LikelyReplacement.older_id)
+        .where(
+            LikelyReplacement.tenant_id == user.tenant_id,
+            Document.tenant_id == user.tenant_id,
+            LikelyReplacement.document_id.in_([document.id for document in documents]),
+        )
+        .order_by(LikelyReplacement.shared.desc())
+    ).all()
+    described = {document.id: DocumentOut.model_validate(document) for document in documents}
+    for guess, older in guesses:
+        described[guess.document_id].may_replace.append(
+            LikelyReplacementOut(
+                document_id=older.id,
+                title=older.title,
+                effective_date=older.effective_date,
+                shared=guess.shared,
+            )
+        )
+    return list(described.values())
+
+
 @router.get("")
 def list_documents(user: CurrentUser, session: SessionDep) -> list[DocumentOut]:
     documents = session.scalars(
@@ -32,7 +59,7 @@ def list_documents(user: CurrentUser, session: SessionDep) -> list[DocumentOut]:
         .where(Document.tenant_id == user.tenant_id)
         .order_by(Document.created_at.desc())
     )
-    return [DocumentOut.model_validate(document) for document in documents]
+    return describe(session, user, list(documents))
 
 
 @router.post("", status_code=202)
@@ -55,6 +82,7 @@ def upload_document(
         tenant_id=user.tenant_id,
         title=body.title or PurePath(upload.filename or "").stem.strip()[:200] or "Untitled",
         created_by=user.id,
+        effective_date=body.effective_date,
     )
     # File first: once the row is saved, the worker may look for it.
     storage.save(document.tenant_id, document.id, upload.file)
@@ -65,16 +93,68 @@ def upload_document(
 
 @router.get("/{document_id}")
 def get_document(document_id: UUID, user: CurrentUser, session: SessionDep) -> DocumentOut:
-    return DocumentOut.model_validate(find_document(session, user, document_id))
+    return describe(session, user, [find_document(session, user, document_id)])[0]
 
 
 @router.patch("/{document_id}")
-def rename_document(
+def edit_document(
     document_id: UUID, body: DocumentIn, user: CurrentUser, session: SessionDep
 ) -> DocumentOut:
+    """Change the title or the dates."""
+    lock_versions(session, user.tenant_id)
     document = find_document(session, user, document_id)
-    document.title = body.title
-    return DocumentOut.model_validate(document)
+    if "effective_date" in body.model_fields_set:
+        check_new_date(session, document, body.effective_date)
+    for field in body.model_fields_set:
+        setattr(document, field, getattr(body, field))
+    if (
+        document.effective_date is not None
+        and document.uncertain_from is not None
+        and document.uncertain_from <= document.effective_date
+    ):
+        raise HTTPException(409, "uncertain_from must be after the effective date")
+    return describe(session, user, [document])[0]
+
+
+@router.put("/{document_id}/replaces/{older_id}")
+def confirm_replacement(
+    document_id: UUID, older_id: UUID, user: CurrentUser, session: SessionDep
+) -> DocumentOut:
+    """Yes, this document replaces that one. The only way two documents are ever linked."""
+    lock_versions(session, user.tenant_id)
+    newer = find_document(session, user, document_id)
+    older = find_document(session, user, older_id)
+    if older.replaced_by != newer.id:
+        check_can_replace(newer, older)
+        older.replaced_by = newer.id
+        # It can only be replaced once, so any other guesses about it are settled too.
+        session.execute(
+            delete(LikelyReplacement).where(
+                LikelyReplacement.tenant_id == user.tenant_id,
+                LikelyReplacement.older_id == older.id,
+            )
+        )
+    return describe(session, user, [newer])[0]
+
+
+@router.delete("/{document_id}/replaces/{older_id}")
+def reject_replacement(
+    document_id: UUID, older_id: UUID, user: CurrentUser, session: SessionDep
+) -> DocumentOut:
+    """No, it does not. Drops the suggestion, or undoes the link if it was confirmed."""
+    lock_versions(session, user.tenant_id)
+    newer = find_document(session, user, document_id)
+    older = find_document(session, user, older_id)
+    if older.replaced_by == newer.id:
+        older.replaced_by = None
+    session.execute(
+        delete(LikelyReplacement).where(
+            LikelyReplacement.tenant_id == user.tenant_id,
+            LikelyReplacement.document_id == newer.id,
+            LikelyReplacement.older_id == older.id,
+        )
+    )
+    return describe(session, user, [newer])[0]
 
 
 @router.delete("/{document_id}", status_code=204)

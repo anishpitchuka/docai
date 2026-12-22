@@ -26,6 +26,14 @@ class Settings(BaseSettings):
     # If the best chunk's reranker score is below this, the answer is "not found". Set low, by
     # eval.not_found: any higher and it starts to refuse questions the documents do answer.
     min_relevance: float = -8.0
+    # A document looks like a newer version of another when at least this share of the old
+    # one's chunks have a chunk this similar in the new one. On the demo documents, real
+    # replacements share 58% or more and unrelated documents 13% or less.
+    version_chunk_similarity: float = 0.85
+    version_shared_chunks: float = 0.4
+    # "What changed" looks back over this many versions, reading this many chunks of each.
+    compared_versions: int = 5
+    compared_candidates: int = 8
     llm: Literal["mock"] = "mock"
     # For the whole service, not per tenant. Each question makes up to two calls.
     daily_model_calls: int = 500

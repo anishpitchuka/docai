@@ -3,8 +3,8 @@
 Document Q&A that knows when one document replaces another. See [PROJECT.md](PROJECT.md)
 for the spec.
 
-**Status:** steps 1 to 4 of 8 are done: login, tenant isolation, PDF upload, OCR, chunking,
-search, and the answering flow with page citations. The language model is still a mock that
+**Status:** steps 1 to 5 of 8 are done: login, tenant isolation, PDF upload, OCR, chunking,
+search, the answering flow with page citations, and document versions with as-of questions. The language model is still a mock that
 copies the best-matching sentence, so answers are not yet written by AI. There is no UI.
 
 ## Run it
@@ -74,8 +74,8 @@ its document is picked up again after 5 minutes, up to 3 attempts.
    the question together with each of the top 20 chunks and puts them in their final order.
    It takes most of the search time. Set `RERANK=false` in `.env` to turn it off.
 
-Steps 1 to 3 are one SQL query. Each search filters by tenant before it picks its top 30, so
-another tenant's chunks cannot even take up places. Row-level security is still underneath.
+Steps 1 to 3 are one SQL query. Each search filters by tenant and by date before it picks its top
+30, so another tenant's chunks, or an outdated version's, cannot even take up places. Row-level security is still underneath.
 
 There is no vector or keyword index on purpose. Postgres uses the tenant index to reach one
 tenant's chunks and compares them all, which is exact. An approximate vector index (HNSW)
@@ -87,7 +87,8 @@ is worth adding when a single tenant has very many chunks.
 
 1. **Classify.** The model sorts the question into: current answer, as of a date, what changed,
    or out of scope. Out of scope ("write me a poem") stops here.
-2. **Retrieve.** The search above finds the best 5 passages. If there are none, or the best one
+2. **Retrieve.** The search above finds the best 5 passages in the documents in force on the date
+   asked about, or today. If there are none, or the best one
    scores very low, it stops here with "not found" and no second model call.
 3. **Generate.** The model returns each sentence of the answer with a passage number and an
    exact quote from it, or nothing if the answer is not there.
@@ -121,6 +122,92 @@ The minimum was chosen on these same questions, so expect a little worse on new 
 low on purpose: the two groups overlap, and at -5 it wrongly stopped 7 answerable questions.
 It catches only clearly unrelated questions. The rest depend on the model saying that the
 answer is not there, which cannot be measured until a real model replaces the mock.
+
+## How versions work
+
+A document has an `effective_date`, and may be `replaced_by` another. It is **in force** from its own
+date until its replacement's date. Nothing else is stored, so there is no end date that could
+disagree with the replacement. The link sits on the old document because one new document often
+replaces several.
+
+**Only a user makes a link.** When the worker finishes a document, it measures how much of each older
+one reappears in it: the share of the old chunks that have a chunk at least 0.85 similar. At 40% or
+more, the new document shows the old one under `may_replace`. That is only a question. Search ignores
+it, and both documents stay in force until someone answers:
+
+- `PUT /documents/{new}/replaces/{old}` for yes
+- `DELETE /documents/{new}/replaces/{old}` for no, or to undo a yes
+
+On the demo documents, real replacements shared 58% or more of their chunks, and unrelated documents
+13% or less. The 40% was chosen on these same documents, so it may fit others less well.
+
+A link is refused if the new document has no effective date, or one that is not after the old one's.
+Dates therefore always increase along a chain, which also makes a circle impossible.
+
+**As-of questions.** The date comes from the question ("as of 27 November 2025") or from `as_of` in
+the request, and the question wins. A month or year alone means its last day. Every such answer says
+which date it used, so a misread date is visible.
+
+**What changed.** The best match's document is followed back through everything it replaced, up to 5
+versions. Each version is searched separately, and the model gets the passages in date order. The
+"From 8 May 2025:" in the answer comes from the database, not from the model.
+
+**Known gaps.** `uncertain_from` marks the day a document's text was amended by a version that was
+never uploaded. From that day until the next version, answers carry `"uncertain": true` and a note
+saying why. As-of answers from a document with no effective date are marked the same way.
+
+## The RBI versions
+
+All files are from rbi.org.in, and `demo/fetch.py` downloads them.
+
+| Old | New | In force from | What the new document says |
+|---|---|---|---|
+| Digital lending guidelines, 2022 | Digital Lending Directions, 2025 | 8 May 2025 | "With the issuance of these Directions, the instructions/guidelines contained in the circulars mentioned in the Annex - III issued by RBI stand repealed" (p. 20). The annex names the old one (p. 24). |
+| Digital Lending Directions, 2025 | Commercial Banks – Credit Facilities Directions, 2025 | 28 Nov 2025 | "the existing Directions, instructions, and guidelines relating to Credit Facilities as applicable to commercial banks stand repealed" (p. 133) |
+| Card Directions, 2022, and their 2024 amendment | Commercial Banks – Credit Cards and Debit Cards Directions, 2025 | 28 Nov 2025 | "the existing Directions, instructions, and guidelines relating to Credit Card and Debit Card: Issuance and Conduct as applicable for Commercial Banks stand repealed" (p. 34) |
+| Each November 2025 text | The same directions, updated | 1 Oct 2026 | "(Updated as on October 1, 2026)" (p. 1) |
+
+- **Only the first row names the old document.** The next two repeal by subject. The old documents are
+  on RBI's list of circulars withdrawn on 28 November 2025, but that list does not say what replaced
+  each one. The last row has no repeal line: it is one document with later amendments merged in.
+- **Missing versions.** RBI also updated the credit facilities directions on 1 April, 23 June, 1 July
+  and 15 July 2026. Those texts are not loaded, so answers from it for 1 April to 30 September 2026 are
+  marked uncertain. RBI lists no such updates for the card directions.
+- **Narrower scope.** The November 2025 directions are for commercial banks. RBI issued separate ones
+  for small finance banks, NBFCs and others, which are not loaded.
+- **Parts with their own dates.** Two paragraphs of the Digital Lending Directions started later than
+  8 May 2025 (15 June and 1 November). DocAI keeps one date per document, so it is wrong about those.
+- **The 2022 card directions** are only on RBI's site as amended on 7 March 2024, so that is their date
+  here. Questions about cards before then find nothing.
+- **Failed transactions, 2019:** no replacement found. It is not on RBI's withdrawn list, and RBI's 2026
+  ATM directions still refer to it.
+- **Unauthorised transactions, 2017** is on the withdrawn list too, but its replacement is not loaded, so
+  it is left out of this check.
+
+**Results.** Two questions, asked for the day before, the day of and the day after each change they
+cover, plus the gap and today: 18 cases in all. The expected document and wording were written from the
+source pages before the first run.
+
+| Check | Passed |
+|---|---|
+| Cites only the version in force, and is marked uncertain only in the gap | 18 of 18 |
+| The passages given to the model contain the answer | 18 of 18 |
+| The mock model quoted the sentence that holds the answer | 7 of 18 |
+
+The last row is the mock's word matching: all 11 misses quote the sentence next to the one with the
+number of days. The second row was added after the first run, to tell search mistakes from the mock's.
+A real model has to be measured again. The worker suggested all 6 real replacements. It also suggested 3
+that skip a version, such as the 2022 card directions with the October 2026 text, which is why a person
+has to choose.
+
+To repeat it:
+
+```
+python demo/fetch.py
+docker compose up -d --build
+docker compose run --rm eval python -m eval.versions load
+docker compose run --rm eval python -m eval.versions
+```
 
 ## Search results so far
 
@@ -181,12 +268,17 @@ manual (Apache 2.0), which is in `demo/`.
 - The mock model matches words, not meaning. It needs a sentence with at least two thirds of
   the question's main words, so it often says "not found" when an answer is worded differently,
   and can still quote a sentence that does not answer the question.
-- "As of" and "what changed" questions are recognised, but answered from all documents with a
-  warning, because versions come in step 5.
+- A document is replaced as a whole. An amendment that changes a few paragraphs of a longer document
+  cannot be linked to just that part. Upload the publisher's updated full text instead.
+- "What changed" compares each version's best passages for the question. It is not a full comparison of
+  two documents. With reranking on, it is also slower, because every version is searched.
+- "Today" is the date in UTC, so in India a change shows up at 5:30 in the morning.
+- Two versions processed at the same moment by two workers would not be suggested as a pair. There is one
+  worker now, and they can still be linked by hand.
 - With `RERANK=false` the low-score check is off, since only the reranker's score shows how
   good a match is.
-- Search does not know about versions yet. Old and new circulars are searched alike, and some
-  of the demo circulars are themselves marked "Withdrawn" by RBI.
+- The search results above were measured without any versions linked, so old and new circulars were
+  searched alike.
 - Search is for English only.
 - The hourly limit restarts on the hour, so someone can ask up to twice the limit in a short time
   around it.
