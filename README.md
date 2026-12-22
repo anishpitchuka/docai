@@ -3,9 +3,12 @@
 Document Q&A that knows when one document replaces another. See [PROJECT.md](PROJECT.md)
 for the spec.
 
-**Status:** steps 1 to 5 of 8 are done: login, tenant isolation, PDF upload, OCR, chunking,
-search, the answering flow with page citations, and document versions with as-of questions. The language model is still a mock that
-copies the best-matching sentence, so answers are not yet written by AI. There is no UI.
+**Status:** steps 1 to 6 of 8 are done: login, tenant isolation, PDF upload, OCR, chunking,
+search, the answering flow with page citations, document versions with as-of questions, and the web
+interface. The language model is still a mock that copies the best-matching sentence, so answers are
+not yet written by AI.
+
+![Documents: when each version was in force](docs/screenshots/documents.png)
 
 ## Run it
 
@@ -13,7 +16,11 @@ Needs Docker.
 
 1. Copy `.env.example` to `.env` and fill in the three values.
 2. `docker compose up -d --build`
-3. Open http://localhost:8000/docs
+3. Open http://localhost:3000 and create an organisation. The API's own pages are at
+   http://localhost:8000/docs
+
+To work on the interface with live reload: `cd frontend`, `npm install`, `npm run dev`, then open
+http://localhost:5173. It uses the API from step 2.
 
 The database passwords are set when the volume is first created, so changing them in `.env`
 later has no effect on an existing database.
@@ -156,6 +163,43 @@ versions. Each version is searched separately, and the model gets the passages i
 never uploaded. From that day until the next version, answers carry `"uncertain": true` and a note
 saying why. As-of answers from a document with no effective date are marked the same way.
 
+## The web interface
+
+React, built by Vite and served by Caddy in the `web` container. Caddy also passes `/api` on to the
+API, so the browser only ever talks to one address and no CORS rules are needed.
+
+- **Documents** shows when each version was in force, on one time axis. Likely replacements appear as a
+  question. If one old document has several likely replacements, the earliest is asked about first,
+  because a later one probably replaced that one instead.
+- **Ask** shows the date used, then each quote with its document, page and version. A page number opens
+  that page of the original PDF. Uncertain and "not found" answers look different from normal ones.
+- **Compare** shows every difference between two linked versions, side by side.
+
+| Uncertain answer | Comparing two versions |
+|---|---|
+| ![Ask](docs/screenshots/ask-uncertain.png) | ![Compare](docs/screenshots/compare.png) |
+
+**Choices.** The source page is a picture drawn by the server, because phones cannot open a PDF at a
+given page inside a web page. Words copied from a document are always in a serif font, so a quote never
+looks like the app talking. The theme removes Tailwind's own colours, so only the ones listed in
+`frontend/src/index.css` can be used. The login token is kept in the browser tab's session storage:
+closing the tab signs out, and a content security policy blocks scripts from anywhere else, since a
+script on the page could read it.
+
+**How Compare works** (`app/comparing.py`). It uses no language model, so it costs nothing and cannot
+invent a change.
+
+1. Both texts are rebuilt from their chunks and cut into sentences.
+2. Sentences that appear in both are set aside, even if they moved or were renumbered.
+3. Those left that share at least half of their words are paired as "changed", with the differing words
+   marked. The rest are "added" or "removed".
+
+Between the November 2025 and October 2026 card directions it finds 382 identical sentences, 21 changed
+and 8 added passages.
+
+**Feedback.** "Did this help?" saves the question, the answer and the yes or no in the `feedback` table.
+Nothing in the interface shows it yet.
+
 ## The RBI versions
 
 All files are from rbi.org.in, and `demo/fetch.py` downloads them.
@@ -262,6 +306,13 @@ manual (Apache 2.0), which is in `demo/`.
 
 ## Known limitations
 
+- The interface has no screen for managing users. An admin adds members through the API.
+- A conversation is kept only until the page is reloaded, and each question is answered on its own,
+  without the ones before it.
+- Compare works on the extracted text. Contents pages and tables can show up as odd fragments, and a
+  heavily rewritten sentence appears as one removed and one added.
+- The interface was checked by hand in Chrome, on desktop and phone sizes. It has no automated tests.
+- The calendar that opens from a date box is the browser's own, so its colours are too.
 - Missing spaces are only noticed in runs of 24 letters or more. Shorter ones are left as they
   are: on 2 of the manual's 125 pages, single joined words such as "Sessionmethod" remain.
 - Changing the chunk size or how text is read does not update documents already processed. Upload them again.
@@ -270,8 +321,8 @@ manual (Apache 2.0), which is in `demo/`.
   and can still quote a sentence that does not answer the question.
 - A document is replaced as a whole. An amendment that changes a few paragraphs of a longer document
   cannot be linked to just that part. Upload the publisher's updated full text instead.
-- "What changed" compares each version's best passages for the question. It is not a full comparison of
-  two documents. With reranking on, it is also slower, because every version is searched.
+- "What changed" in Ask compares each version's best passages for the question. For a full comparison of
+  two documents, use Compare. With reranking on, it is also slower, because every version is searched.
 - "Today" is the date in UTC, so in India a change shows up at 5:30 in the morning.
 - Two versions processed at the same moment by two workers would not be suggested as a pair. There is one
   worker now, and they can still be linked by hand.
@@ -288,7 +339,7 @@ manual (Apache 2.0), which is in `demo/`.
 - A sentence that runs over a page break is split between two chunks.
 - One worker takes documents in order of upload, so a long scan delays everyone behind it.
 - Files are at most 50 MB and 1000 pages. The API checks the size after receiving the file,
-  so the public deployment also needs a limit in its reverse proxy.
+  but Caddy, which every browser request goes through, already stops anything over 52 MB.
 - Files are stored in a Docker volume until the AWS step moves them to S3.
 - One email belongs to one organisation.
 - No email is sent. An admin passes on temporary passwords, and there is no self-service
